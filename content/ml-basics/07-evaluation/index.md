@@ -101,6 +101,12 @@ It still scores within 6 points of the real filter.
 When one class is rare, accuracy mostly measures how you handle the common one.
 With 1 phishing email in 1,000, the do-nothing filter would score 0.999.
 
+::: eli5
+A smoke alarm with no battery is "right" every day there's no fire, and that's almost every day.
+It would get a great score for being right most of the time, while being useless on the one day that matters.
+When the thing you're hunting for is rare, a high accuracy can hide a model that never finds it.
+:::
+
 ## The confusion matrix
 
 To see which mistakes a filter makes, sort its answers into four groups.
@@ -170,6 +176,12 @@ The plain average $(P + R)/2$ of those is 0.55, which flatters a useless filter.
 F1 is 0.18.
 A filter that catches nothing gets an F1 of 0.
 
+::: eli5
+Picking ripe strawberries, you can make two kinds of mistakes: putting an unripe one in your basket, or walking past a ripe one.
+Precision asks how much of your basket is ripe, and recall asks how many of the ripe ones you got.
+Grabbing everything gets every ripe berry but fills the basket with green ones, so you need both numbers, and F1 is only high when both are.
+:::
+
 ## Moving the threshold
 
 The 0.5 cutoff was a choice.
@@ -200,6 +212,12 @@ Then you want a low $t$, and you accept the lower precision.
 On these 100 emails F1 is highest, 0.90, for any $t$ from 0.32 to 0.36.
 Choosing $t$ that way and then reporting 0.90 would be tuning on the test set, which turns it into a validation set ([unit 6](../06-generalization/#train-validation-and-test)).
 Pick $t$ on the validation set, then report what the test set says at that $t$.
+
+::: eli5
+A guard dog that barks at every little noise catches every burglar, but it also barks at the mail carrier.
+A dog that only barks at loud crashes leaves the mail carrier alone and misses the quiet burglar.
+The threshold is how sure the model must be before it barks, and the right setting depends on which mistake hurts more.
+:::
 
 ## Calibration
 
@@ -258,6 +276,12 @@ Their fix is called *temperature scaling*.
 It divides every $z$ by one number fitted on the validation set.
 For the stretched filter that number would be 2.
 
+::: eli5
+When a friend says "I'm 90% sure," they should be right about 9 times out of 10.
+If they're only right 6 times out of 10, they're too confident, even if they're good at telling which guesses are their best ones.
+Calibration checks whether a model's "how sure" numbers match how often it's actually right.
+:::
+
 ## How much to trust one number
 
 The 0.96 came from 100 emails.
@@ -295,6 +319,12 @@ That test can't tell them apart.
 Recall is noisier still, because only the 10 phishing emails count toward it.
 With $a = 0.70$ and $n = 10$ the same formula gives about 0.14.
 
+::: eli5
+You might make 9 of 10 free throws today and 7 tomorrow without getting any better or worse.
+A score from a small test bounces around by luck the same way.
+Two models a hair apart on a small test may not really be different, and a bigger test shrinks the luck.
+:::
+
 ## A score needs a reference point
 
 An accuracy of 0.96 or an F1 of 0.78 means little on its own.
@@ -309,6 +339,12 @@ It only works while its test examples stay out of everyone's training data ([uni
 
 For the phishing filter, the 0.96 is worth 0.06 over doing nothing.
 That gap is what the model earned.
+
+::: eli5
+Scoring 9 out of 10 on a true-or-false quiz sounds great, unless writing "true" for every question also gets 9.
+A score only means something next to the score for doing nothing, the old way, or a person doing the same job.
+What the model earned is the gap, not the number.
+:::
 
 ## Worked example
 

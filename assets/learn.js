@@ -383,6 +383,8 @@
     return shuffled(picked);
   }
 
+  // One question at a time in a bordered card: pick an option, check it, read why, move on.
+  // The last step shows the score and a recap, with a button to draw a new set.
   let quizCount = 0;
   function setupQuiz(section) {
     const id = ++quizCount;
@@ -391,10 +393,8 @@
     if (!bank.length) return;
     const filter = section.querySelector("input[data-quiz-filter]");
     const note = el("p", { class: "quiz-note muted" }, section);
-    const list = el("ol", { class: "quiz-list" }, section);
-    const result = el("p", { class: "quiz-result" }, section);
-    const row = el("div", { class: "buttons" }, section);
-    let items = [];
+    const card = el("div", { class: "quiz-card" }, section);
+    let questions = [], answers = [], index = 0;
 
     function pool() {
       if (!filter || !filter.checked) return { questions: bank, note: "" };
@@ -404,56 +404,80 @@
     }
 
     function draw() {
-      const { questions, note: message } = pool();
-      note.textContent = message;
-      note.hidden = !message;
-      result.textContent = "";
-      list.replaceChildren();
-      items = mixedDraw(questions, pick).map((q, i) => {
-        const li = el("li", { class: "quiz-item" }, list);
-        el("div", { class: "quiz-prompt" }, li).innerHTML = q.querySelector(".quiz-prompt").innerHTML;
-        const choices = shuffled([...q.querySelectorAll(".quiz-option")]).map((option) => {
-          const label = el("label", { class: "quiz-choice" }, li);
-          const input = el("input", { type: "radio", name: `quiz-${id}-${i}` }, label);
-          el("span", {}, label).innerHTML = option.innerHTML;
-          return { label, input, correct: option.hasAttribute("data-correct") };
-        });
-        const mark = el("p", { class: "quiz-mark", hidden: "" }, li);
-        const why = el("div", { class: "quiz-why", hidden: "" }, li);
+      const drawn = pool();
+      note.textContent = drawn.note;
+      note.hidden = !drawn.note;
+      questions = mixedDraw(drawn.questions, pick);
+      answers = [];
+      index = 0;
+      show();
+    }
+
+    function header() {
+      const right = answers.filter(Boolean).length;
+      const head = el("p", { class: "quiz-count muted" }, card);
+      head.textContent = `Question ${index + 1} of ${questions.length}` +
+        (index ? ` · ${right} right so far` : "");
+    }
+
+    function show() {
+      card.replaceChildren();
+      header();
+      const q = questions[index];
+      el("div", { class: "quiz-prompt" }, card).innerHTML = q.querySelector(".quiz-prompt").innerHTML;
+      const group = el("div", { class: "quiz-choices", role: "radiogroup" }, card);
+      const choices = shuffled([...q.querySelectorAll(".quiz-option")]).map((option) => {
+        const label = el("label", { class: "quiz-choice" }, group);
+        const input = el("input", { type: "radio", name: `quiz-${id}` }, label);
+        el("span", {}, label).innerHTML = option.innerHTML;
+        input.addEventListener("change", () => { action.disabled = false; });
+        return { label, input, correct: option.hasAttribute("data-correct") };
+      });
+      const feedback = el("div", { class: "quiz-feedback", hidden: "" }, card);
+      const row = el("div", { class: "buttons" }, card);
+      const last = index + 1 === questions.length;
+      const action = button(row, "Check", () => {
+        if (!feedback.hidden) {
+          index++;
+          return last ? finish() : show();
+        }
+        const chosen = choices.find((c) => c.input.checked);
+        if (!chosen) return;
+        answers.push(chosen.correct);
+        for (const c of choices) {
+          c.label.classList.toggle("is-correct", c.correct);
+          c.label.classList.toggle("is-wrong", c.input.checked && !c.correct);
+          c.input.disabled = true;
+        }
+        const mark = el("p", { class: `quiz-mark ${chosen.correct ? "done" : "missed"}` }, feedback);
+        mark.textContent = chosen.correct ? "✓ Right." : "✗ Not quite.";
+        const why = el("div", { class: "quiz-why" }, feedback);
         why.innerHTML = q.querySelector(".quiz-why").innerHTML;
         if (filter && q.dataset.unit) {
           const from = el("p", { class: "quiz-from muted" }, why);
           from.append("From ");
           el("a", { href: `${q.dataset.unit}/`, text: `${q.dataset.unitNumber} ${q.dataset.unitTitle}` }, from);
         }
-        return { choices, mark, why };
+        feedback.hidden = false;
+        action.textContent = last ? "See score" : "Next question";
+        action.focus();
       });
-      check.disabled = false;
+      action.disabled = true;
     }
 
-    function grade() {
-      let right = 0, blank = 0;
-      for (const item of items) {
-        const chosen = item.choices.find((c) => c.input.checked);
-        if (!chosen) blank++;
-        const ok = Boolean(chosen && chosen.correct);
-        if (ok) right++;
-        for (const c of item.choices) {
-          c.label.classList.toggle("is-correct", c.correct);
-          c.label.classList.toggle("is-wrong", c.input.checked && !c.correct);
-          c.input.disabled = true;
-        }
-        item.mark.hidden = false;
-        item.mark.className = `quiz-mark ${ok ? "done" : "missed"}`;
-        item.mark.textContent = ok ? "✓ Right." : chosen ? "✗ Not quite." : "✗ Left blank.";
-        item.why.hidden = false;
-      }
-      result.textContent = `${right} of ${items.length} right` + (blank ? ` (${blank} left blank)` : "") + ".";
-      check.disabled = true;
+    function finish() {
+      card.replaceChildren();
+      const right = answers.filter(Boolean).length;
+      el("p", { class: "quiz-result", text: `${right} of ${questions.length} right.` }, card);
+      const recap = el("div", { class: "quiz-recap" }, card);
+      questions.forEach((q, i) => {
+        const li = el("p", { class: answers[i] ? "done" : "missed" }, recap);
+        el("span", { class: "quiz-recap-mark", text: answers[i] ? "✓" : "✗" }, li);
+        el("span", {}, li).innerHTML = q.querySelector(".quiz-prompt").innerHTML;
+      });
+      button(el("div", { class: "buttons" }, card), "New questions", draw).focus();
     }
 
-    const check = button(row, "Check answers", grade);
-    button(row, "New questions", draw);
     if (filter) filter.addEventListener("change", draw);
     draw();
   }

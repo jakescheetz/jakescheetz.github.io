@@ -161,6 +161,12 @@ The same networks still generalize well when the labels are real.
 What a big network ends up learning depends on the data and on how it's trained, as well as on its size.
 In practice you measure generalization on held-out data instead of predicting it from the parameter count.
 
+::: eli5
+A kid draws a road while riding in a bumpy car, so the line has little wobbles from the bumps.
+A copy that follows every wobble matches that drawing perfectly but gets the road wrong, and a stiff ruler line misses the bends.
+The best copy follows the road's real curves and skips the bumps, because the next drawing will have different bumps.
+:::
+
 ## Train, validation and test
 
 Before training anything, split the data three ways.
@@ -183,6 +189,13 @@ An unbiased number then needs fresh data.
 When data is scarce, *cross-validation* stretches it.
 Split the training data into five parts.
 Train five times, holding out a different part each time, and average the five validation losses.
+
+::: eli5
+Baking for a contest, you taste the batter as you go and let a friend try test batches to pick the best recipe.
+Your pick is partly the one that happened to suit your friend, so their score for it runs a little high.
+The judge tastes only once, at the end, and gives the honest score.
+Change the recipe because of the judge and you'll need a new judge.
+:::
 
 ## Weight decay, early stopping and more data
 
@@ -269,6 +282,12 @@ With 40 training points (the original ten plus 30 more from the same rule), degr
 Ten weights can't pass through 40 points, so the fit follows the trend the points share.
 The noise pushes different points in different directions, so it mostly cancels out.
 
+::: eli5
+A pipe cleaner can bend to touch every peg on a board, even pegs that are a little out of place.
+You can make it stiffer, stop bending once the big shape is right and before you start on the tiny kinks, or add so many pegs that it can't touch them all and has to run through the middle.
+Each way, the model keeps its flexibility but stops copying the noise.
+:::
+
 ## Leakage and contamination
 
 Everything above assumes the validation and test points really are unseen.
@@ -295,6 +314,12 @@ BIG-bench puts a fixed canary string in every task file, so that people building
 From the security side this is a familiar problem.
 A test only measures something while the answers stay secret, and a public benchmark's answers are on the internet from the day it's released.
 Some newer evaluations keep their test sets private, or keep writing new questions, for that reason.
+
+::: eli5
+A hide-and-seek seeker who could see through their fingers finds everyone fast, but that doesn't prove they're good at seeking.
+Leakage is the same: if test questions slip into the training data, a high score may only mean the model has seen the answers.
+It usually happens by accident, and a test only measures something while its answers stay secret.
+:::
 
 ## Worked example
 

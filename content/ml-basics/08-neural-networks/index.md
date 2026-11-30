@@ -112,6 +112,12 @@ On one side the neuron outputs zero.
 On the other side its output rises with distance from the line.
 I picture ReLU as folding the plane along that line.
 
+::: eli5
+A neuron is a doorbell that stays quiet until someone presses hard enough.
+Past that point, the harder the press, the louder it rings.
+Training decides what kind of press it listens for and how hard counts as enough.
+:::
+
 ## Layers, and why the bend matters
 
 A *layer* is many neurons reading the same input.
@@ -175,6 +181,12 @@ Both hidden units read the same sum $x_1 + x_2$, so you can draw the whole netwo
 
 Nobody builds networks by hand like this.
 In practice you start from random weights and let gradient descent find good ones, and that needs the gradient.
+
+::: eli5
+Send a picture through ten copy machines that only stretch, shrink or turn it, and you get what one machine with the right settings would give you.
+Layers without the bend are like that, so stacking them adds nothing.
+The bend is the fold that lets extra layers make shapes no single straight rule can, like the XOR pattern.
+:::
 
 ## Backpropagation
 
@@ -252,6 +264,12 @@ They're the local-derivative rules above, applied to every unit of a layer at on
 The bias gradients are $\partial L / \partial \hat y$ and $\partial L / \partial z$ themselves.
 The worked example below is these four lines in NumPy.
 
+::: eli5
+When a game of telephone goes wrong, you can walk back down the line once and ask each kid how much they changed the message.
+Each kid only has to know their own part.
+Backpropagation does that walk for the network, so one trip backward tells every weight how much it's to blame for the miss.
+:::
+
 ## Checking the gradient, then training
 
 Backprop code is easy to get slightly wrong (a transposed matrix, a missing factor of 2).
@@ -291,6 +309,13 @@ The XOR argument above showed no line works.
 Two units are enough in principle (the hand-built network uses two).
 But from a random start, gradient descent often gets stuck with a dead unit or a bad fold.
 When I pressed New start 20 times at each size and ran 1,000 steps, the network solved it 4 times with two hidden units, 12 times with three, and all 20 times with eight.
+
+::: eli5
+A calculator with a sticky key can give answers that look about right, so you check a few by hand.
+Wiggling one weight and watching the loss is the by-hand check for backprop: slow, but hard to get wrong.
+After that, training is one loop of guess, measure the miss and step downhill.
+A small network can still get stuck from a bad start, and a few extra hidden units make that much less likely.
+:::
 
 ## Worked example
 

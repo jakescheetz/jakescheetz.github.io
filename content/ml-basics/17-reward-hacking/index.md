@@ -121,6 +121,13 @@ Gao et al. show that noise alone can't make the true reward go down as the score
 (This holds when the noise is independent of the true reward and well behaved, normal for example.)
 So when the true reward does go down, the second kind is responsible.
 
+::: eli5
+A grader who sometimes adds or drops a point by accident still mostly rewards good work.
+A grader who has only seen one kind of answer can be way off on answers unlike anything they've seen.
+Training only sees the grade, so it finds the grader's mistakes along with real quality.
+Random slips only slow real progress down; when quality actually gets worse, the blind spots are to blame.
+:::
+
 ## Why the errors grow as training goes on
 
 The reward model learned from people's picks between $\pi_0$'s answers (unit 16).
@@ -177,6 +184,12 @@ It's large past 5, where $\pi_0$ rarely goes and the reward model never got a co
 The demo draws the toy and measures the error at three places.
 
 <figure class="widget demo" id="demo-proxy"></figure>
+
+::: eli5
+A taster who has only tried mild salsas might decide that spicier is always better, since that was true for every jar they tasted.
+Keep making it spicier to please them and you end up with something nobody can eat.
+Training moves the model away from the answers the reward model learned on, and that's where its mistakes get big and start to pay off.
+:::
 
 ## Best-of-n, and measuring how far it moves
 
@@ -263,6 +276,12 @@ After that the picks keep moving right.
 The blue score keeps climbing, and the orange score falls.
 The readout shows how unusual those picks are for $\pi_0$, which is the reason nobody corrected the reward model there.
 
+::: eli5
+Write lots of answers and keep the one the grader likes best, like rolling a die many times and keeping your top roll.
+The more tries you take, the more unusual your pick gets, though it gets unusual slowly.
+Pick from a few and the grader and people agree; pick from thousands and the winner sits where the grader is wrong, so its score goes up while people like it less.
+:::
+
 ## What Gao et al. measured
 
 [Gao, Schulman and Hilton (2023)](https://arxiv.org/abs/2210.10760) ran this on real language models.
@@ -297,6 +316,12 @@ Other results from the paper:
 - Larger proxy reward models overoptimize less, and the coefficients change smoothly enough with size to predict the peak gold score.
 - More comparison data helps too. Below about 2,000 comparisons the proxies were barely better than chance.
 - RL uses up far more KL than best-of-$n$ for the same change in score, so KL is a fair ruler within one method but not between methods.
+
+::: eli5
+The researchers kept a secret answer key the model never got to practice against.
+As the model chased its practice grader harder, the secret score climbed, then fell.
+Bigger practice graders built from more comparisons went wrong less, but the climb and fall still showed up.
+:::
 
 ## Two things people do about it
 
@@ -339,6 +364,12 @@ It leaves the part they tie to noise unchanged.
 That matches the toy: fresh comparisons can teach the reward model the missing $x^2/10$, but they can't remove $\varepsilon$.
 
 My post [Reward hacking from the ground up](../../posts/your-reward-model-is-an-attack-surface/) tells this as one story, including why it reminded me of fuzzing.
+
+::: eli5
+One fix is a leash: it doesn't make the grader any better, it only decides how far down the same road you go before stopping.
+The other fix is to ask people about the new answers the model is now writing, so the grader learns where it was wrong.
+Fresh questions fix the grader's blind spots, but they can't remove its everyday random slips.
+:::
 
 ## Worked example
 

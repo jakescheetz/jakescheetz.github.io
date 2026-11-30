@@ -112,6 +112,12 @@ GPT-2 stores `" tokenization"` as two tokens, `" token"` and `"ization"`.
 It stores my last name, `" Scheetz"`, as `" Sche"` and `"etz"`.
 The leading space is part of the token, which I'll come back to below.
 
+::: eli5
+Building everything from the tiniest Lego bricks takes forever, and a special piece for every possible thing needs a giant box that's still missing what you want.
+Tokenizers use medium pieces: common words get one piece, and rare words snap together from a few common ones.
+Each piece has a number, and that list of numbers is all the model sees.
+:::
+
 ## Byte-pair encoding
 
 *Byte-pair encoding* (BPE) builds a subword vocabulary from training text.
@@ -157,6 +163,13 @@ Split the new word into characters, then apply the merges in the order they were
 "newer" comes out as "new" + "e" + "r".
 The pair e + r appears only twice (inside "lower"), and ten merges ran out before reaching it.
 
+::: eli5
+If you typed "th" all day, you'd want one key that types both letters at once.
+BPE keeps adding keys like that, always for the pair that shows up most, including pairs of keys it already made.
+How many keys you add decides whether you end up closer to letters or to whole words.
+A word it has never seen still gets typed with the keys it learned, so it comes out as familiar pieces.
+:::
+
 ## What GPT-2 does
 
 GPT-2 runs BPE on bytes instead of characters.
@@ -191,6 +204,12 @@ The first three merges GPT-2 learned were space + t, space + a, and h + e.
 The model receives that one number and nothing that spells the word out.
 Whatever it knows about the letters inside a token, it had to pick up indirectly from training text.
 So asking GPT-2 how many r's are in "strawberry" asks about something its input doesn't contain.
+
+::: eli5
+Starting from the 256 bytes means GPT-2 can write down any text at all, emoji included, without ever saying "unknown."
+But a common word like "strawberry" arrives as one sealed box with a number on it.
+Asking how many r's are inside is asking about letters the model was never shown.
+:::
 
 ## Embeddings: one row per token
 
@@ -259,6 +278,12 @@ And $u_v = 0$ for every token not in the batch.
 So only the rows of tokens that appeared get a gradient through the lookup.
 (GPT-2 also reuses $E$ at the output end, which unit 13 covers, and that path reaches every row.)
 
+::: eli5
+Jersey number 13 isn't "a bit more" than number 12; it only tells you which player.
+So the model uses each token's number just to grab that token's own card from a big stack, and the card is a list of numbers it can learn.
+Those cards start out random and get filled in by training like any other weights.
+:::
+
 ## Similar tokens end up close
 
 Nobody writes the rows of $E$ by hand.
@@ -288,6 +313,12 @@ GPT-2's rows all lean a little toward one shared direction.
 If you subtract the average row from every row first, `" cat"` against `" however"` drops from 0.19 to 0.07.
 So read these numbers against each other.
 0.55 for `" cat"` and `" dog"` is high because the background is about 0.2.
+
+::: eli5
+Monday and Tuesday both fit the blank in "See you on ___."
+Nobody tells the model they're related, but training gives words that fit the same blanks rows that point almost the same way.
+That's why "lowest" and "highest" end up close too: they fit the same blanks, even though they mean opposite things.
+:::
 
 ## Worked example
 

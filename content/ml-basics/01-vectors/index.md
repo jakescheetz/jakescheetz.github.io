@@ -113,6 +113,18 @@ For two entries this is Pythagoras for a right triangle with sides $a_1$ and $a_
 Square each part, add the squares, and take the square root.
 So $\|(3, 4)\| = \sqrt{9 + 16} = 5$, and $\|(3, 1)\| = \sqrt{9 + 1} = \sqrt{10} \approx 3.16$.
 
+Why does the same recipe work past two entries?
+Take $(3, 4, 12)$ in 3D.
+The floor part, $(3, 4)$, has length 5 by the 2D rule.
+That length and the height 12 make another right triangle, so the full length is $\sqrt{5^2 + 12^2} = \sqrt{9 + 16 + 144} = 13$.
+Each new entry adds one more right triangle, which is one more square under the root.
+
+::: eli5
+A vector is a row of labeled boxes with a number in each one, like "3 steps right, 1 step up."
+Swap the boxes and you get different directions, so the order matters.
+Its length is how far you end up from where you started.
+:::
+
 ## The dot product
 
 The *dot product* answers one question: how much do two vectors point the same way?
@@ -142,20 +154,39 @@ A shadow that falls backward means a negative number.
 
 <figure class="widget demo" id="demo-dot"></figure>
 
-A second formula explains why the shadow works.
-The dot product also equals the two lengths times the cosine of the angle $\theta$ between the arrows:
+To turn the shadow into a formula we need one tool from trigonometry, the *cosine*.
+Draw an arrow of length 1 at some angle $\theta$ (theta) above the horizontal line.
+The cosine of $\theta$, written $\cos\theta$, is the length of that arrow's shadow on the horizontal line.
+
+- At 0° the arrow lies flat on the line, so its shadow is the whole arrow: $\cos 0° = 1$.
+- At 90° the arrow points straight up, so it has no shadow: $\cos 90° = 0$.
+- At 180° the arrow lies flat but points backward: $\cos 180° = -1$.
+- In between, the shadow shrinks smoothly. For example, $\cos 60° = 0.5$.
+
+A longer arrow casts a proportionally longer shadow.
+So if $b$ has length $\|b\|$ and sits at angle $\theta$ from $a$, its shadow on $a$'s line has length $\|b\|\cos\theta$.
+
+Here is the fact that ties the two pictures together.
+The dot product equals the length of $a$ times the length of $b$'s shadow on it:
 
 $$
 a \cdot b = \|a\|\,\|b\|\cos\theta
 $$
 
 ::: formula
-The first two factors are the [lengths](#a-vector-is-a-list-of-numbers) of $a$ and $b$, and $\theta$ (theta) is the angle between the two arrows.
+The first two factors are the [lengths](#a-vector-is-a-list-of-numbers) of $a$ and $b$, and $\theta$ is the angle between the two arrows.
 Lengths are never negative, so the sign of the dot product comes entirely from $\cos\theta$.
 :::
 
-Cosine is 1 at 0°, 0 at 90°, and −1 at 180°.
-That's why the sign of the dot product tells you the direction: positive when the vectors point the same way, zero at a right angle, negative when they point apart.
+Proving that this matches the multiply-and-add recipe takes a page of algebra (the law of cosines), so here's a check instead.
+Let $a = (1, 0)$, which lies on the horizontal line with length 1.
+Let $b = (0.5, 0.87)$, which is an arrow of length 1 at 60°.
+The recipe gives $1 \cdot 0.5 + 0 \cdot 0.87 = 0.5$.
+The shadow formula gives $1 \cdot 1 \cdot \cos 60° = 0.5$.
+They agree, and they agree for any pair you try.
+
+This is why the sign of the dot product tells you the direction.
+It's positive when the vectors point the same way, zero at a right angle, and negative when they point apart.
 
 Now try it yourself.
 Turn $b$ and change its length, and watch the shadow and the number move together.
@@ -163,6 +194,12 @@ Turn $b$ and change its length, and watch the shadow and the number move togethe
 <figure class="widget" id="dot-product">
 <figcaption>The orange segment is b's shadow on the line through a. Its signed length times |a| is the dot product. Drag the sliders, or let b rotate and watch the sign flip as b passes 90° from a.</figcaption>
 </figure>
+
+::: eli5
+Two kids each point somewhere.
+The dot product is one number for how much they agree.
+It's big when they point the same way, zero when one points sideways to the other, and negative when they point in opposite directions.
+:::
 
 ## Cosine similarity
 
@@ -188,6 +225,12 @@ It always sits between −1 and 1.
 
 It's the standard way to ask "do these two things mean something similar?", which comes up in unit 10.
 
+::: eli5
+A shout and a whisper can say the same words.
+Cosine similarity ignores how loud each one is and only checks whether they're saying the same thing.
+For arrows, it ignores how long they are and only checks whether they point the same way.
+:::
+
 ## A matrix is a stack of dot products
 
 A *matrix* is a grid of numbers.
@@ -208,6 +251,12 @@ There is one shape rule: the number of columns in $W$ has to equal the number of
 A $3 \times 2$ matrix takes 2 numbers in and gives 3 numbers out.
 A $3 \times 2$ matrix times a 3-entry vector doesn't work at all.
 Most of the shape errors you'll hit in NumPy or PyTorch come from breaking this rule.
+
+::: eli5
+A matrix is a row of judges, and each judge has a favorite direction.
+Show them a vector, and each judge holds up one score for how close it is to their favorite.
+The list of scores is the answer.
+:::
 
 ## Worked example
 

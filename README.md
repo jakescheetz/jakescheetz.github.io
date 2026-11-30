@@ -33,13 +33,13 @@ Each unit is `content/ml-basics/NN-slug/index.md` with `unit: N` (order, unique)
 Units get previous/next links, and a "done" checkbox whose state is kept in the reader's browser (`localStorage`).
 
 A quiz bank is a list of questions, each with `kind` (`term` or `apply`), `q`, `answer`, a list of `wrong` options and a `why`; use single-quoted YAML strings and `$…$` for math.
-Each unit page shows five random questions from its bank (mixing both kinds, options shuffled), and the review quiz on the course page draws ten from the units the reader has marked done.
+Each unit page shows five random questions from its bank (mixing both kinds, options shuffled), one at a time with the answer and its `why` after each, then a score; the review quiz on the course page draws ten from the units the reader has marked done.
 The build fails with a message if a question is missing a field.
 
 Put the term-by-term reading of a display equation in a `::: formula` fenced div right after it; it renders as a smaller, muted aside, so the main text has to make sense without it.
 A `::: done-when` div holds the unit's "You're done when" checklist.
 
-Units are written at an eighth-grade to high-school reading level and share one shape: a `::: why` box ("Why this matters") in place of an intro, the concept sections, a worked example, a `::: real-world` box ("Where you'll see it"), "Where this shows up later", a `::: review` box holding a definition list of the key terms, a `::: say` box ("The short version"), then the self-test, the done-when list and further reading.
+Units are written at an eighth-grade to high-school reading level and share one shape: a `::: why` box ("Why this matters") in place of an intro, the concept sections (each ending in a `::: eli5` note, "Like I'm five": two to four plain sentences with an everyday picture of the section's takeaway), a worked example, a `::: real-world` box ("Where you'll see it"), "Where this shows up later", a `::: review` box holding a definition list of the key terms, a `::: say` box ("The short version"), then the self-test, the done-when list and further reading.
 Other units link to section anchors, so don't rename a `##` heading without updating those links.
 
 A step-through animation is an empty `<figure class="widget demo" id="demo-name"></figure>` filled by `Learn.demo(figure, { height, label, steps, draw })` in the unit's `widgets.js`.

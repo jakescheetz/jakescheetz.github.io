@@ -130,6 +130,12 @@ The direction is already accurate, and the step is limited by $\eta$ and the sha
 Below that size, a GPU works through a batch's examples in parallel, so a bigger batch often costs little extra time per step.
 That's why large models use big batches: [LLaMA](https://arxiv.org/abs/2302.13971)'s were 4 million tokens per step.
 
+::: eli5
+Ask one person in a crowd which way the beach is, and you get a quick answer that's sometimes wrong.
+Ask a bunch and go with the average, and you get a better answer more slowly, though past a point asking more people barely helps.
+Small batches are the quick, shaky answers, and with a fixed step size those shakes keep you wobbling around the bottom instead of stopping on it.
+:::
+
 ## Momentum
 
 [Unit 4's stretched bowl](../04-gradient-descent/#the-learning-rate) had two problems at once.
@@ -181,6 +187,13 @@ At the same $\eta$, $\beta = 0.9$ takes 101 steps.
 Ten times the step along the floor carries it past the bottom, and it swings back and forth across it several times before settling.
 With $\beta = 0.9$ you'd normally lower $\eta$.
 At $\eta = 0.05$ it takes 67 steps, against 171 for plain gradient descent at that rate.
+
+::: eli5
+A kid on a skateboard who keeps getting pushed the same way builds up speed.
+Pushes that keep switching sides mostly cancel, so the wobble stays small.
+Momentum gives the steps that same memory, speeding up along the long gentle slope and calming the back-and-forth.
+Too much of it, though, and it rolls right past the bottom and has to swing back.
+:::
 
 ## Adam
 
@@ -269,6 +282,13 @@ After 600 steps gradient descent and momentum are still 0.0068 and 0.0025 above 
 "1000× tilted 45°" keeps the same stretch and only turns it.
 Now Adam doesn't get there in 600 steps either.
 
+::: eli5
+Tell a toddler and a grown-up to take ten steps, and they end up very different distances away.
+Adam sizes every setting's step to its own usual push, so each one moves about the same small amount.
+A setting whose pushes keep agreeing takes a full step, and one whose pushes keep flip-flopping takes a small one.
+That fixes problems where one setting is much steeper than the rest, but not when the steepness runs on a slant across several.
+:::
+
 ## Weight decay and AdamW
 
 [Unit 6](../06-generalization/#weight-decay-early-stopping-and-more-data) kept weights small by adding a penalty $\frac{\lambda}{2}\|\theta\|^2$ to the loss.
@@ -303,6 +323,12 @@ This is the form PyTorch's `AdamW` uses.
 Take $\eta = 3 \times 10^{-4}$ and $\lambda = 0.1$ (LLaMA's peak learning rate for its smaller models, and its weight decay).
 The factor is $1 - 0.00003$.
 10,000 steps of that alone would shrink a weight to 0.74 of its size.
+
+::: eli5
+Weight decay is a gardener clipping every hedge by the same small fraction each day.
+Hide the clipping inside Adam's step and Adam resizes it along with everything else, so weights with big pushes barely get clipped and quiet ones get clipped hard.
+AdamW keeps the clipping outside Adam's step, so every weight gets the same trim again.
+:::
 
 ## Learning-rate schedules
 
@@ -358,6 +384,12 @@ Cosine decay ends 0.007 above it, because it slowed down before arriving.
 
 Warmup barely changes this bowl's numbers (0.012 either way).
 A two-parameter bowl has none of the random weights or short $\hat s$ history that warmup is meant for.
+
+::: eli5
+Walking into a dark room, you go slowly until your eyes adjust, move quickly across, then slow down as you reach the chair.
+Training does the same with its step size.
+Small steps at first while its running averages are still guesses, big steps in the middle, and small steps at the end so the noisy bouncing settles into the bottom.
+:::
 
 ## Worked example
 

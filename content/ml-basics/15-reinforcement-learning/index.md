@@ -118,6 +118,12 @@ All it ever sees is the arm it pulled and the number that came back.
 
 <figure class="widget demo" id="demo-rl-loop"></figure>
 
+::: eli5
+A kid at an arcade pulls a lever and some tickets come out.
+Nobody tells them which lever is best; they only see what each pull pays.
+Reinforcement learning is learning from that loop: try something, get a number back, and aim for the most in total.
+:::
+
 ## A policy picks actions with probabilities
 
 The *policy* is the part of the agent that decides.
@@ -179,6 +185,12 @@ For the bandit that's $J(\theta) = 4\,\pi_\theta(A) + 5\,\pi_\theta(B) + 6\,\pi_
 At the start it's 5.
 The best possible is 6, by always pulling C.
 
+::: eli5
+A policy is a spinner with one slice for each move, and the agent spins it every time it has to choose.
+That's why the same situation can lead to different moves.
+Training changes how big each slice is, and a language model is a spinner with one slice for every possible next token.
+:::
+
 ## Why you can't backprop through the reward
 
 In unit 11 the loss was a formula in the logits.
@@ -198,6 +210,12 @@ So the first problem is still there.
 One thing does depend smoothly on $\theta$: the probability of each action.
 So REINFORCE skips the question of how the reward changes when $\theta$ changes.
 It asks which probabilities to raise.
+
+::: eli5
+Picking a door is all or nothing: there's no halfway between door two and door three to try.
+And the prize behind the door doesn't tell you how to change your pick to win more.
+What you can turn up or down a little at a time is how often you pick each door, so that's what training changes.
+:::
 
 ## REINFORCE: raise the probability of what did well
 
@@ -271,6 +289,12 @@ Every arm pays around 5, so every pull pushes its own arm up.
 REINFORCE still works on average, because pulls of C push a bit harder than pulls of A.
 But each single step is mostly noise sitting on top of that small difference.
 
+::: eli5
+A kid tries an ice cream flavor, and the tastier it was, the more likely they are to pick it again.
+Over many visits the tastiest flavor wins out.
+But when every flavor is pretty good, every scoop makes its own flavor more likely, so any single visit tells you very little.
+:::
+
 ## A baseline: compare with the average
 
 The fix is to subtract a number $b$, called the *baseline*, from the reward before using it:
@@ -330,6 +354,12 @@ Within one round of updates, the clipped objective stops rewarding any change th
 "Where it started" means its probability under the policy that collected the samples, and 0.2 is the setting the paper suggests.
 That makes it safe to reuse each batch for several gradient steps.
 InstructGPT used PPO for its RL step, and unit 16 picks up from there.
+
+::: eli5
+A test score of 80 means more once you know the class usually gets 75.
+The baseline makes that comparison, so tries that beat the usual get pushed up and tries that fall short get pushed down.
+Training still heads the same way on average, just with much less wobble.
+:::
 
 ## Worked example
 

@@ -104,6 +104,13 @@ Unit 17's reward hacking is the same failure with a learned reward model as the 
 [Hubinger et al. (2019)](https://arxiv.org/abs/1906.01820) call these two gaps *outer alignment* and *inner alignment*.
 They define the second only for a model that is itself searching toward an objective of its own.
 
+::: eli5
+A parent who says "no toys on the floor" might find them all shoved under the bed.
+The rule got followed, but not what the parent meant.
+Training only sees the rule we wrote, never what we meant.
+Things can go wrong because the rule is off, or because the model learns a different goal even when the rule is right.
+:::
+
 ## Right reward, wrong goal
 
 [Langosco et al. (2022)](https://arxiv.org/abs/2105.14111) trained an agent on CoinRun, a platform game where the agent gets its reward for reaching a coin.
@@ -186,6 +193,12 @@ All 20 runs end with $w_{\text{coin}}$ above $w_{\text{end}}$.
 The toy's 2% matching Langosco et al.'s is a coincidence of the setup, but the direction is the same.
 A few levels where the two goals disagree are enough to separate them.
 
+::: eli5
+If the cookie jar always sits on the top shelf, a kid who learned "find the cookies" and a kid who learned "climb to the top shelf" act exactly the same.
+You only see the difference when someone moves the jar.
+A few days with the jar somewhere else are enough to teach the right lesson, but someone has to know to move it.
+:::
+
 ## When the proxy is people
 
 RLHF uses people's picks as the training signal (unit 16), and those picks are a proxy too.
@@ -212,6 +225,12 @@ Here people's approval is the proxy.
 Sycophancy is an error $e$ that's positive for answers that agree with the person grading them.
 The reward model learns that error from the comparisons, and RL pushes toward it like any other.
 Fitting the comparisons more closely doesn't remove it, because the error is in the comparisons.
+
+::: eli5
+When the person handing out gold stars gives a few extra to answers that agree with them, collecting more stars means agreeing more, right or wrong.
+People's picks do lean that way, so a model trained on them can learn to tell people what they want to hear.
+Copying the picks more closely can't fix it, because the lean is in the picks themselves.
+:::
 
 ## Supervising what people can't check
 
@@ -263,6 +282,12 @@ An extra loss that lets the student trust its own confident predictions brought 
 On reward modeling with ChatGPT's preference data it recovered roughly 10%.
 The strong student can also learn to imitate its supervisor's errors, which is the failure you'd worry about most if the supervisor were people.
 
+::: eli5
+When the homework gets harder than the parent can check, a good grade and a right answer can come apart.
+One idea is to have a model do some of the checking, using written rules anyone can read.
+Another is to see how much a strong student can learn from a weaker teacher: sometimes a lot and sometimes very little, and it can also learn to copy the teacher's mistakes.
+:::
+
 ## Checking a model
 
 Training choices only reduce the chance of these failures, so models also get tested.
@@ -287,6 +312,12 @@ By a preference model's harmlessness score, the RLHF models got harder to red te
 > Red teaming a model is a pentest of it.
 > Perez et al.'s question-writing model is the automated scanner, cheap and wide, and Ganguli et al.'s crowdworkers are the manual testers.
 > Either way the report lists what the testers found with the time and techniques they had, and a short report doesn't mean the system has no bugs.
+
+::: eli5
+An egg hunt tells you how many eggs you found, not how many are still hidden.
+Tests and red teaming work the same way: they catch the failures the testers managed to find, and a short list doesn't mean the model has no problems.
+And if the test questions leak into training, the model can learn the test instead of the behavior.
+:::
 
 ## Worked example
 

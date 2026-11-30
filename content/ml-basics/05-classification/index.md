@@ -156,6 +156,12 @@ One more link adds $0.5$, which multiplies them by $e^{0.5} \approx 1.65$.
 Scores that get fed into a sigmoid are often called *logits*, after this log-odds function.
 Unit 11 uses the same name.
 
+::: eli5
+Playing detective, you give each clue some points: a few for every link, more for every exclamation mark.
+A big pile of points means "probably spam," but the pile could be any number at all.
+So the model squashes the total into a number between 0 and 1, which you can read as how likely the email is to be spam.
+:::
+
 ## The decision boundary is a line
 
 To turn the probability into a yes or no, call an email spam when $p \ge 0.5$.
@@ -204,6 +210,12 @@ The straight line is also the model's limit.
 If spam sat in two opposite corners of the plot, no single line could fence it off.
 Unit 8's XOR example is the standard case.
 A neural network gets around it by learning new features first.
+
+::: eli5
+Draw one straight chalk line across the playground, and everyone on one side is "spam" while everyone on the other side is "not spam."
+Kids standing right on the line are the ones the model can't decide about, and the farther from the line, the surer it is.
+One straight line can't fence off kids standing in two opposite corners, and that's this model's limit.
+:::
 
 ## Log loss
 
@@ -271,6 +283,12 @@ Log loss, as the next section shows, pushes with $p - y = -0.9975$, about 200 ti
 With squared error the model learns slowest from exactly the emails it's most wrong about.
 
 <figure class="widget demo" id="demo-push"></figure>
+
+::: eli5
+In a guessing game where you also say how sure you are, a sure right answer costs almost nothing and a "maybe" costs a little.
+A sure wrong answer costs a lot, and the surer you were, the bigger the bill, with no limit.
+Log loss charges the model the same way, so it pushes hardest on the mistakes it was most confident about.
+:::
 
 ## Training with gradient descent
 
@@ -352,6 +370,12 @@ Once every email is on its correct side, making $w$ longer pushes every $p$ clos
 The loss never reaches 0, so $w$ never stops growing.
 After 10,000 steps $\|w\|$ is 2.44, the loss is 0.0175, and both are still moving.
 Unit 6 adds a penalty on the size of $w$ that stops this.
+
+::: eli5
+Training is a tug-of-war where every email grabs the rope.
+Spam emails pull toward "call emails like me spam," normal emails pull the other way, and the more wrong the model is about an email, the harder it pulls.
+Emails the model already gets right barely pull at all, so the effort goes into fixing mistakes.
+:::
 
 ## Worked example
 

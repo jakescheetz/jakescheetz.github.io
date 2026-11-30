@@ -118,10 +118,19 @@ This is the same ratio as before at a general point $x$.
 The $\lim_{h \to 0}$ in front reads "the value the ratio settles on as $h$ shrinks toward 0," which is what the 7, 6.1, 6.01 sequence was doing.
 :::
 
-For $x^2$ the algebra is clean.
-$(x + h)^2 - x^2 = 2xh + h^2$, so the ratio is exactly $2x + h$.
+For $x^2$ you can do the shrinking exactly, with algebra instead of a calculator.
+Multiply out the square: $(x + h)^2 = x^2 + 2xh + h^2$.
+Subtract $f(x) = x^2$ and the top of the ratio is $2xh + h^2$.
+Divide by $h$ and the ratio is exactly $2x + h$.
+That matches the numbers above: at $x = 3$ it gave $6 + 1$, $6 + 0.1$ and $6 + 0.01$.
 Let $h$ go to zero and you're left with $f'(x) = 2x$.
 At $x = 3$ that's 6, which matches the animation.
+
+::: eli5
+Walking on a hill, the slope is how steep the ground is right where you're standing.
+The derivative is that steepness as a number.
+It tells you how much higher or lower you'll be after one tiny step forward.
+:::
 
 In practice I use a derivative as an exchange rate.
 Nudge the input by a small $h$, and the output moves by about $f'(x)$ times the nudge.
@@ -157,7 +166,8 @@ A few shortcut rules cover nearly everything in this course.
 
 The *power rule*: the derivative of $x^n$ is $n x^{n-1}$.
 Bring the power down in front, then lower the power by 1.
-So $x^2$ gives $2x$, $x^3$ gives $3x^2$, and $x$ gives 1.
+So $x^2$ gives $2x$, which is what the limit gave us above, $x^3$ gives $3x^2$, and $x$ (which is $x^1$) gives $1 \cdot x^0 = 1$.
+Each one comes from the same multiply-out-and-shrink algebra; I'll take the rule as given from here on.
 
 Three small rules go with it.
 A plain number (a constant) has derivative 0, because it never changes.
@@ -180,10 +190,15 @@ L(w) = (2w - 3)^2
 $$
 
 Squaring the gap makes misses in either direction count as positive loss.
-Split it into two steps: first $u = 2w - 3$, then $L = u^2$.
+The loss is 0 only when $2w = 3$, so the best weight is $w = 1.5$.
+
+You could multiply out the square and use the power rule, but the chain rule is faster and it's the one that scales to big models.
+Split the loss into two steps: first $u = 2w - 3$ (the miss), then $L = u^2$ (the squared miss).
 Each step has its own exchange rate.
-$u$ moves 2 times as much as $w$, so $\frac{du}{dw} = 2$.
-$L$ moves $2u$ times as much as $u$, so $\frac{dL}{du} = 2u$.
+
+- $u = 2w - 3$: the 2 stays in front, $w$ has derivative 1, and the constant $-3$ has derivative 0. So $u$ moves 2 times as much as $w$, and $\frac{du}{dw} = 2$.
+- $L = u^2$: the power rule with $u$ as the input gives $\frac{dL}{du} = 2u$.
+
 A nudge to $w$ passes through both steps, so the two rates multiply:
 
 $$
@@ -197,7 +212,7 @@ The first factor is the rate of the second step and the second factor is the rat
 
 <figure class="widget demo" id="demo-chain"></figure>
 
-At $w = 1$ we get $u = -1$ and $\frac{dL}{dw} = -4$.
+At $w = 1$ the miss is $u = 2 \cdot 1 - 3 = -1$, so $\frac{dL}{dw} = 2 \cdot (-1) \cdot 2 = -4$.
 The sign is negative because $w = 1$ is below the best weight, 1.5, so increasing $w$ lowers the loss.
 
 Notice the direction in the animation.
@@ -210,6 +225,12 @@ The effect of one weight on the loss is the rates along the way, multiplied toge
 When a value feeds into several later steps, you multiply along each route and add the routes up.
 Unit 8 computes these products efficiently by starting at the loss and working backward, which is what *backpropagation* means.
 
+::: eli5
+Three gears are linked in a row.
+If the first turns the second twice as fast, and the second turns the third three times as fast, the first turns the third six times as fast.
+The chain rule is that: to see how a knob at the start moves the loss at the end, multiply the speed-ups along the way.
+:::
+
 ## More than one input
 
 A loss depends on many parameters at once, so we need derivatives for functions of several inputs.
@@ -219,13 +240,16 @@ $$
 f(x, y) = x^2 + 3y^2
 $$
 
-Its graph is a bowl with its lowest point at $(0, 0)$.
-The bowl is stretched, so the sides are steeper in the $y$ direction than in $x$.
+Its graph is a bowl.
+Squares are never negative, so $f$ is never below 0, and it's exactly 0 only when $x = 0$ and $y = 0$.
+So the lowest point is $(0, 0)$.
+The 3 in front of $y^2$ stretches the bowl: moving in $y$ raises $f$ three times as much as the same move in $x$, so the sides are steeper in the $y$ direction.
 
 A *partial derivative* nudges one input and freezes all the others.
 For $\frac{\partial f}{\partial x}$, treat $y$ as a constant.
-Then $3y^2$ contributes nothing, and $\frac{\partial f}{\partial x} = 2x$.
-In the same way, $\frac{\partial f}{\partial y} = 6y$.
+Then $3y^2$ is just a fixed number, so it contributes 0, and the power rule on $x^2$ gives $\frac{\partial f}{\partial x} = 2x$.
+For $\frac{\partial f}{\partial y}$, freeze $x$ instead.
+Now $x^2$ contributes 0, and $3y^2$ gives $3 \cdot 2y = 6y$ (the 3 stays in front).
 The curly $\partial$ is a reminder that there are other inputs and they're being held still.
 
 The *gradient*, written $\nabla f$, collects all the partial derivatives into one vector:
@@ -243,6 +267,12 @@ At the point $(1, 1)$ that's $(2, 6)$.
 For a model, the gradient of the loss has one entry per parameter.
 A model with a billion parameters has a gradient with a billion entries.
 
+::: eli5
+A sound mixer has many sliders.
+For each slider, the gradient answers "if I push this one up a hair, does the song get louder or quieter, and by how much?"
+It's all of those answers written down together as one list.
+:::
+
 ## The gradient points uphill
 
 The gradient has three key facts.
@@ -256,8 +286,12 @@ The gradient has three key facts.
 Why is the gradient the steepest direction?
 This ties back to unit 1.
 Start at a point $v$ and take a small step $s = (s_1, s_2)$.
-The $x$ part of the step changes $f$ by about $\frac{\partial f}{\partial x} s_1$, and the $y$ part changes it by about $\frac{\partial f}{\partial y} s_2$.
-For small steps the two changes add:
+Do the step in two moves: first $s_1$ along $x$, then $s_2$ along $y$.
+The first move changes $f$ by about $\frac{\partial f}{\partial x} s_1$, from the one-input exchange rate.
+The second move changes it by about $\frac{\partial f}{\partial y} s_2$.
+Strictly, that second rate should be measured at the spot where the first move landed, not at $v$.
+But the move was tiny, so the slope there is almost the same, and the error shrinks faster than the step does.
+So for small steps the two changes just add:
 
 $$
 f(v + s) \approx f(v) + \nabla f \cdot s
@@ -291,6 +325,12 @@ In the widget, the gradient at $(1, 1)$ doesn't point straight away from the bot
 It leans toward $y$, because $f$ climbs three times faster in $y$ there.
 Unit 4 shows what this does to gradient descent in a stretched bowl.
 
+::: eli5
+Standing on a hillside with your eyes closed, you can still feel which way the ground rises most steeply.
+The gradient is an arrow pointing that way, and it's longer where the hill is steeper.
+To get down fastest, walk the opposite way.
+:::
+
 ## Checking a gradient with nudges
 
 Gradients worked out by hand are easy to get wrong, and so is code that computes them.
@@ -309,6 +349,10 @@ This is called a *central difference*.
 Checking both sides is more accurate than checking one.
 The one-sided version is off by an amount proportional to $h$ (for $x^2$ it's off by exactly $h$, which is the 6.1 from earlier).
 The central version is off by an amount proportional to $h^2$, which is much smaller.
+You can see why with $x^2$.
+Multiply out both squares: $(x + h)^2 - (x - h)^2 = 4xh$, because the $x^2$ and $h^2$ terms cancel.
+Divide by $2h$ and you get exactly $2x$.
+The errors on the two sides lean opposite ways and cancel, which a one-sided check can't do.
 In the worked example below, with $h = 10^{-5}$, the estimate for $L$ lands within about $4 \times 10^{-12}$ of the exact $-4$, and that leftover is floating-point rounding.
 
 So why not train this way?
@@ -317,6 +361,12 @@ Each knob needs 2 extra runs of the model.
 A model with a million parameters would need two million runs for a single gradient.
 Backpropagation gets every partial derivative for about the cost of one extra run.
 So the nudge test is only used to spot-check a few entries, and the real gradient comes from the chain rule.
+
+::: eli5
+To check a recipe you worked out on paper, you can just bake it and taste.
+Wiggling each knob and watching the output is that taste test for a gradient.
+It's slow, so you only use it to spot-check the answer you worked out.
+:::
 
 ## Worked example
 

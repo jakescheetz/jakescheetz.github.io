@@ -207,24 +207,33 @@ span.cyan { color: var(--accent-cyan); }
   margin-bottom: 0;
 }
 
-/* Quizzes: questions drawn at random by assets/learn.js from a hidden .quiz-bank. */
-.quiz-list > li {
-  display: grid;
-  grid-template-columns: 4ch 1fr;
+/* Quizzes: assets/learn.js draws questions at random from a hidden .quiz-bank and shows them
+   one at a time in a bordered card: count, prompt, a blank line, the options, then feedback. */
+.quiz-card {
+  border: var(--border-thickness) solid var(--text-color);
+  padding: calc(var(--line-height) - var(--border-thickness)) calc(2ch - var(--border-thickness));
+  margin-bottom: var(--line-height);
 }
-.quiz-list > li + li {
+.quiz-card > * {
+  margin: 0;
+}
+.quiz-card > * + * {
   margin-top: var(--line-height);
 }
-.quiz-list > li::before {
-  grid-column: 1;
-  grid-row: 1;
-}
-.quiz-list > li > * {
-  grid-column: 2;
-  margin: 0;
+.quiz-count {
+  font-variant-numeric: tabular-nums;
 }
 .quiz-prompt {
   font-weight: var(--font-weight-medium);
+}
+.quiz-prompt > * {
+  margin: 0;
+}
+/* Half a line between options: breaks the line grid on purpose, because touching rows of
+   options were the crowded part. */
+.quiz-choices {
+  display: grid;
+  row-gap: calc(var(--line-height) / 2);
 }
 .quiz-choice {
   display: grid;
@@ -250,14 +259,33 @@ span.cyan { color: var(--accent-cyan); }
   color: var(--accent-orange);
   text-decoration: line-through;
 }
-.quiz-list > li > .quiz-mark {
-  margin-top: var(--line-height);
+.quiz-feedback {
+  border-top: var(--border-thickness) dashed var(--text-color-alt);
+  padding-top: calc(var(--line-height) - var(--border-thickness));
 }
-.quiz-mark.missed {
+.quiz-feedback > *, .quiz-why > * {
+  margin: 0;
+}
+.quiz-mark {
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-green);
+}
+.quiz-mark.missed, .quiz-recap .missed {
   color: var(--accent-orange);
 }
-.quiz-why > * {
+.quiz-recap .done {
+  color: var(--accent-green);
+}
+.quiz-recap > p {
+  display: grid;
+  grid-template-columns: 3ch 1fr;
   margin: 0;
+}
+.quiz-recap > p > * {
+  margin: 0;
+}
+.quiz-recap > p > span + span {
+  color: var(--text-color);
 }
 .quiz-result {
   font-weight: var(--font-weight-bold);
@@ -265,6 +293,10 @@ span.cyan { color: var(--accent-cyan); }
 .quiz-filter {
   font-weight: var(--font-weight-normal);
   margin-bottom: var(--line-height);
+}
+.quiz button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 /* Step-through animation: <figure class="widget demo" id="…"></figure>, filled by Learn.demo(). */
@@ -318,6 +350,24 @@ figure.demo .demo-cap {
 .review::before { content: "Quick review"; }
 .say { border-color: var(--accent-blue); }
 .say::before { content: "The short version"; color: var(--accent-blue); }
+
+/* `::: eli5` at the end of a concept section: the plain-words takeaway. Lighter than the boxes
+   above (a rule on the left, no full border) because every section has one. */
+.eli5 {
+  border-left: calc(var(--border-thickness) * 2) solid var(--accent-purple);
+  padding-left: calc(2ch - var(--border-thickness) * 2);
+  margin-bottom: var(--line-height);
+}
+.eli5::before {
+  content: "Like I'm five";
+  display: block;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  color: var(--accent-purple);
+}
+.eli5 > p {
+  margin: 0;
+}
 
 /* Quick review: a definition list, term on its own line and the meaning indented under it. */
 .review dl {

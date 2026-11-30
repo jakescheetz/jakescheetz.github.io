@@ -126,6 +126,13 @@ I've cut the vocabulary down to eight candidates with made-up logits.
 A real model spreads its probability over its whole vocabulary (50,257 tokens for GPT-2).
 Eight keeps the numbers readable.
 
+::: eli5
+Telling a story one word at a time, you read everything so far, add one word, and go again.
+The model works the same way, which is why long answers show up a piece at a time.
+Its only job is to say how likely each next word is.
+Picking one is a separate rule that you set when you run it, not something it learned.
+:::
+
 ## Greedy decoding, and why it repeats itself
 
 The simplest rule is to always take the most likely token.
@@ -154,6 +161,12 @@ Human-written text did that 0.28% of the time.
 Human text also isn't the most probable text.
 Score a human-written passage token by token, and it keeps landing on tokens the model rated unlikely.
 So a decoder that always takes the top token writes more predictably than any person.
+
+::: eli5
+If you always follow the most worn path through the woods, you can end up walking in circles, because each lap wears that path deeper.
+Always taking the single most likely word works the same way: once a phrase repeats, repeating tends to stay the top choice and it rarely gets out.
+Real people don't always say the most likely thing either.
+:::
 
 ## Temperature
 
@@ -200,6 +213,12 @@ As $T$ grows, every token heads toward probability $1/V$.
 
 The order never changes.
 Dividing by a positive number keeps the logits in the same order, so the most likely token stays the most likely at every temperature.
+
+::: eli5
+Sampling is drawing from a hat where each word gets tickets based on how likely it is, so the favorite usually wins but not always.
+Turning the temperature down hands the favorite even more tickets, and turning it up evens the counts out.
+The order never changes: the word with the most tickets keeps the most at every setting.
+:::
 
 ## Cutting off the tail: top-k and top-p
 
@@ -266,6 +285,12 @@ A higher temperature flattens $p$, so it takes more tokens to reach 0.9: at $T =
 <figcaption>Blue bars are the distribution actually sampled from, after temperature, the top-k and top-p cuts, and renormalizing. Greyed tokens are cut, and their faint bars show the probability they lost. The tick on a blue bar marks where it ended before renormalizing. "Sample 20" draws 20 tokens from the blue bars; moving a slider clears the counts.</figcaption>
 </figure>
 
+::: eli5
+When a class picks a field trip, a few silly ideas like "the moon" always get a vote or two.
+Cutting the tail means crossing off those long shots before the random pick, since one bad pick sticks around and steers everything after it.
+Top-k always keeps the same number of ideas, while top-p keeps just enough to cover most of the votes: one or two when the class mostly agrees, many when it doesn't.
+:::
+
 ## Same model, different behavior
 
 Everything above happens after the model has produced $p$.
@@ -280,6 +305,12 @@ If you test a prompt once at $T = 0$, you've seen one path through the distribut
 Say a bad answer has probability 0.02 per attempt at $T = 1$.
 Greedy decoding may never show it.
 Someone who can resample will see it about twice per hundred tries, since the [expected count](../03-probability/#expectation-spread-and-sampling) in 100 independent tries is $100 \times 0.02 = 2$.
+
+::: eli5
+A deck of cards stays the same between deals, but the hand you get does not.
+What you're really testing is the model plus the way its words get picked, and trying a prompt once shows you only one hand.
+A rare bad answer can hide from a single careful try and still turn up for someone who tries again and again.
+:::
 
 ## Worked example
 

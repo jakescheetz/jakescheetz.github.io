@@ -139,6 +139,12 @@ With $h + f(h)$, the derivative of the output with respect to $h$ is the identit
 The identity part gives the gradient a direct path back to the embeddings, however many blocks sit on top.
 It's a big part of why stacks as deep as GPT-3's 96 blocks still train.
 
+::: eli5
+A pot of soup goes down a line of cooks, and each cook stirs in something new without pouring anything out.
+Each token's vector is that pot: every part of the model reads it and adds its own bit.
+Because nothing is thrown away, the starting ingredients are still there at the top, and learning has a straight path back down through even very tall stacks.
+:::
+
 ## Inside one block
 
 A block runs its two sublayers one after the other.
@@ -199,6 +205,12 @@ GPT-2 uses GELU, a smoothed version of ReLU, as the nonlinearity.
 Per block, attention has about $4d^2$ weights and the MLP about $8d^2$.
 So two thirds of a block's weights sit in its MLP.
 
+::: eli5
+A block works like a class project in two steps: first each kid gathers notes from classmates, then each kid works alone on what they gathered.
+Attention is the gathering step, and the MLP is the working-alone step.
+Before each step, the input is rescaled to a steady size, so neither step gets thrown off as the stream grows.
+:::
+
 ## Telling positions apart
 
 Attention by itself has no idea what order the tokens are in.
@@ -225,6 +237,12 @@ They rotate each query and key vector by an angle that depends on its position, 
 The rotation is set up so that $q \cdot k$ depends on how far apart the two tokens are, and their absolute positions drop out.
 Either way, someone has to put position in on purpose.
 
+::: eli5
+Pour letter tiles into a bag and you can't tell "dog bites man" from "man bites dog."
+Attention sees words a lot like that bag, so the model has to stamp each word with its place in line.
+Different models stamp the order in different ways, but someone always has to put it in on purpose.
+:::
+
 ## From the top of the stream to a prediction
 
 After the last block comes one more layer norm.
@@ -247,6 +265,13 @@ Because of the causal mask in every attention layer, nothing at position $i$ has
 So one forward pass over $n$ tokens gives $n$ predictions, and none of them saw its answer.
 The training loss averages the [cross-entropy](../11-next-token-prediction/#the-loss-log-of-the-right-answers-probability) over all of them.
 When generating text (unit 14), the model uses only the last position's logits.
+
+::: eli5
+Every word in the sentence fills in its own blank: "what comes after me?"
+At the top, a word's vector becomes a score for every token the model knows, and those scores become the odds for the next one.
+One pass through the model fills in every blank at once for training, and none of them got to peek at its answer.
+When the model writes new text, it only uses the guess from the last word.
+:::
 
 ## Worked example
 

@@ -110,6 +110,12 @@ $$
 
 in that order, so it already leans toward "mat".
 
+::: eli5
+Before it guesses, the model gives every word it knows a score for how well it fits next, like points on a scoreboard.
+After "the cat sat on the," "mat" gets lots of points and "ran" gets very few.
+These are just points, not chances yet: they can go below zero and don't add up to anything in particular.
+:::
+
 ## Softmax turns scores into probabilities
 
 *Softmax* is the function that turns the $V$ logits into probabilities.
@@ -147,6 +153,12 @@ Mat and floor differ by 1 in the example, and $0.603 / 0.222 \approx 2.72$.
 
 Softmax is the many-class version of the sigmoid from [unit 5](../05-classification/#from-a-score-to-a-probability).
 With two tokens, dividing top and bottom by $e^{z_1}$ gives $p_1 = 1 / (1 + e^{-(z_1 - z_2)}) = \sigma(z_1 - z_2)$, the sigmoid of the gap between the two logits.
+
+::: eli5
+Softmax turns those points into slices of one pie.
+Every word gets a slice, a higher score always gets a bigger slice, and the slices always make one whole pie.
+Only the gaps between scores matter, so giving every word ten bonus points leaves every slice the same size.
+:::
 
 ## The loss: −log of the right answer's probability
 
@@ -193,6 +205,13 @@ Now move the logits yourself and watch the probabilities and the loss change tog
 <figure class="widget" id="softmax-loss">
 <figcaption>Drag the logits and watch the probabilities (mat in blue) and the loss. The curve on the right is −log p, with the dot at p(mat). Step does one gradient step on the logits, z ← z − (p − y); Train keeps stepping. Try pushing floor up and mat down to see how fast the loss climbs.</figcaption>
 </figure>
+
+::: eli5
+In a guessing game, you spread 100 marbles over the possible answers before the answer is revealed.
+Your penalty depends only on how many marbles you put on the right one.
+Lots of marbles means almost no penalty, and almost none means a big penalty that keeps growing with no ceiling.
+That's what makes a confident wrong guess so costly.
+:::
 
 ## The gradient is p − y
 
@@ -243,6 +262,12 @@ They come from the parameters $\theta$ through $z = W_U h$.
 Backpropagation ([unit 8](../08-neural-networks/#backpropagation)) starts from $p - y$ and carries it back through every weight.
 The Step button in the widget above skips that and moves the logits directly, which is enough to see which way they want to go.
 
+::: eli5
+If you were pretty sure the answer was "floor" and it turned out to be "mat," you'd lean away from "floor" and toward "mat" next time.
+The nudge for each word is how far your belief in it was from the truth.
+So the wrong guess you liked most gets pushed down hardest, words you'd already ignored barely move, and the bigger the miss, the bigger the push toward the right answer.
+:::
+
 ## Every position is a training example
 
 Training text gives you a prediction at every position, and the labels are free.
@@ -288,6 +313,12 @@ A model whose logits are all equal gives every token probability $1/V$.
 Its loss is $\log V$ and its perplexity is $V$.
 For GPT-2's vocabulary that's $\log 50257 = 10.82$.
 A freshly initialized model starts roughly there, since its logits begin close to zero.
+
+::: eli5
+One sentence is a whole stack of flashcards: cover up the rest after any word and guess what comes next, then slide over one word and do it again.
+The answers are already printed in the text, so nobody has to write them.
+The model checks every guess in a sentence in one go, which makes plain text very cheap practice.
+:::
 
 ## Worked example
 

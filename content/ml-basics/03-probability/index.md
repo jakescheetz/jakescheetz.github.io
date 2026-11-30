@@ -99,14 +99,19 @@ The chance of landing in a range is the area under the curve over that range.
 The total area is 1, which is the "adds up to 1" rule again.
 The chance of one exact value, like exactly 170.000… cm, is 0, because a single point has no width.
 
-The density you'll see most is the *normal distribution*, the bell curve:
+The density you'll see most is the *normal distribution*, the bell curve.
+Its formula uses one number you may not have met: $e \approx 2.718$.
+All you need to know about $e$ here is how its powers behave.
+$e^0 = 1$, and $e$ raised to a negative number is a positive number below 1 that shrinks toward 0 as the power gets more negative ($e^{-1} \approx 0.37$, $e^{-5} \approx 0.007$).
+So $e^{-(\text{something squared})}$ is 1 when the something is 0 and fades toward 0 on both sides, which is the bell shape.
+Here is the full formula; you won't need to compute it by hand:
 
 $$
 p(x) = \frac{1}{\sigma\sqrt{2\pi}}\; e^{-(x - \mu)^2 / (2\sigma^2)}
 $$
 
 ::: formula
-$e \approx 2.718$ is the base of the natural log, and $\pi \approx 3.14$ is the usual pi.
+$e \approx 2.718$ is the number just introduced, and $\pi \approx 3.14$ is the usual pi.
 Read the exponent from the inside out.
 $(x - \mu)/\sigma$ is how far $x$ is from the center, counted in widths.
 Squaring it, halving it and putting a minus sign in front means the curve is highest at $x = \mu$ and falls off fast as you move away in either direction.
@@ -122,6 +127,12 @@ The usual shorthand is $\mathcal{N}(\mu, \sigma^2)$.
 "$X \sim \mathcal{N}(0, 3^2)$" reads "$X$ is drawn from a normal distribution centered at 0 with width 3."
 Watch out: the second number is $\sigma$ squared, not $\sigma$.
 About 68% of values land within one $\sigma$ of the center, and about 95% land within two.
+
+::: eli5
+A distribution is a list of how likely each outcome is, like a spinner with slices of different sizes.
+All the slices together make the whole spinner, which is why the chances add up to 1.
+The bell curve is the spinner for things like heights: most land near the middle and few land far out.
+:::
 
 ## Expectation, spread and sampling
 
@@ -172,7 +183,11 @@ Roll the die $N$ times, average the results, and you have an estimate of $\mathb
 The more rolls, the closer it gets to 3.5.
 
 How much closer?
-If the samples don't influence each other (independent, defined in the next section), the average of $N$ of them misses the true mean by a typical amount of
+Each roll misses 3.5 by some amount, sometimes high and sometimes low.
+When you average many rolls, the high misses and low misses partly cancel.
+They don't cancel completely, though, because nothing forces them to balance.
+If the samples don't influence each other (independent, defined in the next section), a standard result says the leftover miss of the average shrinks with the square root of the number of samples.
+The average of $N$ samples misses the true mean by a typical amount of
 
 $$
 \frac{\sigma}{\sqrt{N}}
@@ -199,6 +214,12 @@ Now roll it yourself, and try the loaded die.
 The loaded die has $\mathbb{E}[X] = 4.5$ and $\sigma \approx 1.80$, so its funnel is a little wider and centered higher.
 On the log axis, every tenfold step in rolls narrows the funnel by the same factor, $\sqrt{10} \approx 3.2$.
 After 10,000 rolls the typical miss is 0.017 for the fair die and 0.018 for the loaded one.
+
+::: eli5
+The mean is where things land on average, and the spread is how far they usually wander from it.
+When you can't add up every possibility, you can try it lots of times and take the average.
+More tries get you closer, but slowly: four times the tries only halves the error.
+:::
 
 ## Conditional probability and Bayes' rule
 
@@ -280,6 +301,12 @@ Change the three rates yourself and watch the flagged pile change.
 <figcaption>1,000 emails, one square each (counts rounded to whole emails). Orange squares are phishing, solid if the filter flagged them and faint if it missed them. Solid blue squares are legit emails it flagged, and faint grey ones are legit and left alone. The flagged pile is all the solid squares, and P(phish | flag) is the orange share of it. Base rate is P(phish), catch rate is P(flag | phish), and false alarms is P(flag | legit).</figcaption>
 </figure>
 
+::: eli5
+A dog that barks at every burglar sounds great.
+But if it also barks at the mail carrier now and then, and the mail carrier comes every day while burglars almost never do, most barks are about the mail.
+Bayes' rule is how you work out what a bark really means, by counting how often each cause shows up in the first place.
+:::
+
 ## Why models work in log-probabilities
 
 The rearranged conditional formula, $P(A, B) = P(A \mid B)\,P(B)$ from [the previous section](#conditional-probability-and-bayes-rule), chains.
@@ -298,6 +325,12 @@ Each factor is one next-token prediction, which is exactly what a language model
 So multiplying its predictions along a text gives the probability of the whole text.
 If the model gives "of" probability 0.6 after "I'd like a cup" and "tea" probability 0.5 after "I'd like a cup of", the two tokens together get $0.6 \times 0.5 = 0.3$.
 
+Why does the rule chain?
+Apply it to three tokens.
+Treat "the first two tokens" as one event $B$ and the third as $A$: $P(x_1, x_2, x_3) = P(x_3 \mid x_1, x_2)\,P(x_1, x_2)$.
+Then split $P(x_1, x_2)$ the same way, into $P(x_2 \mid x_1)\,P(x_1)$.
+Each split peels one token off the end, so any length works.
+
 A real reply is hundreds or thousands of tokens, and every factor is below 1.
 The product shrinks very fast.
 A 1,000-token text where every token got probability 0.5 has probability about $9.3 \times 10^{-302}$.
@@ -306,7 +339,17 @@ This is called *underflow*.
 The text didn't become impossible.
 The computer just can't store its probability.
 
-Logs fix this, because the log of a product is the sum of the logs:
+The fix is the *logarithm*, or log.
+The log of a number asks: what power do I raise $e$ to, to get this number?
+So $\log e^3 = 3$, $\log 1 = 0$ because $e^0 = 1$, and $\log 0.5 \approx -0.69$ because $e^{-0.69} \approx 0.5$.
+This is the *natural log*.
+Other bases exist, but ML code means base $e$ unless it says otherwise.
+
+Logs turn multiplication into addition.
+Multiplying powers of the same number adds the exponents: $e^a \times e^b = e^{a + b}$.
+So if $p = e^a$ and $q = e^b$, then $\log(pq) = a + b = \log p + \log q$.
+That's the whole trick: the log of a product is the sum of the logs.
+Applied to the chain above:
 
 $$
 \log P(x_1, \dots, x_n) = \sum_{t=1}^{n} \log P(x_t \mid x_1, \dots, x_{t-1})
@@ -319,6 +362,7 @@ Logs here are natural logs (base $e$).
 
 The log of a probability is called a *log-probability*.
 A probability between 0 and 1 has a log between $-\infty$ and 0, with $\log 1 = 0$ and $\log 0.5 \approx -0.69$.
+Numbers below 1 have negative logs, because you need a negative power of $e$ to get them.
 The 2,000-token text's log-probability is $2000 \times \log 0.5 \approx -1386.3$, an ordinary number.
 
 <figure class="widget demo" id="demo-logprob"></figure>
@@ -328,6 +372,12 @@ So if text A beats text B in probability, A also beats B in log-probability, and
 
 That's why ML code rarely handles the raw probability of a whole text.
 Libraries return log-probabilities, and unit 11's training loss is the average of $-\log p$ over the tokens.
+
+::: eli5
+Multiply lots of small fractions together and the answer gets so tiny the computer rounds it to zero.
+Logs swap the multiplying for adding, so you add up a pile of small negative numbers instead.
+The total stays a normal size, and whichever text was more likely still comes out on top.
+:::
 
 ## Worked example
 

@@ -106,6 +106,12 @@ So the weights have to depend on the tokens themselves.
 Softmax ([unit 11](../11-next-token-prediction/#softmax-turns-scores-into-probabilities)) turns any list of scores into weights that are positive and add up to 1.
 What's left is where the scores come from.
 
+::: eli5
+A smoothie takes a big scoop of banana, a little strawberry and a pinch of kiwi.
+Each word builds its new vector the same way, blending the words before it, with bigger scoops from the ones that matter to it.
+The scoops always add up to one full cup, and the recipe changes depending on which words are in the bowl.
+:::
+
 ## Queries, keys and values
 
 Attention makes three new vectors from every $h_i$, each with its own learned matrix:
@@ -187,6 +193,13 @@ At 2, "it" puts 0.99 on "cat".
 Bigger scores push more of the weight onto the top score.
 The $\sqrt{d_k}$ in the score formula is there to keep scores from getting that big.
 
+::: eli5
+You walk into a classroom and ask "who knows about dogs?"
+Every kid wears a sticker saying what they know about, and the ones whose stickers match your question get most of your attention.
+What you take home is a blend of what those kids tell you, mostly from the best matches.
+Asking, advertising and telling are three different jobs, so each word gets a separate learned vector for each one.
+:::
+
 ## Why divide by the square root of the key size
 
 Suppose the entries of $q$ and $k$ are independent ([unit 3](../03-probability/#conditional-probability-and-bayes-rule)) random numbers with mean 0 and variance 1 ([unit 3](../03-probability/#expectation-spread-and-sampling)).
@@ -212,6 +225,12 @@ The widget below runs the same test with random vectors and eight keys.
 <figure class="widget" id="scaling">
 <figcaption>One random query against eight random keys, all entries drawn with mean 0 and variance 1. Blue bars are the scores (clipped at ±20, a notch marks a clipped bar), orange bars their softmax weights. "Scaling" divides every score by √d_k. Raise d_k with scaling off and the largest weight heads to 1. Turn scaling on and the scores stay within a few units of 0 at every d_k.</figcaption>
 </figure>
+
+::: eli5
+Roll more dice and add them up, and the totals swing further apart.
+When one score is far ahead, it takes nearly all the weight, and nudging the scores barely changes anything, so learning stalls.
+Shrinking the scores by the right amount keeps them in a range where small changes still move the weights, however many numbers each vector has.
+:::
 
 ## The causal mask
 
@@ -257,6 +276,12 @@ The keys and values of earlier positions never depend on later tokens, so they c
 Each new token only needs its own query, key and value.
 Inference servers keep the stored ones in what's called a *KV cache*.
 
+::: eli5
+Reading a mystery with your hand over the rest of the page, you can only guess from what you've already read.
+The causal mask is that hand: each word can look back but never ahead.
+That keeps training honest, and it means the work done on earlier words can be saved and reused when the next word is written.
+:::
+
 ## Several heads
 
 One set of $W_Q, W_K, W_V$ gives each position one set of weights.
@@ -269,6 +294,12 @@ In GPT-2 small, $d = 768$ and there are 12 heads with $d_k = 64$ each.
 Each head produces its own output vector with 64 entries.
 The 12 outputs are joined end to end into one vector of 768, and a final learned $d \times d$ matrix $W_O$ mixes them.
 Because each head is smaller, 12 heads cost about the same as one head with $d_k = 768$.
+
+::: eli5
+On a road trip, one friend reads the map while another watches for road signs.
+Each head is one of those friends, looking back over the sentence for its own kind of clue.
+Their findings are joined together and mixed into one answer, and because each head is smaller, the whole team costs about the same as one big head.
+:::
 
 ## Worked example
 

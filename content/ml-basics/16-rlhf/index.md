@@ -136,6 +136,12 @@ InstructGPT describes it as a bandit: a prompt comes in, the policy writes one r
 The RL algorithm is PPO.
 The rest of this page is about step 2.
 
+::: eli5
+A music student first learns by copying songs the teacher plays.
+Next, a judge learns which of two performances people tend to like better.
+Then the student practices with the judge scoring every try, while a rule keeps them from drifting too far from what the teacher taught.
+:::
+
 ## What a reward model is
 
 A *reward model* reads a prompt $x$ and a response $y$ and returns one number, $r_\phi(x, y)$.
@@ -165,6 +171,12 @@ People still disagree on the choices: InstructGPT's labelers agreed with each ot
 InstructGPT had them rank 4 to 9 answers at a time.
 Every pair inside a ranking counts as one *comparison*, a record of which of two answers won.
 One ranking of 9 answers gives 36 comparisons.
+
+::: eli5
+Ask people to rate a drawing out of 10 and everyone uses a different scale.
+Ask which of two drawings they like more and the answer is much easier to give.
+A reward model learns only from those "this one or that one" picks, and turns them into one score per answer.
+:::
 
 ## From picks to numbers
 
@@ -275,6 +287,12 @@ Each comparison's push goes through backpropagation (unit 8) into those weights.
 That's how it can score answers nobody compared.
 Step 3 depends on this, since almost everything the policy writes there is new.
 
+::: eli5
+Nobody can see how strong two teams really are, only who won each game.
+A bigger gap in strength means the stronger team wins more often, but not every time.
+The reward model sets its scores the same way, from wins and losses, and an upset moves the scores much more than a win everyone expected.
+:::
+
 ## Skipping the reward model: DPO
 
 Rafailov et al. (2023) found a way to train the policy on the comparisons directly, with no reward model and no RL loop.
@@ -334,6 +352,12 @@ Each training step computes the log probability of both answers under $\pi_\thet
 Then it takes a gradient step.
 The policy never writes anything during training, and it learns from the same comparison data as step 2.
 In the paper, DPO matched or beat PPO-based RLHF on summarization and single-turn dialogue.
+
+::: eli5
+If you already have a pile of notes saying "this answer beat that one", you can learn from the notes directly instead of first training a judge.
+DPO does that: it makes winners more likely and losers less likely, each compared with the starting model.
+There's no separate scorer to train, and the model doesn't write practice answers during training.
+:::
 
 ## Worked example
 

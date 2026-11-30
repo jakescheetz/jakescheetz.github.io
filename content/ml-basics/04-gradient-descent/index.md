@@ -118,6 +118,12 @@ First, it makes every miss count as positive, so a miss above the line can't can
 Second, it makes big misses cost much more than small ones.
 Missing by 7 costs 49, while missing by 1 costs 1.
 
+::: eli5
+The loss is like your score in a game of darts where lower is better.
+Every miss adds to it, and a big miss adds a lot more than a small one.
+Training means getting that one number as low as it will go.
+:::
+
 ## Walk downhill
 
 The loss depends on $w$ and $b$.
@@ -167,6 +173,12 @@ With $\eta = 0.1$ the step gives $w = -1 + 1.4 = 0.4$ and $b = 3 + 0.45 = 3.45$.
 The loss drops from 15.75 to about 3.08.
 
 <figure class="widget demo" id="demo-step"></figure>
+
+::: eli5
+You're on a foggy hill and can't see the bottom.
+You can still feel which way the ground tilts under your feet, so you take a small step that way, then check again.
+Gradient descent does the same with the model's knobs, one small step at a time, until the loss stops going down.
+:::
 
 ## The learning rate
 
@@ -235,6 +247,13 @@ The ratio between the two curvatures, here about 14, decides how slow this gets.
 The steep direction caps $\eta$ below 0.238.
 Even right at that cap, the flat direction only shrinks by a factor of about 0.86 per step.
 
+::: eli5
+Fixing the shower temperature with tiny turns of the knob takes forever.
+Turns that are too big swing you from freezing to scalding, and if you overshoot by more each time, it never settles.
+The learning rate is the size of each turn.
+It has to be small enough for the steepest direction, even though that makes the flat directions slow.
+:::
+
 ## Mini-batches
 
 The gradient above is an average over all $N$ points.
@@ -258,6 +277,12 @@ Adam steps along a running average of recent gradients.
 It also divides each parameter's step by a running estimate of that parameter's typical gradient size.
 That helps with the steep-versus-flat problem from the last section.
 Unit 9 works through both, with the formulas.
+
+::: eli5
+A cook doesn't eat the whole pot to check the soup; one spoonful says roughly what to fix.
+Each spoonful tastes a little different, but on average they tell the truth.
+Mini-batches let the model take lots of cheap, slightly wobbly steps instead of a few slow, perfect ones.
+:::
 
 ## Worked example
 
