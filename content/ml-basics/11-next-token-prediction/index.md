@@ -111,9 +111,9 @@ $$
 in that order, so it already leans toward "mat".
 
 ::: eli5
-Before it guesses, the model gives every word it knows a score for how well it fits next, like points on a scoreboard.
-After "the cat sat on the," "mat" gets lots of points and "ran" gets very few.
-These are just points, not chances yet: they can go below zero and don't add up to anything in particular.
+At the end, the model gives every token in its vocabulary a score, called a logit, for how well it fits next.
+After "the cat sat on the", "mat" gets the highest score.
+Scores can be negative and don't add up to anything in particular, so they aren't probabilities yet.
 :::
 
 ## Softmax turns scores into probabilities
@@ -155,9 +155,9 @@ Softmax is the many-class version of the sigmoid from [unit 5](../05-classificat
 With two tokens, dividing top and bottom by $e^{z_1}$ gives $p_1 = 1 / (1 + e^{-(z_1 - z_2)}) = \sigma(z_1 - z_2)$, the sigmoid of the gap between the two logits.
 
 ::: eli5
-Softmax turns those points into slices of one pie.
-Every word gets a slice, a higher score always gets a bigger slice, and the slices always make one whole pie.
-Only the gaps between scores matter, so giving every word ten bonus points leaves every slice the same size.
+Softmax turns the scores into probabilities that are all positive and add up to 1.
+A higher score always gets a higher probability.
+Only the gaps between scores matter, so adding the same amount to every score changes nothing.
 :::
 
 ## The loss: −log of the right answer's probability
@@ -207,10 +207,9 @@ Now move the logits yourself and watch the probabilities and the loss change tog
 </figure>
 
 ::: eli5
-In a guessing game, you spread 100 marbles over the possible answers before the answer is revealed.
-Your penalty depends only on how many marbles you put on the right one.
-Lots of marbles means almost no penalty, and almost none means a big penalty that keeps growing with no ceiling.
-That's what makes a confident wrong guess so costly.
+Training looks at how much probability the model gave the token that really came next.
+This loss, called cross-entropy, is tiny when that probability is high and keeps growing without limit as it shrinks toward zero.
+That makes a confident wrong guess far more costly than a hedged one.
 :::
 
 ## The gradient is p − y
@@ -263,9 +262,9 @@ Backpropagation ([unit 8](../08-neural-networks/#backpropagation)) starts from $
 The Step button in the widget above skips that and moves the logits directly, which is enough to see which way they want to go.
 
 ::: eli5
-If you were pretty sure the answer was "floor" and it turned out to be "mat," you'd lean away from "floor" and toward "mat" next time.
-The nudge for each word is how far your belief in it was from the truth.
-So the wrong guess you liked most gets pushed down hardest, words you'd already ignored barely move, and the bigger the miss, the bigger the push toward the right answer.
+Each training step raises the score of the token that really came next and lowers all the others.
+A wrong token that got lots of probability is pushed down hardest, and one the model already ignored barely moves.
+The worse the model's guess was, the harder the right token gets pulled up.
 :::
 
 ## Every position is a training example
@@ -315,9 +314,8 @@ For GPT-2's vocabulary that's $\log 50257 = 10.82$.
 A freshly initialized model starts roughly there, since its logits begin close to zero.
 
 ::: eli5
-One sentence is a whole stack of flashcards: cover up the rest after any word and guess what comes next, then slide over one word and do it again.
-The answers are already printed in the text, so nobody has to write them.
-The model checks every guess in a sentence in one go, which makes plain text very cheap practice.
+Every spot in a piece of text is its own practice question, and the answer is simply the next token.
+The answers come free with the text, and one pass through the model checks all of them at once.
 :::
 
 ## Worked example
@@ -390,15 +388,15 @@ Each step raises mat and lowers the others, floor most of all, and the loss fall
 - **Spotting odd text.** Some defenses score an incoming prompt's perplexity under a language model. Machine-generated attack strings often look like gibberish, so they score far higher than normal prose.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 12: the rule that each position only looks at tokens up to its own is what lets all $n - 1$ predictions train in one pass.
-- Unit 13: the transformer block builds $h$, and the final layer norm and $W_U$ turn it into these logits.
-- Unit 14: sampling picks the next token from $p$, and temperature divides $z$ before the softmax.
-- Unit 15: a language model is a policy over tokens, $\pi_\theta$, and the policy gradient needs $\nabla \log \pi_\theta$, which for the logits is $y - p$ (this unit's gradient with the sign flipped) with $y$ the one-hot vector for the sampled token.
-- Unit 16: the reward model's loss, $-\log \sigma(r_w - r_l)$, is cross-entropy over a choice between two answers.
+A language model ends with one score per token, called a logit.
+Softmax turns the logits into probabilities that add up to 1.
+The loss is the negative log of the probability the model gave the token that really came next, so a confident mistake costs a lot.
+The gradient of that loss with respect to the logits is p minus y, and every training step starts from it.
+One pass over a text grades a prediction at every position.
 
-::: review
+::: terms
 Logit, $z_i$
 :   The model's raw score for token $i$. Any real number, higher means more likely.
 
@@ -421,74 +419,17 @@ Perplexity
 :   $e$ raised to the average loss. It reads as "choosing evenly between this many tokens."
 :::
 
-::: say
-A language model ends with one score per token, called a logit.
-Softmax turns the logits into probabilities that add up to 1.
-The loss is the negative log of the probability the model gave the token that really came next, so a confident mistake costs a lot.
-The gradient of that loss with respect to the logits is p minus y, and every training step starts from it.
-One pass over a text grades a prediction at every position.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>Four tokens all have logit 1. What is p, and what is the loss if the second token was correct?</summary>
+- Unit 12: the rule that each position only looks at tokens up to its own is what lets all $n - 1$ predictions train in one pass.
+- Unit 13: the transformer block builds $h$, and the final layer norm and $W_U$ turn it into these logits.
+- Unit 14: sampling picks the next token from $p$, and temperature divides $z$ before the softmax.
+- Unit 15: a language model is a policy over tokens, $\pi_\theta$, and the policy gradient needs $\nabla \log \pi_\theta$, which for the logits is $y - p$ (this unit's gradient with the sign flipped) with $y$ the one-hot vector for the sampled token.
+- Unit 16: the reward model's loss, $-\log \sigma(r_w - r_l)$, is cross-entropy over a choice between two answers.
 
-Every $e^{z_i}$ is the same, so $p = (0.25, 0.25, 0.25, 0.25)$.
-The loss is $-\log 0.25 = \log 4 \approx 1.39$, whichever token was correct.
-
-</details>
-
-<details>
-<summary>You add 10 to every logit. What happens to the probabilities?</summary>
-
-Nothing.
-Every $e^{z_i}$ gets multiplied by $e^{10}$, which cancels when you divide by the sum.
-
-</details>
-
-<details>
-<summary>Why use −log p of the correct token as the loss instead of 1 − p?</summary>
-
-Two reasons from this unit.
-With −log, a confident wrong answer costs a lot (there's no ceiling), while $1 - p$ never costs more than 1.
-And with −log the pull on the correct logit is $1 - p_c$, which stays near 1 when the model is badly wrong, while with $1 - p$ it's $p_c(1 - p_c)$, which vanishes right when the model most needs to change.
-
-</details>
-
-<details>
-<summary>In the widget, press Reset, then push z(floor) to 4 and z(mat) to −4. What happens to the loss, and which gradient bars get longest?</summary>
-
-Floor takes 0.96 of the probability and $p_{\text{mat}}$ drops to 0.0003, so the loss is about 8.04.
-The curve's axis stops at 5, so the dot parks at its top while the readout shows the real number.
-The orange bar for mat sits at −1.00 and the one for floor at +0.96, so a step raises mat and lowers floor by nearly a full unit each, while the other three barely move.
-
-</details>
-
-<details>
-<summary>A training sequence has 2,049 tokens. How many predictions does it give, and why don't they need 2,048 separate forward passes?</summary>
-
-2,048, one for each token that has a next token.
-They come out of one pass because the model computes every position at once, and each position can only see tokens up to its own, so no prediction gets to peek at the answer.
-
-</details>
-
-<details>
-<summary>A model's average loss is 2.0. What is its perplexity?</summary>
-
-$e^{2.0} \approx 7.39$.
-On average it's as unsure as choosing evenly between about seven tokens.
-
-</details>
-
-::: done-when
-- You can compute softmax and the cross-entropy loss by hand for three or four logits.
-- You can explain with −log why a confident wrong prediction costs far more than an unsure one.
-- You can write down the gradient of the loss with respect to the logits and say which way each logit moves on a step.
-- You can turn an average loss into a perplexity and say what the number means.
-:::
-
-## Go deeper
+### Go deeper
 
 - 3Blue1Brown's [Transformers, the tech behind LLMs](https://www.3blue1brown.com/lessons/gpt): the last part, on the unembedding matrix and softmax, is this unit drawn out visually.
 - Andrej Karpathy's [The spelled-out intro to language modeling: building makemore](https://www.youtube.com/watch?v=PaCmpygFfXo): builds a character-level next-token model from counts, then trains it with this exact loss.

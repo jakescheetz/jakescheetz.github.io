@@ -120,9 +120,8 @@ That length and the height 12 make another right triangle, so the full length is
 Each new entry adds one more right triangle, which is one more square under the root.
 
 ::: eli5
-A vector is a row of labeled boxes with a number in each one, like "3 steps right, 1 step up."
-Swap the boxes and you get different directions, so the order matters.
-Its length is how far you end up from where you started.
+A vector is an ordered list of numbers, and you can picture it as an arrow, so $(3, 1)$ means 3 steps right and 1 up.
+Real models describe words and data with vectors thousands of numbers long, and the same math still works.
 :::
 
 ## The dot product
@@ -196,9 +195,9 @@ Turn $b$ and change its length, and watch the shadow and the number move togethe
 </figure>
 
 ::: eli5
-Two kids each point somewhere.
-The dot product is one number for how much they agree.
-It's big when they point the same way, zero when one points sideways to the other, and negative when they point in opposite directions.
+Multiply two vectors spot by spot and add it all up, so $(3, 1) \cdot (1, 2) = 3 + 2 = 5$.
+That one number, the dot product, is positive when the arrows roughly line up, 0 at a right angle and negative when they point apart.
+It's the tool a model uses to compare two lists of numbers.
 :::
 
 ## Cosine similarity
@@ -226,9 +225,9 @@ It always sits between −1 and 1.
 It's the standard way to ask "do these two things mean something similar?", which comes up in unit 10.
 
 ::: eli5
-A shout and a whisper can say the same words.
-Cosine similarity ignores how loud each one is and only checks whether they're saying the same thing.
-For arrows, it ignores how long they are and only checks whether they point the same way.
+The dot product also grows when the arrows get longer, so on its own it mixes up "similar" with "big."
+Cosine similarity divides both lengths out, which leaves a pure direction score from −1 to 1.
+That's how word vectors get compared in unit 10.
 :::
 
 ## A matrix is a stack of dot products
@@ -253,9 +252,9 @@ A $3 \times 2$ matrix times a 3-entry vector doesn't work at all.
 Most of the shape errors you'll hit in NumPy or PyTorch come from breaking this rule.
 
 ::: eli5
-A matrix is a row of judges, and each judge has a favorite direction.
-Show them a vector, and each judge holds up one score for how close it is to their favorite.
-The list of scores is the answer.
+A matrix is a grid of numbers, and multiplying it by a vector dots the vector with each row, giving one score per row.
+Each row works like a detector for its own direction.
+A neural network layer in unit 8 is exactly this, followed by a simple function on each score.
 :::
 
 ## Worked example
@@ -294,13 +293,14 @@ In NumPy, `@` is the dot product for two vectors and matrix multiplication when 
 - **Shape errors.** When PyTorch says the shapes of two matrices cannot be multiplied, it's telling you the columns of one don't match the entries of the other.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 8: a neural network layer is a matrix times a vector, plus a bias, passed through a nonlinearity.
-- Unit 10: word embeddings are vectors, and cosine similarity is how you compare them.
-- Unit 12: attention scores are dot products between a "query" vector and a set of "key" vectors. That unit is mostly this one plus a softmax.
+Models represent words and data as vectors.
+The dot product measures how much two vectors point the same way.
+Cosine similarity divides out the lengths, so it compares direction only.
+A neural network layer is a matrix times a vector, which is one dot product per row.
 
-::: review
+::: terms
 Vector
 :   An ordered list of numbers. Picture it as an arrow.
 
@@ -320,62 +320,15 @@ Matrix-vector product, $Wa$
 :   One dot product per row of $W$. The columns of $W$ must equal the length of $a$.
 :::
 
-::: say
-Models represent words and data as vectors.
-The dot product measures how much two vectors point the same way.
-Cosine similarity divides out the lengths, so it compares direction only.
-A neural network layer is a matrix times a vector, which is one dot product per row.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>What is (2, −1, 3) · (1, 4, 0)?</summary>
+- Unit 8: a neural network layer is a matrix times a vector, plus a bias, passed through a nonlinearity.
+- Unit 10: word embeddings are vectors, and cosine similarity is how you compare them.
+- Unit 12: attention scores are dot products between a "query" vector and a set of "key" vectors. That unit is mostly this one plus a softmax.
 
-$2 \cdot 1 + (-1) \cdot 4 + 3 \cdot 0 = -2$.
-It's negative, so the two vectors point more away from each other than toward.
-
-</details>
-
-<details>
-<summary>Two nonzero vectors have a dot product of 0. What does that tell you?</summary>
-
-They're perpendicular.
-Neither one casts any shadow on the other.
-
-</details>
-
-<details>
-<summary>Why does cosine similarity divide by both lengths?</summary>
-
-So it only measures direction.
-Without it, a long vector would look similar to everything just for being long.
-
-</details>
-
-<details>
-<summary>W is 3 × 2 and x has 2 entries. What shape is Wx, and what is its second entry?</summary>
-
-$Wx$ has 3 entries.
-The second one is the second row of $W$ dotted with $x$.
-
-</details>
-
-<details>
-<summary>In the widget, the dot product hits zero twice per lap. Where, and why does its sign flip there?</summary>
-
-When $b$ is 90° away from $a$ on either side.
-At that point the shadow shrinks to nothing, and as $b$ keeps rotating it starts landing on the other side of the origin.
-
-</details>
-
-::: done-when
-- You can compute a dot product and a cosine similarity by hand for small vectors.
-- You can explain with the shadow picture why the dot product goes negative when two vectors point apart.
-- Given the shapes of a matrix and a vector, you can say whether they multiply and what shape comes out.
-:::
-
-## Go deeper
+### Go deeper
 
 - 3Blue1Brown's Essence of Linear Algebra: [vectors](https://www.3blue1brown.com/lessons/vectors), [matrices as transformations](https://www.3blue1brown.com/lessons/linear-transformations), and [dot products](https://www.3blue1brown.com/lessons/dot-products). The best visual intuition for this material that I know of.
 - [Mathematics for Machine Learning](https://mml-book.github.io/), chapter 3, sections 3.1 to 3.4: norms, inner products, lengths and angles, done more formally.

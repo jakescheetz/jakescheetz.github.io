@@ -127,10 +127,9 @@ A real model spreads its probability over its whole vocabulary (50,257 tokens fo
 Eight keeps the numbers readable.
 
 ::: eli5
-Telling a story one word at a time, you read everything so far, add one word, and go again.
-The model works the same way, which is why long answers show up a piece at a time.
-Its only job is to say how likely each next word is.
-Picking one is a separate rule that you set when you run it, not something it learned.
+The model only ever gives probabilities for the next token.
+A separate rule picks one, adds it to the text and runs the model again, so answers appear a piece at a time.
+That rule is called the decoding strategy, and you choose it when you generate instead of training it.
 :::
 
 ## Greedy decoding, and why it repeats itself
@@ -163,9 +162,9 @@ Score a human-written passage token by token, and it keeps landing on tokens the
 So a decoder that always takes the top token writes more predictably than any person.
 
 ::: eli5
-If you always follow the most worn path through the woods, you can end up walking in circles, because each lap wears that path deeper.
-Always taking the single most likely word works the same way: once a phrase repeats, repeating tends to stay the top choice and it rarely gets out.
-Real people don't always say the most likely thing either.
+Greedy decoding always picks the single most likely token.
+On long text it gets stuck in loops, because each time a phrase repeats, the model rates repeating it again even higher.
+It also writes more predictably than people do, since people don't always say the likeliest thing.
 :::
 
 ## Temperature
@@ -215,9 +214,9 @@ The order never changes.
 Dividing by a positive number keeps the logits in the same order, so the most likely token stays the most likely at every temperature.
 
 ::: eli5
-Sampling is drawing from a hat where each word gets tickets based on how likely it is, so the favorite usually wins but not always.
-Turning the temperature down hands the favorite even more tickets, and turning it up evens the counts out.
-The order never changes: the word with the most tickets keeps the most at every setting.
+Sampling picks the next token at random, weighted by its probability, so the favorite usually wins but not always.
+Temperature sets how lopsided those odds are before the draw.
+Turning it down favors the top token even more, and turning it up evens things out, but the ranking never changes.
 :::
 
 ## Cutting off the tail: top-k and top-p
@@ -286,9 +285,8 @@ A higher temperature flattens $p$, so it takes more tokens to reach 0.9: at $T =
 </figure>
 
 ::: eli5
-When a class picks a field trip, a few silly ideas like "the moon" always get a vote or two.
-Cutting the tail means crossing off those long shots before the random pick, since one bad pick sticks around and steers everything after it.
-Top-k always keeps the same number of ideas, while top-p keeps just enough to cover most of the votes: one or two when the class mostly agrees, many when it doesn't.
+Top-k and top-p cross off unlikely tokens before the draw, since one bad pick stays in the text and steers what follows.
+Top-k always keeps the same number of tokens, while top-p keeps fewer when the model is sure and more when it isn't.
 :::
 
 ## Same model, different behavior
@@ -307,9 +305,9 @@ Greedy decoding may never show it.
 Someone who can resample will see it about twice per hundred tries, since the [expected count](../03-probability/#expectation-spread-and-sampling) in 100 independent tries is $100 \times 0.02 = 2$.
 
 ::: eli5
-A deck of cards stays the same between deals, but the hand you get does not.
-What you're really testing is the model plus the way its words get picked, and trying a prompt once shows you only one hand.
-A rare bad answer can hide from a single careful try and still turn up for someone who tries again and again.
+Changing how tokens get picked changes what the model says, even though the model itself stays exactly the same.
+So trying a prompt once shows you only one of the answers it could give.
+A rare bad answer can stay hidden from that one try and still turn up for someone who asks again and again.
 :::
 
 ## Worked example
@@ -371,13 +369,15 @@ In the 20 draws "mat" came up 8 times against an expected $20 \times 0.492 \appr
 - **Red teaming.** One test of a prompt at temperature 0 shows one path. Security testers run the same prompt many times with sampling on, because an answer with a 1% chance per try shows up about 63% of the time in 100 tries.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 15: a language model is a policy, and sampling is how it takes actions. The policy gradient needs samples drawn from the policy itself, so RL training samples rather than decoding greedily.
-- Unit 16: people compare two responses sampled from $\pi_0$ for the same prompt. Greedy decoding would only ever give one.
-- Unit 17: best-of-n is a decoding strategy too: sample $n$ responses and keep the one the reward model scores highest.
+A language model outputs probabilities, and a separate rule picks each token.
+Greedy decoding always takes the top token, which is repeatable but falls into loops.
+Sampling draws at random, and temperature sets how much the draw favors the top tokens.
+Top-k and top-p cut off the unlikely tail before the draw.
+The same weights can behave very differently under different settings, so report the settings with any result.
 
-::: review
+::: terms
 Generation loop
 :   Run the model, pick one token from its probabilities, append it, and run again.
 
@@ -406,64 +406,15 @@ Renormalize
 :   Divide the kept probabilities by their total so they add up to 1 again.
 :::
 
-::: say
-A language model outputs probabilities, and a separate rule picks each token.
-Greedy decoding always takes the top token, which is repeatable but falls into loops.
-Sampling draws at random, and temperature sets how much the draw favors the top tokens.
-Top-k and top-p cut off the unlikely tail before the draw.
-The same weights can behave very differently under different settings, so report the settings with any result.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>At T = 1, mat and floor have probabilities 0.444 and 0.221. How many times as likely is mat at T = 0.5, and why?</summary>
+- Unit 15: a language model is a policy, and sampling is how it takes actions. The policy gradient needs samples drawn from the policy itself, so RL training samples rather than decoding greedily.
+- Unit 16: people compare two responses sampled from $\pi_0$ for the same prompt. Greedy decoding would only ever give one.
+- Unit 17: best-of-n is a decoding strategy too: sample $n$ responses and keep the one the reward model scores highest.
 
-About 4.06 times.
-The ratio is $e^{(z_i - z_j)/T}$, and halving $T$ doubles the logit gap from 0.7 to 1.4, so the ratio goes from $e^{0.7} \approx 2.01$ to $e^{1.4} \approx 4.06$.
-
-</details>
-
-<details>
-<summary>Why does greedy decoding get stuck repeating itself?</summary>
-
-It always takes the top token, so the same context always gives the same continuation.
-The probability of a phrase goes up each time it repeats, so once a loop starts, repeating tends to stay the top choice and greedy keeps taking it.
-
-</details>
-
-<details>
-<summary>The model puts 0.99 on one token and spreads the rest over thousands. What do top-k with k = 40 and top-p 0.9 each keep?</summary>
-
-Top-p keeps only the one token, because it reaches 0.9 alone.
-Top-k keeps 40 tokens no matter what, so 39 tail tokens stay in the running.
-
-</details>
-
-<details>
-<summary>In the widget, set top-p to 0.90 at temperature 1, then raise the temperature to 2. Why do more tokens survive?</summary>
-
-The higher temperature flattens the distribution, so the top tokens hold less of the probability and it takes more of them to reach 0.9.
-At $T = 1$ four tokens get there (0.903); at $T = 2$ it takes six (0.923).
-
-</details>
-
-<details>
-<summary>In the widget at the default settings, how often should "moon" show up in a batch of 20 samples?</summary>
-
-Its probability is 0.005, so the expected count is about 0.1 per batch.
-The chance of seeing it at least once in 20 draws is $1 - 0.995^{20} \approx 0.095$, so about one batch in ten.
-
-</details>
-
-::: done-when
-- You can compute softmax at a given temperature for a short logit vector and say what happens as $T$ goes to 0 and as it grows.
-- Given a list of probabilities and a top-p value, you can say which tokens survive and what their renormalized probabilities are.
-- You can explain why greedy decoding falls into loops and why sampling from the full distribution drifts off topic.
-- You can explain why a result about a model's behavior needs its decoding settings next to it.
-:::
-
-## Go deeper
+### Go deeper
 
 - [Holtzman et al., The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751). Section 3 defines top-k, temperature and nucleus sampling, and Table 1 compares them on GPT-2 Large.
 - [Hugging Face, How to generate text](https://huggingface.co/blog/how-to-generate). Greedy, beam search, top-k and top-p run on real GPT-2, with the outputs printed so you can see each one's failure.

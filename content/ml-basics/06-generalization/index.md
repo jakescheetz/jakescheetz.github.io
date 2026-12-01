@@ -162,9 +162,9 @@ What a big network ends up learning depends on the data and on how it's trained,
 In practice you measure generalization on held-out data instead of predicting it from the parameter count.
 
 ::: eli5
-A kid draws a road while riding in a bumpy car, so the line has little wobbles from the bumps.
-A copy that follows every wobble matches that drawing perfectly but gets the road wrong, and a stiff ruler line misses the bends.
-The best copy follows the road's real curves and skips the bumps, because the next drawing will have different bumps.
+A model overfits when it learns the random noise in its training points instead of the pattern underneath.
+Degree 9 passes through all ten points exactly and still does worse on new points than a flat line.
+New data brings new noise, so what counts is how a model does on points it never saw.
 :::
 
 ## Train, validation and test
@@ -191,10 +191,9 @@ Split the training data into five parts.
 Train five times, holding out a different part each time, and average the five validation losses.
 
 ::: eli5
-Baking for a contest, you taste the batter as you go and let a friend try test batches to pick the best recipe.
-Your pick is partly the one that happened to suit your friend, so their score for it runs a little high.
-The judge tastes only once, at the end, and gives the honest score.
-Change the recipe because of the judge and you'll need a new judge.
+Fit the weights on the training set, and use the validation set to make choices like the degree.
+Those choices end up suiting the validation points a little too well.
+So the test set is kept apart for one honest final score.
 :::
 
 ## Weight decay, early stopping and more data
@@ -283,9 +282,9 @@ Ten weights can't pass through 40 points, so the fit follows the trend the point
 The noise pushes different points in different directions, so it mostly cancels out.
 
 ::: eli5
-A pipe cleaner can bend to touch every peg on a board, even pegs that are a little out of place.
-You can make it stiffer, stop bending once the big shape is right and before you start on the tiny kinks, or add so many pegs that it can't touch them all and has to run through the middle.
-Each way, the model keeps its flexibility but stops copying the noise.
+You don't have to shrink a big model to stop it overfitting.
+Weight decay charges for large weights, early stopping quits before the fit chases noise, and more data adds too many points to hit.
+Each one forces the fit to follow the shared trend instead of each point's noise.
 :::
 
 ## Leakage and contamination
@@ -316,9 +315,9 @@ A test only measures something while the answers stay secret, and a public bench
 Some newer evaluations keep their test sets private, or keep writing new questions, for that reason.
 
 ::: eli5
-A hide-and-seek seeker who could see through their fingers finds everyone fast, but that doesn't prove they're good at seeking.
-Leakage is the same: if test questions slip into the training data, a high score may only mean the model has seen the answers.
-It usually happens by accident, and a test only measures something while its answers stay secret.
+Leakage is when held-out data sneaks into training, usually by accident, like a duplicate landing on both sides of the split.
+For language models, benchmark questions posted online with their answers can end up in the training crawl.
+Either way, a high score may only mean the model has seen the answers.
 :::
 
 ## Worked example
@@ -396,14 +395,14 @@ That makes the total $N$ times the penalized loss $L(w)$ above, so it has the sa
 - **Memorized training data.** A language model can memorize rare strings from its training set, and researchers have shown that the right prompts make it repeat some of them word for word. That turns overfitting into a privacy problem when the training data held secrets or personal details.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 7: what to measure on the held-out set, and how much a score from a few dozen examples can move.
-- Unit 8: neural networks usually have far more parameters than the polynomials here, and you watch their training and validation curves the same way.
-- Unit 9: AdamW, the optimizer most large models train with, and its decoupled weight decay.
-- Unit 17: in reward hacking, the reward model's score keeps rising while the true quality falls, the same shape as the training and validation curves in this unit.
+A model can score well on its training data by memorizing noise, and then do badly on new data.
+You catch that by holding data out: a validation set for making choices and a test set for one final score.
+An L2 penalty, early stopping and more data all stop a big model from fitting the noise.
+None of this works if held-out data leaks into training, which is what benchmark contamination is for language models.
 
-::: review
+::: terms
 Training loss
 :   The loss on the examples the weights were fit to.
 
@@ -441,71 +440,16 @@ Benchmark contamination
 :   Benchmark questions and answers ending up in a model's training data.
 :::
 
-::: say
-A model can score well on its training data by memorizing noise, and then do badly on new data.
-You catch that by holding data out: a validation set for making choices and a test set for one final score.
-An L2 penalty, early stopping and more data all stop a big model from fitting the noise.
-None of this works if held-out data leaks into training, which is what benchmark contamination is for language models.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>Degree 9 gets a training MSE of 0.0000 on the ten points. Why is that bad news here rather than good news?</summary>
+- Unit 7: what to measure on the held-out set, and how much a score from a few dozen examples can move.
+- Unit 8: neural networks usually have far more parameters than the polynomials here, and you watch their training and validation curves the same way.
+- Unit 9: AdamW, the optimizer most large models train with, and its decoupled weight decay.
+- Unit 17: in reward hacking, the reward model's score keeps rising while the true quality falls, the same shape as the training and validation curves in this unit.
 
-The noise alone gives even the true curve an average squared miss of 0.0625.
-A training loss far below that means the fit is matching the noise in these ten points, and its validation loss of 1.4732 confirms it.
-
-</details>
-
-<details>
-<summary>Why keep a test set separate from the validation set?</summary>
-
-The validation set was used to pick the model, so the winner's validation score includes some luck from fitting those particular points.
-The test set played no part in the choice, so it gives an unbiased score, as long as you don't go back and change the model because of it.
-
-</details>
-
-<details>
-<summary>In the capacity widget, set degree 9 and click "Add 30 training points". What happens to the curve and the validation error, and why?</summary>
-
-The big swings between points mostly go away (a small hook is left at the far left, where there are few points), and the validation error drops from 1.4732 to 0.0574.
-Ten weights can't pass through 40 points, so the fit has to follow what the points have in common instead of each point's noise.
-
-</details>
-
-<details>
-<summary>With η = 0.01 and λ = 0.1, by what factor does weight decay shrink each weight per step?</summary>
-
-$1 - \eta\lambda = 1 - 0.001 = 0.999$.
-After 1,000 steps with no push from the data, a weight would be down to about $0.999^{1000} \approx 0.37$ of its starting value.
-
-</details>
-
-<details>
-<summary>In the early-stopping widget, training loss keeps falling for a million steps. Why does validation loss turn back up after step 305?</summary>
-
-Gradient descent fixes the steep directions of the loss first, and those carry the broad shape of the data.
-After that it slowly moves along the flat directions, which is where the curve bends to hit each noisy training point, and that makes predictions between the points worse.
-
-</details>
-
-<details>
-<summary>Give two ways held-out data can influence training without anyone copying it in on purpose.</summary>
-
-Duplicates or near copies that end up on both sides of a split, and normalizing with statistics computed before splitting.
-For language models, benchmark questions posted on the web that end up in the pretraining crawl.
-
-</details>
-
-::: done-when
-- You can explain why training loss falls with every extra degree while validation loss turns back up, and what the noise level has to do with it.
-- You can say what the training, validation and test sets are each for, and when a test set stops being one.
-- You can write the L2-penalized loss and derive the weight-decay update from it.
-- You can name two ways evaluation data leaks into training, including benchmark contamination.
-:::
-
-## Go deeper
+### Go deeper
 
 - [An Introduction to Statistical Learning](https://www.statlearning.com/) (free PDF), sections 2.2 (training versus test error), 5.1 (cross-validation) and 6.2 (ridge regression, which is this unit's L2 penalty). The same ideas with more care and more examples.
 - [Deep Learning, chapter 7](https://www.deeplearningbook.org/contents/regularization.html) (Goodfellow, Bengio and Courville). Section 7.1.1 works through L2 penalties and weight decay, and section 7.8 shows when early stopping is equivalent to an L2 penalty.

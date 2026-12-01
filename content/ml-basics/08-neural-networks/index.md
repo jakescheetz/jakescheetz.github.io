@@ -113,9 +113,9 @@ On the other side its output rises with distance from the line.
 I picture ReLU as folding the plane along that line.
 
 ::: eli5
-A neuron is a doorbell that stays quiet until someone presses hard enough.
-Past that point, the harder the press, the louder it rings.
-Training decides what kind of press it listens for and how hard counts as enough.
+A neuron adds up its inputs with a weight on each, adds a bias, and turns any negative result into 0.
+That makes it a detector, silent until its input points far enough in the direction its weights favor.
+Training sets the weights and bias, and so decides what each neuron detects.
 :::
 
 ## Layers, and why the bend matters
@@ -183,9 +183,8 @@ Nobody builds networks by hand like this.
 In practice you start from random weights and let gradient descent find good ones, and that needs the gradient.
 
 ::: eli5
-Send a picture through ten copy machines that only stretch, shrink or turn it, and you get what one machine with the right settings would give you.
-Layers without the bend are like that, so stacking them adds nothing.
-The bend is the fold that lets extra layers make shapes no single straight rule can, like the XOR pattern.
+Without the ReLU bend, any number of layers multiplies out to one straight-line layer, so stacking them gains nothing.
+With it, even two hidden units can compute XOR, which no straight-line function can, and extra layers become worth having.
 :::
 
 ## Backpropagation
@@ -265,9 +264,8 @@ The bias gradients are $\partial L / \partial \hat y$ and $\partial L / \partial
 The worked example below is these four lines in NumPy.
 
 ::: eli5
-When a game of telephone goes wrong, you can walk back down the line once and ask each kid how much they changed the message.
-Each kid only has to know their own part.
-Backpropagation does that walk for the network, so one trip backward tells every weight how much it's to blame for the miss.
+Backpropagation finds how each weight affects the loss, for every weight at once, in one pass backward from the output.
+Each step reuses numbers saved on the way forward, so the whole job costs only a small multiple of running the network once.
 :::
 
 ## Checking the gradient, then training
@@ -311,10 +309,9 @@ But from a random start, gradient descent often gets stuck with a dead unit or a
 When I pressed New start 20 times at each size and ran 1,000 steps, the network solved it 4 times with two hidden units, 12 times with three, and all 20 times with eight.
 
 ::: eli5
-A calculator with a sticky key can give answers that look about right, so you check a few by hand.
-Wiggling one weight and watching the loss is the by-hand check for backprop: slow, but hard to get wrong.
-After that, training is one loop of guess, measure the miss and step downhill.
-A small network can still get stuck from a bad start, and a few extra hidden units make that much less likely.
+A slightly wrong gradient often still makes the loss go down, so a falling loss doesn't prove backprop is right.
+The check is to nudge one weight a tiny bit, see how the loss actually moves, and compare that with backprop's answer.
+It's far too slow to train with, but fine for spot-checking a few weights.
 :::
 
 ## Worked example
@@ -390,14 +387,15 @@ The four outputs round to 0, 1, 1, 0, which is XOR.
 - **Adversarial examples.** The same backward pass can give the gradient of the loss with respect to the input instead of the weights. Attackers use that gradient to find small input changes that flip a classifier's answer.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 10: the embedding table is a layer's weights, trained by this same backward pass.
-- Unit 11: the last layer outputs one number per vocabulary token, and the backward pass starts from the cross-entropy loss instead of $(\hat y - y)^2$.
-- Unit 13: each transformer block contains a two-layer MLP like this one, applied to every token's vector (GPT-2 uses GELU, a smooth version of ReLU).
-- Unit 15: a reward from the environment isn't a node you can backprop through, so reinforcement learning needs another way to get a gradient.
+A neuron takes a dot product, adds a bias, and zeroes out the result if it's negative.
+A layer is a matrix of those neurons, and a network is a few layers in a row.
+Without the ReLU between them, the layers would collapse into one linear layer, which can't even fit XOR.
+Backpropagation runs the chain rule from the loss back to the input and gets the gradient for every weight in one pass.
+Check that gradient against a finite difference before you trust it.
 
-::: review
+::: terms
 Neuron
 :   A weighted sum of the inputs plus a bias, passed through a nonlinearity: $h = \mathrm{ReLU}(w \cdot x + b)$.
 
@@ -432,64 +430,16 @@ Gradient check
 :   Comparing a backprop gradient with the central difference on a few weights.
 :::
 
-::: say
-A neuron takes a dot product, adds a bias, and zeroes out the result if it's negative.
-A layer is a matrix of those neurons, and a network is a few layers in a row.
-Without the ReLU between them, the layers would collapse into one linear layer, which can't even fit XOR.
-Backpropagation runs the chain rule from the loss back to the input and gets the gradient for every weight in one pass.
-Check that gradient against a finite difference before you trust it.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>A neuron has w = (2, −1) and b = −1. What does it output for x = (2, 1), and for x = (0, 1)?</summary>
+- Unit 10: the embedding table is a layer's weights, trained by this same backward pass.
+- Unit 11: the last layer outputs one number per vocabulary token, and the backward pass starts from the cross-entropy loss instead of $(\hat y - y)^2$.
+- Unit 13: each transformer block contains a two-layer MLP like this one, applied to every token's vector (GPT-2 uses GELU, a smooth version of ReLU).
+- Unit 15: a reward from the environment isn't a node you can backprop through, so reinforcement learning needs another way to get a gradient.
 
-For $(2, 1)$: $z = 4 - 1 - 1 = 2$, so $h = 2$.
-For $(0, 1)$: $z = -1 - 1 = -2$, so ReLU outputs 0.
-
-</details>
-
-<details>
-<summary>Why doesn't stacking ten linear layers, with no ReLU between them, give you a more capable model than one layer?</summary>
-
-Multiplying out the layers gives one matrix times $x$ plus one bias, which is a single linear layer.
-The nonlinearity is what stops the layers collapsing into one.
-
-</details>
-
-<details>
-<summary>In the step-through widget, the gradient into z2 is 0. Why, and what does that mean for the weights into z2?</summary>
-
-$z_2 = -0.5$ was negative, so ReLU's local derivative there is 0 and nothing passes back through it.
-Those weights get zero gradient from this example, so gradient descent leaves them alone.
-
-</details>
-
-<details>
-<summary>In the training widget, one hidden unit never solves XOR, whatever the start. Why?</summary>
-
-The output is $W_2$ times one ReLU plus a bias, so it only changes as you move along one direction in the plane, and the boundary where it crosses 0.5 is a single straight line.
-XOR can't be split by a straight line.
-
-</details>
-
-<details>
-<summary>Your backprop gradient and the finite-difference check disagree in the third decimal place. What do you suspect?</summary>
-
-A bug in the backward pass, like a missing factor or a transposed matrix; the central difference should agree to many more digits.
-The one innocent cause is a ReLU switching on or off between $\theta - \varepsilon$ and $\theta + \varepsilon$, which a smaller $\varepsilon$ usually rules out.
-
-</details>
-
-::: done-when
-- You can run a small network's forward pass by hand and say which ReLUs are off.
-- You can show with the algebra why two linear layers with nothing between them collapse into one.
-- You can do the backward pass on the step-through widget's graph without looking, getting each gradient from the one to its right.
-- You can write a finite-difference check for one weight and say how closely it should agree.
-:::
-
-## Go deeper
+### Go deeper
 
 - 3Blue1Brown, [What is backpropagation really doing?](https://www.3blue1brown.com/lessons/backpropagation) and [Backpropagation calculus](https://www.3blue1brown.com/lessons/backpropagation-calculus): the intuition first, then the chain rule on a chain of single neurons.
 - Andrej Karpathy, [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0): two and a half hours turning the step-through widget's graph into a tiny autograd engine.

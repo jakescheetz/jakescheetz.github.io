@@ -119,9 +119,9 @@ All it ever sees is the arm it pulled and the number that came back.
 <figure class="widget demo" id="demo-rl-loop"></figure>
 
 ::: eli5
-A kid at an arcade pulls a lever and some tickets come out.
-Nobody tells them which lever is best; they only see what each pull pays.
-Reinforcement learning is learning from that loop: try something, get a number back, and aim for the most in total.
+Reinforcement learning trains an agent from a score instead of a right answer.
+It tries an action, gets back a reward, and has to work out for itself which choices pay best.
+That's the setup you need when nobody can write down the correct move.
 :::
 
 ## A policy picks actions with probabilities
@@ -186,9 +186,9 @@ At the start it's 5.
 The best possible is 6, by always pulling C.
 
 ::: eli5
-A policy is a spinner with one slice for each move, and the agent spins it every time it has to choose.
-That's why the same situation can lead to different moves.
-Training changes how big each slice is, and a language model is a spinner with one slice for every possible next token.
+A policy gives every possible action a probability, and the agent picks by sampling from it.
+Training only ever shifts those probabilities toward the actions that pay off.
+A language model works the same way, with the next token as its action.
 :::
 
 ## Why you can't backprop through the reward
@@ -212,9 +212,8 @@ So REINFORCE skips the question of how the reward changes when $\theta$ changes.
 It asks which probabilities to raise.
 
 ::: eli5
-Picking a door is all or nothing: there's no halfway between door two and door three to try.
-And the prize behind the door doesn't tell you how to change your pick to win more.
-What you can turn up or down a little at a time is how often you pick each door, so that's what training changes.
+You can't backprop from the reward, because picking an action is all or nothing and the environment gives no slope to follow.
+What does change smoothly is how likely each action is, so that's what REINFORCE adjusts.
 :::
 
 ## REINFORCE: raise the probability of what did well
@@ -290,9 +289,9 @@ REINFORCE still works on average, because pulls of C push a bit harder than pull
 But each single step is mostly noise sitting on top of that small difference.
 
 ::: eli5
-A kid tries an ice cream flavor, and the tastier it was, the more likely they are to pick it again.
-Over many visits the tastiest flavor wins out.
-But when every flavor is pretty good, every scoop makes its own flavor more likely, so any single visit tells you very little.
+REINFORCE makes whatever it just did more likely, and more so the bigger the reward.
+Over many tries the best action wins out.
+But when every action pays something, every try boosts itself, so each single step is mostly noise.
 :::
 
 ## A baseline: compare with the average
@@ -333,7 +332,7 @@ The total is always 1, a constant, and the gradient of a constant is 0.
 So $b$ can be any number that doesn't depend on which action was taken.
 The average direction of training stays the same.
 What changes is how noisy each single estimate is, in [unit 3's](../03-probability/#expectation-spread-and-sampling) sense of standard deviation.
-In the worked example below, subtracting the average reward makes each one-pull estimate four to five times less spread out.
+In the worked example below, subtracting the average reward makes each one-pull estimate about four to five times less spread out.
 
 A simple choice, and the one used here, is a running average of recent rewards.
 After each pull, $b \leftarrow b + 0.1\,(r - b)$, starting from the first reward.
@@ -356,9 +355,9 @@ That makes it safe to reuse each batch for several gradient steps.
 InstructGPT used PPO for its RL step, and unit 16 picks up from there.
 
 ::: eli5
-A test score of 80 means more once you know the class usually gets 75.
-The baseline makes that comparison, so tries that beat the usual get pushed up and tries that fall short get pushed down.
-Training still heads the same way on average, just with much less wobble.
+A baseline compares each reward with what's typical, so better-than-usual actions get pushed up and worse ones get pushed down.
+Training still heads the same way on average, but each step is far less noisy.
+In the worked example, every run with a baseline ends up on the best arm.
 :::
 
 ## Worked example
@@ -428,12 +427,15 @@ Without it, 18% of runs ended with C below 0.1, stuck on a worse arm.
 - **Reward hacking.** RL raises whatever number you give it. In a well-known OpenAI example, a boat-racing agent learned to circle the same spot collecting bonus points and never finished the race. Security and safety teams check what a reward can be tricked into paying for.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 16: the policy is a language model, an episode is one response, the reward comes from a reward model trained on people's comparisons, and the update is PPO with a KL penalty that keeps the policy close to $\pi_0$.
-- Unit 17: REINFORCE raises the probability of whatever scores well. When the score comes from a learned reward model, that includes responses that only score well because the reward model is wrong about them.
+Reinforcement learning is for when there's a score but no right answer to copy.
+A policy gives each action a probability, and the agent acts by sampling.
+REINFORCE tries an action, looks at the reward, and raises that action's probability in proportion to the reward.
+Subtracting a baseline means only better-than-usual actions get pushed up, which makes training far less noisy.
+A language model is a policy whose actions are tokens, and unit 16 trains it this way.
 
-::: review
+::: terms
 Agent and environment
 :   The agent learns and picks actions. The environment is everything else, and it hands back rewards.
 
@@ -468,74 +470,14 @@ PPO
 :   REINFORCE's update direction plus a clip that limits how far one round of updates can move the policy.
 :::
 
-::: say
-Reinforcement learning is for when there's a score but no right answer to copy.
-A policy gives each action a probability, and the agent acts by sampling.
-REINFORCE tries an action, looks at the reward, and raises that action's probability in proportion to the reward.
-Subtracting a baseline means only better-than-usual actions get pushed up, which makes training far less noisy.
-A language model is a policy whose actions are tokens, and unit 16 trains it this way.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>Starting from equal probabilities with η = 0.1 and no baseline, you pull C and get a reward of 6. How do the three logits change?</summary>
+- Unit 16: the policy is a language model, an episode is one response, the reward comes from a reward model trained on people's comparisons, and the update is PPO with a KL penalty that keeps the policy close to $\pi_0$.
+- Unit 17: REINFORCE raises the probability of whatever scores well. When the score comes from a learned reward model, that includes responses that only score well because the reward model is wrong about them.
 
-$\theta_C$ goes up by $0.1 \times 6 \times 2/3 = 0.4$.
-$\theta_A$ and $\theta_B$ each go down by $0.1 \times 6 \times 1/3 = 0.2$.
-
-</details>
-
-<details>
-<summary>Why can't you backpropagate from the reward straight to the policy's parameters?</summary>
-
-The action is sampled, which is a discrete pick with no slope, and the reward comes from an environment that gives you no derivative.
-The probabilities of the actions do depend smoothly on $\theta$, so REINFORCE changes those instead.
-
-</details>
-
-<details>
-<summary>In the widget with the baseline off, the number above the pulled bar is always positive. Why, and what does that do to a run?</summary>
-
-Without a baseline the advantage is the reward itself, and every arm pays around 4 to 6.
-So every pull raises the probability of the arm that was pulled.
-If A or B gets lucky early, it gets pulled more, raised more, and C can end up pulled so rarely that it never catches up.
-With the baseline on, the numbers are positive and negative, and only better-than-usual pulls get pushed up.
-
-</details>
-
-<details>
-<summary>Why doesn't subtracting a baseline change the average update?</summary>
-
-The baseline's share of the expected gradient is $b$ times the gradient of the sum of all the probabilities.
-That sum is always 1, so its gradient is 0.
-
-</details>
-
-<details>
-<summary>You add 100 to every reward. What happens to training with and without the running-average baseline?</summary>
-
-Without the baseline, every update gets about 20 times bigger and still always points toward the pulled arm, so the difference of 1 between arms drowns in noise.
-The expected gradient is unchanged, but you'd need a far smaller learning rate to get anywhere.
-With the baseline, $b$ starts at the first reward and moves up with it, so the advantages come out exactly as before and training behaves the same.
-
-</details>
-
-<details>
-<summary>For a language model writing a response, what are the state, the action, the episode and the reward?</summary>
-
-The state is the prompt plus the tokens written so far, the action is the next token, the episode is the whole response, and the reward is usually a single score for the finished response.
-
-</details>
-
-::: done-when
-- You can name the state, action, episode and reward for the bandit and for a language model writing a response.
-- You can do one REINFORCE step on a softmax policy by hand, with and without a baseline.
-- You can show in one line why a baseline leaves the average gradient unchanged.
-- You've run the widget with the baseline off and on and can explain the difference in the tally.
-:::
-
-## Go deeper
+### Go deeper
 
 - Sutton and Barto, [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html) (2nd edition, free online). Section 2.8, "Gradient Bandit Algorithms", is this unit's bandit with an average-reward baseline, and its Figure 2.5 compares with and without the baseline on rewards near +4. Sections 13.3 and 13.4 do REINFORCE with and without a baseline for full episodes.
 - OpenAI Spinning Up, [Intro to Policy Optimization](https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html): the same derivation for episodes with many steps, and why a learned value function is the usual baseline.

@@ -126,12 +126,6 @@ That matches the numbers above: at $x = 3$ it gave $6 + 1$, $6 + 0.1$ and $6 + 0
 Let $h$ go to zero and you're left with $f'(x) = 2x$.
 At $x = 3$ that's 6, which matches the animation.
 
-::: eli5
-Walking on a hill, the slope is how steep the ground is right where you're standing.
-The derivative is that steepness as a number.
-It tells you how much higher or lower you'll be after one tiny step forward.
-:::
-
 In practice I use a derivative as an exchange rate.
 Nudge the input by a small $h$, and the output moves by about $f'(x)$ times the nudge.
 
@@ -158,6 +152,11 @@ Training uses exactly this: find the slope of the loss, then move the knob in th
 <figure class="widget" id="tangent">
 <figcaption>The curve is f(x) = x². The blue line is the tangent at x, with slope 2x. The orange line goes through the points at x and x + h, and its slope is the dashed rise divided by the dashed run h. Shrink h and the orange slope closes in on the blue one. Press play to slide x along the curve and watch the blue slope change sign at the bottom.</figcaption>
 </figure>
+
+::: eli5
+A derivative is how steeply a curve rises or falls at one point, which tells you how much the output moves when you nudge the input.
+Its sign is what training needs, because it says which way to turn a knob to make the loss go down.
+:::
 
 ## The rules you need
 
@@ -226,9 +225,8 @@ When a value feeds into several later steps, you multiply along each route and a
 Unit 8 computes these products efficiently by starting at the loss and working backward, which is what *backpropagation* means.
 
 ::: eli5
-Three gears are linked in a row.
-If the first turns the second twice as fast, and the second turns the third three times as fast, the first turns the third six times as fast.
-The chain rule is that: to see how a knob at the start moves the loss at the end, multiply the speed-ups along the way.
+When one step feeds into the next, the chain rule says their rates of change multiply, the way linked gears do.
+A network is a long chain of steps, so this is how backpropagation in unit 8 finds each weight's effect on the loss.
 :::
 
 ## More than one input
@@ -268,9 +266,8 @@ For a model, the gradient of the loss has one entry per parameter.
 A model with a billion parameters has a gradient with a billion entries.
 
 ::: eli5
-A sound mixer has many sliders.
-For each slider, the gradient answers "if I push this one up a hair, does the song get louder or quieter, and by how much?"
-It's all of those answers written down together as one list.
+With many inputs, you nudge one at a time and hold the rest still, which is called a partial derivative.
+The gradient lists one of these per input, so for a model's loss it says how every knob moves the loss at once.
 :::
 
 ## The gradient points uphill
@@ -326,9 +323,8 @@ It leans toward $y$, because $f$ climbs three times faster in $y$ there.
 Unit 4 shows what this does to gradient descent in a stretched bowl.
 
 ::: eli5
-Standing on a hillside with your eyes closed, you can still feel which way the ground rises most steeply.
-The gradient is an arrow pointing that way, and it's longer where the hill is steeper.
-To get down fastest, walk the opposite way.
+The gradient points in the direction where the function climbs fastest, and its length says how steep that climb is.
+Step the opposite way and you go downhill fastest, which is exactly what gradient descent in unit 4 does.
 :::
 
 ## Checking a gradient with nudges
@@ -363,9 +359,8 @@ Backpropagation gets every partial derivative for about the cost of one extra ru
 So the nudge test is only used to spot-check a few entries, and the real gradient comes from the chain rule.
 
 ::: eli5
-To check a recipe you worked out on paper, you can just bake it and taste.
-Wiggling each knob and watching the output is that taste test for a gradient.
-It's slow, so you only use it to spot-check the answer you worked out.
+You can check a gradient with no rules at all by nudging one input a little each way and measuring how much the output changes.
+It costs two runs of the model per parameter, so it's used to spot-check backpropagation, not to train.
 :::
 
 ## Worked example
@@ -423,14 +418,14 @@ The hand-derived gradient $(2, 6)$ and the central-difference estimate agree to 
 - **Adversarial examples.** An attacker can take the gradient of the loss with respect to the input image, not the weights, and nudge the pixels uphill. A change too small to see can flip the model's answer.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 4: gradient descent repeats the update $\theta \leftarrow \theta - \eta \nabla L$: the parameters $\theta$ move a small step, scaled by a step size $\eta$ (eta), along $-\nabla L$.
-- Unit 8: backpropagation is the chain rule run backward through a network, and a central-difference check like the one above is how you test it.
-- Unit 11: the gradient of the next-token loss with respect to the model's outputs works out, by the chain rule, to the predicted probabilities minus a vector with a 1 at the correct token.
-- Unit 15: the policy gradient is the gradient of expected reward with respect to the policy's parameters, estimated from samples.
+The gradient is the vector of partial derivatives of the loss.
+It points uphill, so training steps the opposite way.
+Models are chains of functions, so the chain rule multiplies local rates along each path, and backpropagation applies that backward from the loss.
+We use it instead of nudging each parameter because nudging costs two runs of the model per parameter.
 
-::: review
+::: terms
 Derivative, $f'(x)$ or $\frac{df}{dx}$
 :   How fast the output changes per unit of input change. The slope of the tangent line.
 
@@ -462,72 +457,16 @@ Backpropagation
 :   The chain rule run backward from the loss. It gets every gradient for about one extra run.
 :::
 
-::: say
-The gradient is the vector of partial derivatives of the loss.
-It points uphill, so training steps the opposite way.
-Models are chains of functions, so the chain rule multiplies local rates along each path, and backpropagation applies that backward from the loss.
-We use it instead of nudging each parameter because nudging costs two runs of the model per parameter.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>What is the derivative of 4x³ − x, and what is it at x = 1?</summary>
+- Unit 4: gradient descent repeats the update $\theta \leftarrow \theta - \eta \nabla L$: the parameters $\theta$ move a small step, scaled by a step size $\eta$ (eta), along $-\nabla L$.
+- Unit 8: backpropagation is the chain rule run backward through a network, and a central-difference check like the one above is how you test it.
+- Unit 11: the gradient of the next-token loss with respect to the model's outputs works out, by the chain rule, to the predicted probabilities minus a vector with a 1 at the correct token.
+- Unit 15: the policy gradient is the gradient of expected reward with respect to the policy's parameters, estimated from samples.
 
-$12x^2 - 1$, by the power rule on each term.
-At $x = 1$ it's 11.
-
-</details>
-
-<details>
-<summary>In the tangent widget, set x = 1 and try a few values of h. What does the orange slope read, and why is it always above the blue one?</summary>
-
-It reads $2 + h$.
-For $x^2$ the secant slope is exactly $2x + h$, so with $h > 0$ it sits $h$ above the tangent slope $2x$ and only meets it as $h$ goes to zero.
-
-</details>
-
-<details>
-<summary>For L(w) = (2w − 3)², what is dL/dw at w = 2, and which way should w move to lower the loss?</summary>
-
-$u = 2 \cdot 2 - 3 = 1$, so $\frac{dL}{dw} = 2u \cdot 2 = 4$.
-It's positive, so increasing $w$ raises the loss, and $w$ should move down (toward 1.5).
-
-</details>
-
-<details>
-<summary>What is the gradient of x² + 3y² at (2, −1), and how fast does f rise if you step along it?</summary>
-
-$\nabla f = (2 \cdot 2, 6 \cdot (-1)) = (4, -6)$.
-f rises at $\|\nabla f\| = \sqrt{52} \approx 7.21$ per unit of step.
-
-</details>
-
-<details>
-<summary>In the contour widget, the gradient at (1, 1) doesn't point straight away from the center of the bowl. Why not?</summary>
-
-The gradient points where $f$ climbs fastest from that spot, and $f$ climbs faster in $y$ than in $x$ there ($6y = 6$ against $2x = 2$).
-So the arrow leans toward $y$.
-It's always perpendicular to the contour through the point, and the contours are stretched ellipses, not circles, so perpendicular to the contour isn't the same as straight away from the center.
-
-</details>
-
-<details>
-<summary>Why check gradients with finite differences instead of computing them that way?</summary>
-
-Each finite difference costs two evaluations of the function per input.
-For a model with millions of parameters that's millions of forward passes for a single gradient, while backpropagation gets all of them for a small multiple of one pass.
-
-</details>
-
-::: done-when
-- You can differentiate a polynomial with the power rule and a two-step function like $(2w - 3)^2$ with the chain rule.
-- You can compute the gradient of a two-input function and its length at a given point.
-- You can explain with the dot product why the gradient points in the steepest uphill direction and is perpendicular to contour lines.
-- You can write a central-difference gradient check in NumPy and compare it to a hand-derived gradient.
-:::
-
-## Go deeper
+### Go deeper
 
 - 3Blue1Brown's Essence of Calculus: [the paradox of the derivative](https://www.3blue1brown.com/lessons/derivatives) and [visualizing the chain rule](https://www.3blue1brown.com/lessons/chain-rule-and-product-rule). The nudge picture from this unit, animated.
 - [CS231n notes on optimization](https://cs231n.github.io/optimization-1/), the section "Computing the gradient": numerical and analytic gradients side by side, and why you use one to check the other.

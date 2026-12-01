@@ -119,9 +119,9 @@ Second, it makes big misses cost much more than small ones.
 Missing by 7 costs 49, while missing by 1 costs 1.
 
 ::: eli5
-The loss is like your score in a game of darts where lower is better.
-Every miss adds to it, and a big miss adds a lot more than a small one.
-Training means getting that one number as low as it will go.
+The loss is one number for how wrong the model is, and lower is better.
+Mean squared error builds it by squaring each miss and averaging, which makes big misses cost far more than small ones.
+Training is the search for the parameters that make this number as low as it will go.
 :::
 
 ## Walk downhill
@@ -175,9 +175,8 @@ The loss drops from 15.75 to about 3.08.
 <figure class="widget demo" id="demo-step"></figure>
 
 ::: eli5
-You're on a foggy hill and can't see the bottom.
-You can still feel which way the ground tilts under your feet, so you take a small step that way, then check again.
-Gradient descent does the same with the model's knobs, one small step at a time, until the loss stops going down.
+Gradient descent takes a small step against the gradient, which is downhill, and repeats until the loss stops falling.
+That's how a model with billions of parameters gets trained, since no formula can find its lowest loss directly.
 :::
 
 ## The learning rate
@@ -248,10 +247,9 @@ The steep direction caps $\eta$ below 0.238.
 Even right at that cap, the flat direction only shrinks by a factor of about 0.86 per step.
 
 ::: eli5
-Fixing the shower temperature with tiny turns of the knob takes forever.
-Turns that are too big swing you from freezing to scalding, and if you overshoot by more each time, it never settles.
-The learning rate is the size of each turn.
-It has to be small enough for the steepest direction, even though that makes the flat directions slow.
+The learning rate sets how big each step is.
+Too small and training crawls, and too big and each step overshoots by more than the last until the loss runs off to infinity.
+In a stretched bowl the steep direction caps the step size, which leaves the flat direction slow.
 :::
 
 ## Mini-batches
@@ -279,9 +277,8 @@ That helps with the steep-versus-flat problem from the last section.
 Unit 9 works through both, with the formulas.
 
 ::: eli5
-A cook doesn't eat the whole pot to check the soup; one spoonful says roughly what to fix.
-Each spoonful tastes a little different, but on average they tell the truth.
-Mini-batches let the model take lots of cheap, slightly wobbly steps instead of a few slow, perfect ones.
+Stochastic gradient descent estimates each step's gradient from a small random batch, like polling a few hundred people instead of the whole country.
+The steps wobble but point downhill on average, and that's what makes training on billions of tokens fast enough.
 :::
 
 ## Worked example
@@ -332,15 +329,15 @@ The rest is the walk along the flat one, with $b$ sliding from 3.45 down to 0.9.
 - **Adversarial examples.** An attacker can run the same walk on the input instead of the parameters. They nudge an image's pixels a little at a time in the direction that raises the model's loss, until the model gives the wrong answer.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 8: backpropagation is how you get $\nabla L$ when the model is a network with many layers. The update step stays the same.
-- Unit 9: how noisy mini-batch gradients are, and how momentum, Adam and AdamW change the update step.
-- Unit 11: language models use a different loss, cross-entropy, and train it with mini-batches of text.
-- Unit 15: reinforcement learning climbs a reward instead of descending a loss, so the step flips sign to $\theta \leftarrow \theta + \eta \nabla J$.
-- Unit 16: the reward model is trained by gradient descent on a loss built from people's comparisons.
+A loss turns all of a model's mistakes into one number.
+Gradient descent lowers that number by taking small steps against the gradient.
+The learning rate sets the step size: too small crawls, and too large overshoots or diverges.
+When the loss is a stretched bowl, the steep direction limits the learning rate and the flat direction makes the trip long.
+Real training estimates the gradient from a random mini-batch, because using all the data for every step costs too much.
 
-::: review
+::: terms
 Parameters, $\theta$
 :   The numbers training gets to change. For the line they are the slope $w$ and the intercept $b$.
 
@@ -372,73 +369,17 @@ Epoch
 :   One pass through the whole dataset in mini-batches.
 :::
 
-::: say
-A loss turns all of a model's mistakes into one number.
-Gradient descent lowers that number by taking small steps against the gradient.
-The learning rate sets the step size: too small crawls, and too large overshoots or diverges.
-When the loss is a stretched bowl, the steep direction limits the learning rate and the flat direction makes the trip long.
-Real training estimates the gradient from a random mini-batch, because using all the data for every step costs too much.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>What is the mean squared error of the line w = 1, b = 1 on the four points?</summary>
+- Unit 8: backpropagation is how you get $\nabla L$ when the model is a network with many layers. The update step stays the same.
+- Unit 9: how noisy mini-batch gradients are, and how momentum, Adam and AdamW change the update step.
+- Unit 11: language models use a different loss, cross-entropy, and train it with mini-batches of text.
+- Unit 15: reinforcement learning climbs a reward instead of descending a loss, so the step flips sign to $\theta \leftarrow \theta + \eta \nabla J$.
+- Unit 16: the reward model is trained by gradient descent on a loss built from people's comparisons.
 
-The predictions are $1, 2, 3, 4$ and the misses are $0, -1, -1, -3$.
-The loss is $(0 + 1 + 1 + 9) / 4 = 2.75$.
-
-</details>
-
-<details>
-<summary>Why does the update subtract the gradient instead of adding it?</summary>
-
-The gradient points in the direction where the loss rises fastest.
-You want the loss to fall, so you step the opposite way.
-
-</details>
-
-<details>
-<summary>On the bowl ½λθ² with λ = 4, which learning rates diverge, and which one reaches the bottom in a single step?</summary>
-
-The factor per step is $1 - 4\eta$.
-It's below −1 when $\eta > 0.5$, so those diverge.
-At $\eta = 0.25$ the factor is 0 and the first step lands on the bottom.
-
-</details>
-
-<details>
-<summary>In the widget, the zig-zag preset's loss goes up on the first step, yet it reaches the bottom sooner than the steady preset. Why?</summary>
-
-The first step overshoots in the steep direction, which costs loss right away, but that direction still shrinks by a factor of 0.68 each step.
-The slow part of the trip is the flat direction, and there the larger $\eta$ shrinks the distance by 0.88 per step instead of 0.94.
-
-</details>
-
-<details>
-<summary>Why do squared misses beat plain misses as a loss?</summary>
-
-Plain misses can be positive or negative, so a line that misses by +3 on one point and −3 on another would score 0.
-Squaring makes every miss count and makes big misses cost the most.
-
-</details>
-
-<details>
-<summary>Why train on mini-batches instead of computing the exact gradient every step?</summary>
-
-The exact gradient needs a pass over the whole dataset for every step.
-A mini-batch gradient is a noisy but unbiased estimate that costs only $B$ examples, so you get many more steps for the same compute.
-
-</details>
-
-::: done-when
-- You can compute the mean squared error of a given line on a few points by hand.
-- You can write the update θ ← θ − η∇L and compute one step of it for the line fit.
-- You can say what happens on the bowl ½λθ² for ηλ below 1, between 1 and 2, and above 2.
-- You can explain from the widget why a stretched bowl makes gradient descent slow.
-:::
-
-## Go deeper
+### Go deeper
 
 - [Why Momentum Really Works](https://distill.pub/2017/momentum/) (Gabriel Goh, Distill). Interactive, and the first half is this unit's bowl analysis done properly, eigenvalues and all.
 - 3Blue1Brown's [gradient descent lesson](https://www.3blue1brown.com/lessons/gradient-descent): the same idea applied to a neural network's loss, a good bridge to unit 8.

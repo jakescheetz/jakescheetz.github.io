@@ -140,23 +140,6 @@ span.cyan { color: var(--accent-cyan); }
   }
 }
 
-/* "You're done when" checklist: a pandoc fenced div `::: done-when`. */
-.done-when {
-  border: var(--border-thickness) solid var(--accent-green);
-  padding: calc(var(--line-height) - var(--border-thickness)) calc(1ch - var(--border-thickness));
-  margin-bottom: var(--line-height);
-}
-.done-when::before {
-  content: "You're done when";
-  display: block;
-  font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-  margin-bottom: var(--line-height);
-}
-.done-when > :last-child {
-  margin-bottom: 0;
-}
-
 /* Term-by-term reading of the formula above it: a pandoc fenced div `::: formula`.
    A quieter blockquote, so the main text reads on its own and this can be skipped. */
 .formula {
@@ -173,12 +156,9 @@ span.cyan { color: var(--accent-cyan); }
   margin-top: calc(var(--line-height) / 2);
 }
 
-/* Unit navigation and progress. */
+/* Unit navigation and the course page's unit list. */
 .unit-nav {
   margin-top: calc(var(--line-height) * 2);
-}
-.unit-done {
-  font-weight: var(--font-weight-normal);
 }
 .unit-links {
   display: flex;
@@ -191,17 +171,8 @@ span.cyan { color: var(--accent-cyan); }
 .unit-links a:last-child:not(:first-child) {
   text-align: right;
 }
-.done {
-  color: var(--accent-green);
-}
-.unit-index td:last-child {
-  text-align: center;
-}
 .unit-index td.width-min {
   white-space: nowrap;
-}
-.progress-bar {
-  white-space: pre;
 }
 .unit-section {
   margin-bottom: 0;
@@ -290,10 +261,6 @@ span.cyan { color: var(--accent-cyan); }
 .quiz-result {
   font-weight: var(--font-weight-bold);
 }
-.quiz-filter {
-  font-weight: var(--font-weight-normal);
-  margin-bottom: var(--line-height);
-}
 .quiz button:disabled {
   opacity: 0.4;
   cursor: default;
@@ -327,29 +294,26 @@ figure.demo .demo-cap {
   cursor: default;
 }
 
-/* Callout boxes: pandoc fenced divs `::: why`, `::: real-world`, `::: review`, `::: say`.
-   Same box as "done when", with the label drawn by CSS and a color per kind. */
-.why, .real-world, .review, .say {
+/* Callout boxes: pandoc fenced divs `::: why` and `::: real-world`, with the label drawn by
+   CSS and a color per kind. */
+.why, .real-world {
   border: var(--border-thickness) solid var(--text-color);
   padding: calc(var(--line-height) - var(--border-thickness)) calc(1ch - var(--border-thickness));
   margin-bottom: var(--line-height);
 }
-.why::before, .real-world::before, .review::before, .say::before {
+.why::before, .real-world::before {
   display: block;
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   margin-bottom: var(--line-height);
 }
-.why > :last-child, .real-world > :last-child, .review > :last-child, .say > :last-child {
+.why > :last-child, .real-world > :last-child {
   margin-bottom: 0;
 }
 .why { border-color: var(--accent-orange); }
 .why::before { content: "Why this matters"; color: var(--accent-orange); }
 .real-world { border-color: var(--accent-cyan); }
 .real-world::before { content: "Where you'll see it"; color: var(--accent-cyan); }
-.review::before { content: "Quick review"; }
-.say { border-color: var(--accent-blue); }
-.say::before { content: "The short version"; color: var(--accent-blue); }
 
 /* `::: eli5` at the end of a concept section: the plain-words takeaway. Lighter than the boxes
    above (a rule on the left, no full border) because every section has one. */
@@ -359,7 +323,7 @@ figure.demo .demo-cap {
   margin-bottom: var(--line-height);
 }
 .eli5::before {
-  content: "Like I'm five";
+  content: "ELI5";
   display: block;
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
@@ -369,19 +333,20 @@ figure.demo .demo-cap {
   margin: 0;
 }
 
-/* Quick review: a definition list, term on its own line and the meaning indented under it. */
-.review dl {
-  margin: 0;
+/* Key terms in the recap (`::: terms`): a definition list, term on its own line and the meaning
+   indented under it. */
+.terms dl {
+  margin: 0 0 var(--line-height);
 }
-.review dt {
+.terms dt {
   font-weight: var(--font-weight-bold);
 }
-.review dt:not(:first-child) {
+.terms dt:not(:first-child) {
   margin-top: var(--line-height);
 }
-.review dd {
+.terms dd {
   margin: 0 0 0 2ch;
 }
-.review dd > p {
+.terms dd > p {
   margin: 0;
 }

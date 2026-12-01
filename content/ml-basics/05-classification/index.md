@@ -157,9 +157,8 @@ Scores that get fed into a sigmoid are often called *logits*, after this log-odd
 Unit 11 uses the same name.
 
 ::: eli5
-Playing detective, you give each clue some points: a few for every link, more for every exclamation mark.
-A big pile of points means "probably spam," but the pile could be any number at all.
-So the model squashes the total into a number between 0 and 1, which you can read as how likely the email is to be spam.
+Logistic regression scores each email by weighting its features, like links and exclamation marks, and adding them up.
+The sigmoid squashes that score into a probability between 0 and 1, so the filter can say how sure it is instead of just "spam."
 :::
 
 ## The decision boundary is a line
@@ -212,9 +211,9 @@ Unit 8's XOR example is the standard case.
 A neural network gets around it by learning new features first.
 
 ::: eli5
-Draw one straight chalk line across the playground, and everyone on one side is "spam" while everyone on the other side is "not spam."
-Kids standing right on the line are the ones the model can't decide about, and the farther from the line, the surer it is.
-One straight line can't fence off kids standing in two opposite corners, and that's this model's limit.
+The model says spam once its probability passes 0.5, which happens exactly where the score crosses 0.
+Those points form a straight line, the decision boundary, with spam on one side.
+One line can't fence off spam sitting in two opposite corners, and that's the limit neural networks in unit 8 get around.
 :::
 
 ## Log loss
@@ -285,9 +284,9 @@ With squared error the model learns slowest from exactly the emails it's most wr
 <figure class="widget demo" id="demo-push"></figure>
 
 ::: eli5
-In a guessing game where you also say how sure you are, a sure right answer costs almost nothing and a "maybe" costs a little.
-A sure wrong answer costs a lot, and the surer you were, the bigger the bill, with no limit.
-Log loss charges the model the same way, so it pushes hardest on the mistakes it was most confident about.
+Log loss charges the model minus the log of the probability it gave the right answer.
+Being sure and right costs almost nothing, but being sure and wrong costs a lot, with no ceiling.
+So training pushes hardest on confident mistakes, exactly where squared error would barely push at all.
 :::
 
 ## Training with gradient descent
@@ -372,9 +371,9 @@ After 10,000 steps $\|w\|$ is 2.44, the loss is 0.0175, and both are still movin
 Unit 6 adds a penalty on the size of $w$ that stops this.
 
 ::: eli5
-Training is a tug-of-war where every email grabs the rope.
-Spam emails pull toward "call emails like me spam," normal emails pull the other way, and the more wrong the model is about an email, the harder it pulls.
-Emails the model already gets right barely pull at all, so the effort goes into fixing mistakes.
+With log loss, the push on each email is just its miss, the predicted probability minus the true label.
+So every email tugs the weights toward its own features if it's spam and away if it isn't, in proportion to how wrong the model is.
+Emails the model already gets right barely tug at all.
 :::
 
 ## Worked example
@@ -436,15 +435,14 @@ The trained model gives emails A and B probabilities 0.175 and 0.946, close to t
 - **Evading a detector.** A spam or malware classifier draws a boundary, and an attacker looks for inputs that sit just on the safe side of it. With weights like this unit's, dropping a few exclamation marks is enough to cross the line.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 6: the separable case, and the penalty on $\|w\|$ that keeps it finite.
-- Unit 7: choosing the threshold instead of 0.5, and checking whether a $p$ of 0.8 really means right 80% of the time.
-- Unit 8: a neural network for a yes-or-no question usually ends with exactly this model on top of features it learned, which lets the boundary bend.
-- Unit 11: softmax turns one score per class into probabilities for many classes. With two classes it gives $\sigma(z_1 - z_2)$, and the gradient is again $p - y$.
-- Unit 16: the Bradley–Terry reward model says a person picks answer A over answer B with probability $\sigma(r_A - r_B)$, where $r_A$ and $r_B$ are the two answers' rewards. That's logistic regression on the difference of two rewards, and its loss is this unit's log loss with $y = 1$.
+Logistic regression gives each input a score, which is a dot product plus a bias.
+The sigmoid turns the score into a probability, and the points where the score is zero form a straight decision boundary.
+Log loss charges minus the log of the probability on the true label, so confident mistakes cost the most.
+Its gradient with respect to the score is the miss, p minus y, so the model learns fastest from the examples it gets most wrong.
 
-::: review
+::: terms
 Label, $y$
 :   The right answer for one example: 1 for spam, 0 for not spam.
 
@@ -473,64 +471,17 @@ Separable data
 :   Data that a straight line splits with no mistakes. On it, $\|w\|$ keeps growing for as long as you train.
 :::
 
-::: say
-Logistic regression gives each input a score, which is a dot product plus a bias.
-The sigmoid turns the score into a probability, and the points where the score is zero form a straight decision boundary.
-Log loss charges minus the log of the probability on the true label, so confident mistakes cost the most.
-Its gradient with respect to the score is the miss, p minus y, so the model learns fastest from the examples it gets most wrong.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>With w = (0.5, 1) and b = −5, what probability of spam does an email with 2 links and 6 exclamation marks get?</summary>
+- Unit 6: the separable case, and the penalty on $\|w\|$ that keeps it finite.
+- Unit 7: choosing the threshold instead of 0.5, and checking whether a $p$ of 0.8 really means right 80% of the time.
+- Unit 8: a neural network for a yes-or-no question usually ends with exactly this model on top of features it learned, which lets the boundary bend.
+- Unit 11: softmax turns one score per class into probabilities for many classes. With two classes it gives $\sigma(z_1 - z_2)$, and the gradient is again $p - y$.
+- Unit 16: the Bradley–Terry reward model says a person picks answer A over answer B with probability $\sigma(r_A - r_B)$, where $r_A$ and $r_B$ are the two answers' rewards. That's logistic regression on the difference of two rewards, and its loss is this unit's log loss with $y = 1$.
 
-$z = 0.5 \cdot 2 + 6 - 5 = 2$, and $\sigma(2) = 0.88$.
-
-</details>
-
-<details>
-<summary>Why does squared error learn so slowly from a spam email the model scores at z = −6?</summary>
-
-Its gradient with respect to $z$ includes the sigmoid's slope $p(1 - p)$, which is nearly 0 that far out.
-So the push is about $-0.005$, while log loss's push is $p - y \approx -1$ because that factor cancels.
-
-</details>
-
-<details>
-<summary>A spam email gets p = 0.2. Which way does one gradient step move w and b?</summary>
-
-Its gradient is $(p - y)\,x = -0.8\,x$ for $w$ and $-0.8$ for $b$.
-The step subtracts $\eta$ times that, so $w$ moves $0.8\eta\,x$ toward the email's own feature vector and $b$ goes up by $0.8\eta$.
-Both raise this email's score.
-
-</details>
-
-<details>
-<summary>What happens to the boundary if you double b but leave w alone?</summary>
-
-It moves without turning.
-With the hand-picked weights, $0.5 x_1 + x_2 = 5$ becomes $0.5 x_1 + x_2 = 10$, a parallel line twice as far from the origin.
-$w$ still sets the direction, and $b$ sets where along $w$ the line sits.
-
-</details>
-
-<details>
-<summary>In the widget's separable data, why do the dashed lines keep closing in on the boundary?</summary>
-
-Every email is already on its correct side, so a longer $w$ only pushes each $p$ closer to its label and lowers the loss.
-The dashed lines sit $2.2 / \|w\|$ from the boundary, so as $\|w\|$ keeps growing they keep moving in.
-
-</details>
-
-::: done-when
-- You can compute $z$, $\sigma(z)$ and the log loss for one email by hand.
-- Given $w$ and $b$, you can sketch the decision boundary and say which side is class 1.
-- You can derive $\partial L / \partial z = p - y$ and explain why squared error trains slower through a sigmoid.
-- You can explain from the widget why $\|w\|$ keeps growing on separable data.
-:::
-
-## Go deeper
+### Go deeper
 
 - Jurafsky and Martin, [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/), the chapter "Logistic Regression and Text Classification": the same model on sentiment analysis, the full gradient derivation, and the many-class version that leads into unit 11.
 - Google's Machine Learning Crash Course, [Logistic regression](https://developers.google.com/machine-learning/crash-course/logistic-regression): a short module on the sigmoid, why log loss instead of squared loss, and regularization.

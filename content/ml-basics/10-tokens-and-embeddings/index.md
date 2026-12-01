@@ -113,9 +113,9 @@ It stores my last name, `" Scheetz"`, as `" Sche"` and `"etz"`.
 The leading space is part of the token, which I'll come back to below.
 
 ::: eli5
-Building everything from the tiniest Lego bricks takes forever, and a special piece for every possible thing needs a giant box that's still missing what you want.
-Tokenizers use medium pieces: common words get one piece, and rare words snap together from a few common ones.
-Each piece has a number, and that list of numbers is all the model sees.
+A tokenizer cuts text into pieces called tokens, and each token has a number in a fixed list, its token ID.
+Single letters make texts very long, and whole words leave new words unknown, so most tokenizers use pieces in between.
+Common words stay whole, and rare words split into common chunks.
 :::
 
 ## Byte-pair encoding
@@ -164,10 +164,9 @@ Split the new word into characters, then apply the merges in the order they were
 The pair e + r appears only twice (inside "lower"), and ten merges ran out before reaching it.
 
 ::: eli5
-If you typed "th" all day, you'd want one key that types both letters at once.
-BPE keeps adding keys like that, always for the pair that shows up most, including pairs of keys it already made.
-How many keys you add decides whether you end up closer to letters or to whole words.
-A word it has never seen still gets typed with the keys it learned, so it comes out as familiar pieces.
+Byte-pair encoding finds the pair of neighboring pieces that shows up most and glues it into one new piece.
+Each round adds one piece, and more rounds get you closer to whole words.
+A word it never saw still splits into pieces it learned, so "lowest" becomes "low" + "est".
 :::
 
 ## What GPT-2 does
@@ -206,9 +205,9 @@ Whatever it knows about the letters inside a token, it had to pick up indirectly
 So asking GPT-2 how many r's are in "strawberry" asks about something its input doesn't contain.
 
 ::: eli5
-Starting from the 256 bytes means GPT-2 can write down any text at all, emoji included, without ever saying "unknown."
-But a common word like "strawberry" arrives as one sealed box with a number on it.
-Asking how many r's are inside is asking about letters the model was never shown.
+GPT-2 builds its pieces from bytes, the small numbers computers store text as, so it can write down any text at all.
+But a common word like "strawberry" arrives as one number with no letters inside it.
+Asking the model to count its r's asks about letters it was never given.
 :::
 
 ## Embeddings: one row per token
@@ -279,9 +278,9 @@ So only the rows of tokens that appeared get a gradient through the lookup.
 (GPT-2 also reuses $E$ at the output end, which unit 13 covers, and that path reaches every row.)
 
 ::: eli5
-Jersey number 13 isn't "a bit more" than number 12; it only tells you which player.
-So the model uses each token's number just to grab that token's own card from a big stack, and the card is a list of numbers it can learn.
-Those cards start out random and get filled in by training like any other weights.
+A token ID is only a label, so doing math on it directly would mean nothing.
+Instead the model keeps a table with one row of numbers per token and swaps each ID for its row, called an embedding.
+Training adjusts those rows like any other weights.
 :::
 
 ## Similar tokens end up close
@@ -315,9 +314,8 @@ So read these numbers against each other.
 0.55 for `" cat"` and `" dog"` is high because the background is about 0.2.
 
 ::: eli5
-Monday and Tuesday both fit the blank in "See you on ___."
-Nobody tells the model they're related, but training gives words that fit the same blanks rows that point almost the same way.
-That's why "lowest" and "highest" end up close too: they fit the same blanks, even though they mean opposite things.
+The rows start out random, and training moves them so tokens used the same way end up pointing nearly the same way.
+That's how "Monday" ends up closest to the other six days of the week, without anyone telling the model they're related.
 :::
 
 ## Worked example
@@ -419,14 +417,14 @@ The rest of the output is the embedding step.
 - **Slipping past filters.** A keyword filter looks for exact strings. An attacker can misspell a banned word or add odd characters, so the filter misses it, while the model still gets subword tokens it can often read.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 11: the model ends with one score per vocabulary entry, so GPT-2 produces 50,257 logits at every position.
-- Unit 12: attention mixes the $n$ token vectors that come out of the lookup.
-- Unit 13: GPT-2 adds a learned position vector to each token's row, and that sum is where the residual stream starts. At the top of the model, GPT-2 turns vectors back into logits with $E$ itself.
-- Unit 14: generation picks one ID at a time, and the tokenizer turns the IDs back into text.
+A tokenizer cuts text into pieces from a fixed vocabulary and replaces each piece with its ID.
+Byte-pair encoding builds that vocabulary by merging the most frequent neighboring pair again and again.
+The model looks up each ID in the embedding table and gets one vector per token.
+Training moves the rows, so tokens that are used the same way end up pointing the same way.
 
-::: review
+::: terms
 Vocabulary
 :   A fixed, numbered list of $V$ pieces of text.
 
@@ -455,73 +453,16 @@ One-hot vector
 :   $V$ entries, all 0 except a 1 at the token's position. Multiplying it by $E$ picks out that token's row.
 :::
 
-::: say
-A tokenizer cuts text into pieces from a fixed vocabulary and replaces each piece with its ID.
-Byte-pair encoding builds that vocabulary by merging the most frequent neighboring pair again and again.
-The model looks up each ID in the embedding table and gets one vector per token.
-Training moves the rows, so tokens that are used the same way end up pointing the same way.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>In the BPE widget, why is the first merge e + s and not l + o?</summary>
+- Unit 11: the model ends with one score per vocabulary entry, so GPT-2 produces 50,257 logits at every position.
+- Unit 12: attention mixes the $n$ token vectors that come out of the lookup.
+- Unit 13: GPT-2 adds a learned position vector to each token's row, and that sum is where the residual stream starts. At the top of the model, GPT-2 turns vectors back into logits with $E$ itself.
+- Unit 14: generation picks one ID at a time, and the tokenizer turns the IDs back into text.
 
-e + s appears 9 times (6 in "newest", 3 in "widest") and l + o appears 7 times (5 in "low", 2 in "lower").
-s + t also has 9, but e + s gets counted first, so it wins the tie.
-
-</details>
-
-<details>
-<summary>Each merge in the widget shrinks the corpus bar by a different amount. What sets the amount?</summary>
-
-The number of times the merged pair appeared.
-Every occurrence turns two tokens into one, so merge 3 (l + o, 7 times) takes the corpus from 61 tokens to 54.
-
-</details>
-
-<details>
-<summary>Using the ten merges from the worked example, how does "west" tokenize?</summary>
-
-Start from w, e, s, t.
-Merge 1 makes w, es, t and merge 2 makes w, est.
-No later merge matches (w + i needs an i), so the answer is "w" + "est".
-
-</details>
-
-<details>
-<summary>Why does GPT-2 start BPE from bytes instead of characters?</summary>
-
-Every string is a sequence of the same 256 byte values, so nothing can ever be unknown, and the base vocabulary stays at 256.
-Starting from Unicode characters would need over 130,000 base symbols before the first merge.
-
-</details>
-
-<details>
-<summary>The table E is 20 × 4 and the token is ID 11. What does the lookup return, and which one-hot vector gives the same result?</summary>
-
-Row 11 of $E$, which is (−0.10, 0.10, 0.04, −0.51) in the worked example.
-The one-hot vector has 20 entries with a 1 at position 11, and multiplying it by $E$ gives the same row.
-
-</details>
-
-<details>
-<summary>Why can't the model just feed token IDs into its first layer as numbers?</summary>
-
-The IDs are arbitrary labels.
-Their order only reflects how the vocabulary was built, so a layer doing arithmetic on them would treat ID 14 as "a bit more" than ID 13 when the two tokens have nothing to do with each other.
-A lookup gives every token its own learned vector instead.
-
-</details>
-
-::: done-when
-- You can run the first three BPE merges by hand on a small word list with counts, and say how much each one shortens the corpus.
-- Given a list of merges, you can tokenize a word that wasn't in the training text.
-- You can explain why characters give long sequences, why words give huge vocabularies with unknown tokens, and where subwords sit between them.
-- You can say what shape $E$ has, what a lookup returns, and why it equals a one-hot vector times $E$.
-:::
-
-## Go deeper
+### Go deeper
 
 - Sennrich, Haddow and Birch, [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909): section 3.2 has BPE in about 20 lines of Python with this unit's toy corpus, and Table 1 has the vocabulary vs. length numbers quoted above.
 - Radford et al., [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (the GPT-2 paper), section 2.2: why byte-level BPE, and the rule that keeps merges inside one character category.

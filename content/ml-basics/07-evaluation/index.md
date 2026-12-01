@@ -102,9 +102,9 @@ When one class is rare, accuracy mostly measures how you handle the common one.
 With 1 phishing email in 1,000, the do-nothing filter would score 0.999.
 
 ::: eli5
-A smoke alarm with no battery is "right" every day there's no fire, and that's almost every day.
-It would get a great score for being right most of the time, while being useless on the one day that matters.
-When the thing you're hunting for is rare, a high accuracy can hide a model that never finds it.
+A filter that never flags anything still scores 0.90 accuracy, because 90 of the 100 test emails are legitimate.
+When the thing you're hunting for is rare, accuracy mostly measures how you handle everything else.
+It can't tell you whether the model finds anything.
 :::
 
 ## The confusion matrix
@@ -177,9 +177,9 @@ F1 is 0.18.
 A filter that catches nothing gets an F1 of 0.
 
 ::: eli5
-Picking ripe strawberries, you can make two kinds of mistakes: putting an unripe one in your basket, or walking past a ripe one.
-Precision asks how much of your basket is ripe, and recall asks how many of the ripe ones you got.
-Grabbing everything gets every ripe berry but fills the basket with green ones, so you need both numbers, and F1 is only high when both are.
+The two kinds of mistake cost different things, so they're counted separately.
+Precision asks how many of the filter's flags were really phishing, and recall asks how many phishing emails it caught.
+F1 combines them and is only high when both are, so neither kind of mistake can hide.
 :::
 
 ## Moving the threshold
@@ -214,9 +214,9 @@ Choosing $t$ that way and then reporting 0.90 would be tuning on the test set, w
 Pick $t$ on the validation set, then report what the test set says at that $t$.
 
 ::: eli5
-A guard dog that barks at every little noise catches every burglar, but it also barks at the mail carrier.
-A dog that only barks at loud crashes leaves the mail carrier alone and misses the quiet burglar.
-The threshold is how sure the model must be before it barks, and the right setting depends on which mistake hurts more.
+The threshold is how sure the filter must be before it flags an email.
+Lowering it catches more phishing but also flags more real mail, and raising it does the opposite.
+The right setting depends on which mistake costs you more, and it should be picked on the validation set.
 :::
 
 ## Calibration
@@ -277,9 +277,9 @@ It divides every $z$ by one number fitted on the validation set.
 For the stretched filter that number would be 2.
 
 ::: eli5
-When a friend says "I'm 90% sure," they should be right about 9 times out of 10.
-If they're only right 6 times out of 10, they're too confident, even if they're good at telling which guesses are their best ones.
-Calibration checks whether a model's "how sure" numbers match how often it's actually right.
+A model is calibrated when its probabilities can be taken at face value.
+Emails it scores around 0.85 really are phishing about 85% of the time.
+A model can rank emails just as well and still be overconfident, which matters whenever someone treats its score as a real probability.
 :::
 
 ## How much to trust one number
@@ -320,9 +320,9 @@ Recall is noisier still, because only the 10 phishing emails count toward it.
 With $a = 0.70$ and $n = 10$ the same formula gives about 0.14.
 
 ::: eli5
-You might make 9 of 10 free throws today and 7 tomorrow without getting any better or worse.
-A score from a small test bounces around by luck the same way.
-Two models a hair apart on a small test may not really be different, and a bigger test shrinks the luck.
+A score from 100 emails would come out a bit different on another 100, just by chance.
+The standard error is the typical size of that wobble, and a test set 4 times bigger halves it.
+Two models a couple of points apart on a small test may not really differ at all.
 :::
 
 ## A score needs a reference point
@@ -341,9 +341,9 @@ For the phishing filter, the 0.96 is worth 0.06 over doing nothing.
 That gap is what the model earned.
 
 ::: eli5
-Scoring 9 out of 10 on a true-or-false quiz sounds great, unless writing "true" for every question also gets 9.
-A score only means something next to the score for doing nothing, the old way, or a person doing the same job.
-What the model earned is the gap, not the number.
+A score means little until you compare it with something.
+That could be doing nothing, the model you're replacing, or a person doing the same job.
+The phishing filter beats never flagging by only a few points, and that gap is what it actually earned.
 :::
 
 ## Worked example
@@ -407,14 +407,15 @@ The spread from 0.87 to 0.98 is one model on test sets that differ only by chanc
 - **Model leaderboards.** A benchmark score for a language model is an accuracy on a fixed test set. A small gap between two models can be less than one standard error.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 11: cross-entropy and perplexity score a language model's probabilities directly, and cross-entropy is lowest, on average, when those probabilities are the true ones.
-- Unit 14: temperature divides the logits by $T$ before the softmax, the same operation as temperature scaling here.
-- Unit 16: a reward model is checked by how often it agrees with held-out human picks between two answers. InstructGPT's labelers agreed with each other 72.6% of the time, which is the reference point for that number.
-- Unit 17: once a measured score becomes the thing you optimize, it stops tracking what it was built to measure.
+Accuracy counts right answers, and it flatters a model when the thing you're looking for is rare.
+Precision asks how many of the flags were right, and recall asks how many of the real cases got flagged.
+Moving the threshold trades one for the other.
+Calibration checks whether a score of 0.8 means 80%.
+Any score from a small test set is noisy, so compare the gap between two models with the standard error.
 
-::: review
+::: terms
 Accuracy
 :   The share of test examples the model labels correctly. It misleads when one class is rare.
 
@@ -446,67 +447,16 @@ Standard error
 :   How far a measured accuracy typically sits from the true one. It shrinks like $1 / \sqrt{n}$.
 :::
 
-::: say
-Accuracy counts right answers, and it flatters a model when the thing you're looking for is rare.
-Precision asks how many of the flags were right, and recall asks how many of the real cases got flagged.
-Moving the threshold trades one for the other.
-Calibration checks whether a score of 0.8 means 80%.
-Any score from a small test set is noisy, so compare the gap between two models with the standard error.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>A test set has 1,000 emails, 20 of them phishing. The filter flags 25 emails, and 15 of those are phishing. What are its accuracy, precision, recall and F1?</summary>
+- Unit 11: cross-entropy and perplexity score a language model's probabilities directly, and cross-entropy is lowest, on average, when those probabilities are the true ones.
+- Unit 14: temperature divides the logits by $T$ before the softmax, the same operation as temperature scaling here.
+- Unit 16: a reward model is checked by how often it agrees with held-out human picks between two answers. InstructGPT's labelers agreed with each other 72.6% of the time, which is the reference point for that number.
+- Unit 17: once a measured score becomes the thing you optimize, it stops tracking what it was built to measure.
 
-TP = 15, FP = 10, FN = 5, TN = 970.
-Accuracy is $(15 + 970) / 1000 = 0.985$, precision is $15 / 25 = 0.60$, recall is $15 / 20 = 0.75$, and F1 is $2 \cdot 0.60 \cdot 0.75 / 1.35 \approx 0.67$.
-The never-flag filter would get 0.98 accuracy on the same set.
-
-</details>
-
-<details>
-<summary>Why do precision, recall and F1 leave out the true negatives?</summary>
-
-When positives are rare, true negatives are most of the test set, and counting them would let a filter look good just by leaving the easy emails alone.
-That's what happens to accuracy.
-
-</details>
-
-<details>
-<summary>In the threshold widget, move t from 0.50 down to 0.20. Which dots change state, and what happens to precision and recall?</summary>
-
-Three phishing emails (scores 0.22, 0.36 and 0.42) and four legitimate ones (0.20, 0.27, 0.29 and 0.31) become flagged.
-TP goes from 7 to 10 and FP from 1 to 5, so recall rises from 0.70 to 1.00 and precision falls from 0.88 to 0.67.
-
-</details>
-
-<details>
-<summary>In the calibration widget at k = 2, which side of the diagonal are the dots on, and why does precision at a matching threshold stay the same?</summary>
-
-Toward the right, from about 0.7 up, the dots sit well below the diagonal (fewer phishing than claimed), and toward the left, below about 0.3, they sit above it.
-Near 0.5 doubling $z$ barely moves the scores, so the gaps there are small and chance can put a dot on either side.
-Doubling $z$ keeps the emails in the same order, so for any threshold there's a matching one that flags the same emails.
-
-</details>
-
-<details>
-<summary>Filter A scores 0.95 accuracy and filter B scores 0.93, each on 200 test emails. Can you say A is better?</summary>
-
-Not from that.
-With $a \approx 0.94$ and $n = 200$, the standard error is $\sqrt{0.94 \cdot 0.06 / 200} \approx 0.017$, and the gap of 0.02 is barely more than one standard error.
-You'd want a bigger test set before choosing.
-
-</details>
-
-::: done-when
-- You can fill in a confusion matrix from a list of labels and predictions and compute accuracy, precision, recall and F1 from it.
-- You can say which way precision and recall move when the threshold goes down, and why.
-- You can check calibration by binning scores and say whether a model is over- or underconfident.
-- You can estimate the standard error of an accuracy and say whether a gap between two models is bigger than it.
-:::
-
-## Go deeper
+### Go deeper
 
 - Google's Machine Learning Crash Course on [accuracy, precision and recall](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall) and [thresholds and the confusion matrix](https://developers.google.com/machine-learning/crash-course/classification/thresholding). A second short explanation of the same metrics, with exercises.
 - [Guo et al., "On Calibration of Modern Neural Networks"](https://arxiv.org/abs/1706.04599). Figure 1 and section 2 for reliability diagrams and ECE, section 4.2 for temperature scaling.

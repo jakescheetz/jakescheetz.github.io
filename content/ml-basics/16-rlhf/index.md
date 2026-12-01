@@ -137,9 +137,9 @@ The RL algorithm is PPO.
 The rest of this page is about step 2.
 
 ::: eli5
-A music student first learns by copying songs the teacher plays.
-Next, a judge learns which of two performances people tend to like better.
-Then the student practices with the judge scoring every try, while a rule keeps them from drifting too far from what the teacher taught.
+RLHF turns people's preferences into something RL can use.
+First a reward model learns to predict which answers people would pick.
+Then RL trains the chatbot to score well with it, with a penalty for drifting far from where it started.
 :::
 
 ## What a reward model is
@@ -173,9 +173,8 @@ Every pair inside a ranking counts as one *comparison*, a record of which of two
 One ranking of 9 answers gives 36 comparisons.
 
 ::: eli5
-Ask people to rate a drawing out of 10 and everyone uses a different scale.
-Ask which of two drawings they like more and the answer is much easier to give.
-A reward model learns only from those "this one or that one" picks, and turns them into one score per answer.
+A reward model reads a prompt and an answer and gives back one number for how much people would like it.
+It learns only from which of two answers people picked, because a choice doesn't need everyone to share a scale out of 10.
 :::
 
 ## From picks to numbers
@@ -288,9 +287,9 @@ That's how it can score answers nobody compared.
 Step 3 depends on this, since almost everything the policy writes there is new.
 
 ::: eli5
-Nobody can see how strong two teams really are, only who won each game.
-A bigger gap in strength means the stronger team wins more often, but not every time.
-The reward model sets its scores the same way, from wins and losses, and an upset moves the scores much more than a win everyone expected.
+The Bradley–Terry model says the bigger the gap between two answers' rewards, the more often people pick the higher one.
+Training nudges the rewards until those gaps match who actually won, and surprises move them the most.
+Because the weights are shared, the reward model can then score answers nobody ever compared.
 :::
 
 ## Skipping the reward model: DPO
@@ -354,9 +353,9 @@ The policy never writes anything during training, and it learns from the same co
 In the paper, DPO matched or beat PPO-based RLHF on summarization and single-turn dialogue.
 
 ::: eli5
-If you already have a pile of notes saying "this answer beat that one", you can learn from the notes directly instead of first training a judge.
-DPO does that: it makes winners more likely and losers less likely, each compared with the starting model.
-There's no separate scorer to train, and the model doesn't write practice answers during training.
+DPO skips the reward model and trains the chatbot straight on the pairs people picked, making winners more likely and losers less likely.
+There's no RL loop, and the model never writes anything during training.
+Even so, in the paper it matched or beat the full RLHF setup.
 :::
 
 ## Worked example
@@ -441,12 +440,15 @@ The simulated people are noisy, and the fit edges past the truth by matching thi
 - **Poisoned labels.** The reward model only knows what the comparisons tell it. If an attacker can slip biased picks into the data, the reward model learns to like what the attacker likes, and step 3 trains the policy to match.
 :::
 
-## Where this goes next
+## Recap
 
-- Unit 17: step 3 pushes the policy toward whatever $r_\phi$ scores highest, and $r_\phi$ only learned from comparisons between $\pi_0$'s answers. Unit 17 follows the reward model's scores as the policy moves away from those answers, and looks at what the KL penalty does about it.
-- My post [Reward hacking from the ground up](../../posts/your-reward-model-is-an-attack-surface/) tells the same story in one piece, from this recipe through the usual mitigations.
+A chatbot has no environment that scores its answers, so RLHF builds a scorer.
+People pick between pairs of answers, and a reward model learns numbers whose gaps predict those picks.
+The rule is Bradley–Terry: the chance of a pick is the sigmoid of the reward gap.
+Then RL trains the policy to score high on the reward model, with a KL penalty that keeps it near the model it started from.
+DPO gets to a similar place by training the policy on the same picks directly.
 
-::: review
+::: terms
 RLHF
 :   Reinforcement learning from human feedback. Train a reward model on people's choices, then run RL against it.
 
@@ -478,73 +480,14 @@ DPO
 :   Direct Preference Optimization. It trains the policy on the comparisons directly, with $\beta \log(\pi_\theta / \pi_0)$ standing in for the reward.
 :::
 
-::: say
-A chatbot has no environment that scores its answers, so RLHF builds a scorer.
-People pick between pairs of answers, and a reward model learns numbers whose gaps predict those picks.
-The rule is Bradley–Terry: the chance of a pick is the sigmoid of the reward gap.
-Then RL trains the policy to score high on the reward model, with a KL penalty that keeps it near the model it started from.
-DPO gets to a similar place by training the policy on the same picks directly.
-:::
+## Keep going
 
-## Self-test
+### Where this goes next
 
-<details>
-<summary>A reward model scores answer A at 1.5 and answer D at −1.7. Under Bradley–Terry, how often do people pick A over D?</summary>
+- Unit 17: step 3 pushes the policy toward whatever $r_\phi$ scores highest, and $r_\phi$ only learned from comparisons between $\pi_0$'s answers. Unit 17 follows the reward model's scores as the policy moves away from those answers, and looks at what the KL penalty does about it.
+- My post [Reward hacking from the ground up](../../posts/your-reward-model-is-an-attack-surface/) tells the same story in one piece, from this recipe through the usual mitigations.
 
-The gap is $1.5 - (-1.7) = 3.2$, and $\sigma(3.2) = 0.96$, so 96% of the time.
-
-</details>
-
-<details>
-<summary>Why does a reward of 0 mean nothing on its own?</summary>
-
-Bradley–Terry only uses the gap between two rewards.
-Adding the same constant to every reward leaves every probability and every loss unchanged, so training can't pin down where 0 is.
-
-</details>
-
-<details>
-<summary>In the first widget, where is the orange push biggest, and why does that make sense?</summary>
-
-At the far left, where the gap is very negative.
-There the model was nearly sure people would pick the other answer, so it was badly wrong, and the push approaches 1.
-On the far right the model already expected the pick and the push is close to 0.
-
-</details>
-
-<details>
-<summary>In the second widget, why doesn't even the hidden-rewards line call 100% of picks?</summary>
-
-The simulated people pick at random with probability σ of the hidden gap.
-B beats A 29% of the time even though A's hidden reward is higher, and any rewards that rank A above B get those picks wrong.
-Averaged over the six pairs, the hidden rewards call about 83%.
-
-</details>
-
-<details>
-<summary>Why is the KL penalty measured against π₀ and not some other model?</summary>
-
-Every answer the reward model learned from was written by $\pi_0$, so answers that look like $\pi_0$'s are where its scores were checked against people.
-The penalty keeps the policy near there.
-
-</details>
-
-<details>
-<summary>What does DPO use in place of a reward, and why doesn't it need Z(x)?</summary>
-
-It uses $\beta \log(\pi_\theta(y \mid x) / \pi_0(y \mid x))$.
-$Z(x)$ depends only on the prompt, both answers in a comparison share the prompt, and Bradley–Terry only uses the difference, so $\beta \log Z(x)$ cancels.
-
-</details>
-
-::: done-when
-- Given two rewards, you can compute the Bradley–Terry probability, the loss for either pick, and the size of the push.
-- You can name InstructGPT's three steps and say, for each, which model it trains and on what data.
-- You can explain why each comparison moves both rewards by the same amount, and what that amount depends on.
-- You can write the DPO loss and say what plays the part of the reward.
-:::
-
-## Go deeper
+### Go deeper
 
 - [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) (InstructGPT), section 3.5: the reward model loss (equation 1) and the RL objective with its per-token KL penalty (equation 2).
 - [Direct Preference Optimization](https://arxiv.org/abs/2305.18290), section 4: the derivation sketched above, and the DPO gradient, which weights each comparison by how wrong the implied reward was, like the push in the first widget.

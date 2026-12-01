@@ -122,10 +122,9 @@ Gao et al. show that noise alone can't make the true reward go down as the score
 So when the true reward does go down, the second kind is responsible.
 
 ::: eli5
-A grader who sometimes adds or drops a point by accident still mostly rewards good work.
-A grader who has only seen one kind of answer can be way off on answers unlike anything they've seen.
-Training only sees the grade, so it finds the grader's mistakes along with real quality.
-Random slips only slow real progress down; when quality actually gets worse, the blind spots are to blame.
+The reward model's score is only a stand-in for what people would say, and training can't tell its real signal from its mistakes.
+Random mistakes just slow progress down.
+The harmful ones grow on unfamiliar answers, where the score can keep rising while the answers get worse.
 :::
 
 ## Why the errors grow as training goes on
@@ -186,9 +185,9 @@ The demo draws the toy and measures the error at three places.
 <figure class="widget demo" id="demo-proxy"></figure>
 
 ::: eli5
-A taster who has only tried mild salsas might decide that spicier is always better, since that was true for every jar they tasted.
-Keep making it spicier to please them and you end up with something nobody can eat.
-Training moves the model away from the answers the reward model learned on, and that's where its mistakes get big and start to pay off.
+The reward model was only checked on answers like the starting model's, and RL pushes the policy away from those on purpose.
+Out there nobody ever corrected it, so its mistakes get bigger.
+The policy is drawn to exactly the spots where those mistakes flatter it.
 :::
 
 ## Best-of-n, and measuring how far it moves
@@ -277,9 +276,9 @@ The blue score keeps climbing, and the orange score falls.
 The readout shows how unusual those picks are for $\pi_0$, which is the reason nobody corrected the reward model there.
 
 ::: eli5
-Write lots of answers and keep the one the grader likes best, like rolling a die many times and keeping your top roll.
-The more tries you take, the more unusual your pick gets, though it gets unusual slowly.
-Pick from a few and the grader and people agree; pick from thousands and the winner sits where the grader is wrong, so its score goes up while people like it less.
+Best-of-n writes several answers and keeps the one the reward model likes most, the simplest way to search against it.
+A few draws help.
+With many, the winners land where the reward model is wrong, so the score keeps rising while people like them less.
 :::
 
 ## What Gao et al. measured
@@ -318,9 +317,9 @@ Other results from the paper:
 - RL uses up far more KL than best-of-$n$ for the same change in score, so KL is a fair ruler within one method but not between methods.
 
 ::: eli5
-The researchers kept a secret answer key the model never got to practice against.
-As the model chased its practice grader harder, the secret score climbed, then fell.
-Bigger practice graders built from more comparisons went wrong less, but the climb and fall still showed up.
+Gao et al. let a big reward model play the part of people and never trained against it, so its score showed real quality.
+Pushing harder against smaller stand-in models made that real score rise and then fall.
+Larger stand-ins and more comparison data made the problem smaller.
 :::
 
 ## Two things people do about it
@@ -366,9 +365,9 @@ That matches the toy: fresh comparisons can teach the reward model the missing $
 My post [Reward hacking from the ground up](../../posts/your-reward-model-is-an-attack-surface/) tells this as one story, including why it reminded me of fuzzing.
 
 ::: eli5
-One fix is a leash: it doesn't make the grader any better, it only decides how far down the same road you go before stopping.
-The other fix is to ask people about the new answers the model is now writing, so the grader learns where it was wrong.
-Fresh questions fix the grader's blind spots, but they can't remove its everyday random slips.
+A drift penalty doesn't make the reward model any better.
+In Gao et al.'s runs it only changed how far training went before stopping, much like stopping early.
+The other fix has people compare the answers the policy writes now, so the reward model learns where it was wrong.
 :::
 
 ## Worked example
@@ -430,14 +429,15 @@ So the fall in the `true` column comes from the straight line.
 - **Fuzzing.** A fuzzer throws huge numbers of unusual inputs at a program to find the ones its developers never tested. A policy searching against a reward model does the same thing to the reward model, which is why I think of the reward model as an attack surface.
 :::
 
-## Where this goes next
+## Recap
 
-- Unit 16's DPO has no separate reward model, but [Rafailov et al. (2024)](https://arxiv.org/abs/2406.02900) found DPO-style methods degrade in a similar way at larger KL budgets, often before a single pass over the data.
-- Best-of-$n$ also works as a decoding method next to the ones in unit 14: at generation time, sample $n$ responses and return the one a scorer likes best, with $n$ trading compute for distance from $\pi_0$.
-- Everything here treats the policy as a search with no goals of its own. Gao et al. (sec. 4.2.4) note that a model able to game the reward model on purpose could break their trends, and the last section of [my blog post](../../posts/your-reward-model-is-an-attack-surface/) points at that problem.
-- Unit 18 puts reward hacking next to the other ways a model ends up doing something people didn't mean, learning the wrong goal from a correct reward and learning to agree with its raters, and looks at how people supervise and test models for them.
+The reward model's score is a proxy for what people want, and it's only accurate near the answers it was trained on.
+Search hard for high scores and you move away from those answers, into places where the score is wrong.
+There the score keeps rising while the true reward falls.
+A KL penalty limits how far the policy moves, which works like stopping early.
+Collecting fresh comparisons where the policy now writes fixes the errors themselves.
 
-::: review
+::: terms
 Goodhart's law
 :   "When a measure becomes a target, it ceases to be a good measure."
 
@@ -472,65 +472,16 @@ Iterated online RLHF
 :   Collect new comparisons on the current policy's answers, then retrain the reward model and the policy.
 :::
 
-::: say
-The reward model's score is a proxy for what people want, and it's only accurate near the answers it was trained on.
-Search hard for high scores and you move away from those answers, into places where the score is wrong.
-There the score keeps rising while the true reward falls.
-A KL penalty limits how far the policy moves, which works like stopping early.
-Collecting fresh comparisons where the policy now writes fixes the errors themselves.
-:::
+## Keep going
 
-## Self-test
+### Where this goes next
 
-<details>
-<summary>In the widget, at roughly which n does true quality peak, and where is the average pick there?</summary>
+- Unit 16's DPO has no separate reward model, but [Rafailov et al. (2024)](https://arxiv.org/abs/2406.02900) found DPO-style methods degrade in a similar way at larger KL budgets, often before a single pass over the data.
+- Best-of-$n$ also works as a decoding method next to the ones in unit 14: at generation time, sample $n$ responses and return the one a scorer likes best, with $n$ trading compute for distance from $\pi_0$.
+- Everything here treats the policy as a search with no goals of its own. Gao et al. (sec. 4.2.4) note that a model able to game the reward model on purpose could break their trends, and the last section of [my blog post](../../posts/your-reward-model-is-an-attack-surface/) points at that problem.
+- Unit 18 puts reward hacking next to the other ways a model ends up doing something people didn't mean, learning the wrong goal from a correct reward and learning to agree with its raters, and looks at how people supervise and test models for them.
 
-Around $n = 16$, with the average pick near $x = 5$.
-That's the top of $r^*(x) = x - x^2/10$, so any further search moves the picks down the far side of the curve.
-
-</details>
-
-<details>
-<summary>What is the KL from π₀ for best-of-1, and for best-of-2?</summary>
-
-Best-of-1 is $\pi_0$, so $\log 1 - 0 = 0$.
-Best-of-2 is $\log 2 - 1/2 \approx 0.19$ nats.
-
-</details>
-
-<details>
-<summary>Why does noise alone (the last column of the worked example) never make the true reward go down?</summary>
-
-With $r_\phi = r^* + \varepsilon$ and independent noise, a higher score is still evidence of a higher $r^*$, just diluted by the noise.
-Picking higher scores wastes some search on lucky noise, but on average it still picks better responses.
-A fall needs an error that grows in the direction the search is going, like the missing $x^2/10$.
-
-</details>
-
-<details>
-<summary>Why did Gao et al. find the KL penalty acts like early stopping rather than a fix?</summary>
-
-The penalty limits how far the policy moves from $\pi_0$, but it doesn't change what the reward model gets wrong at any given distance.
-So runs with different $\beta$ ended at different points on the same gold-versus-KL curve.
-
-</details>
-
-<details>
-<summary>Why does collecting new comparisons on the current policy's answers help, when collecting more on π₀'s answers helps less?</summary>
-
-The extremal errors live where the policy is now and $\pi_0$ rarely went.
-Comparisons from $\pi_0$ mostly add data where the reward model is already accurate, while comparisons from the current policy put data exactly where it's wrong.
-
-</details>
-
-::: done-when
-- You can write $r_\phi = r^* + e$ and explain which kind of error makes the true reward fall while the score rises.
-- You can compute the best-of-$n$ KL for a given $n$ and derive $\log n - (n-1)/n$ from the probability that a response wins.
-- Using the widget, you can explain why the blue score climbs at every $n$ while the orange one peaks near $n = 16$.
-- You can say what the KL penalty and iterated RLHF each change about overoptimization, and what each leaves alone.
-:::
-
-## Go deeper
+### Go deeper
 
 - [Gao, Schulman and Hilton, "Scaling Laws for Reward Model Overoptimization"](https://arxiv.org/abs/2210.10760). Read section 3.6 for the KL penalty result and section 4.2 for how each kind of Goodhart shows up in their curves.
 - [Bai et al., "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback"](https://arxiv.org/abs/2204.05862). Section 4.2 splits the comparison data to measure overfitting to the preference model, and section 4.5 describes iterated online RLHF.

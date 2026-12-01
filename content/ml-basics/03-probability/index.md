@@ -129,9 +129,9 @@ Watch out: the second number is $\sigma$ squared, not $\sigma$.
 About 68% of values land within one $\sigma$ of the center, and about 95% land within two.
 
 ::: eli5
-A distribution is a list of how likely each outcome is, like a spinner with slices of different sizes.
-All the slices together make the whole spinner, which is why the chances add up to 1.
-The bell curve is the spinner for things like heights: most land near the middle and few land far out.
+A distribution gives every possible outcome a chance, and the chances always add up to 1.
+After "I'd like a cup of", a model might give tea 0.5, coffee 0.4 and water 0.1.
+A language model makes one of these for every next token it writes.
 :::
 
 ## Expectation, spread and sampling
@@ -216,9 +216,9 @@ On the log axis, every tenfold step in rolls narrows the funnel by the same fact
 After 10,000 rolls the typical miss is 0.017 for the fair die and 0.018 for the loaded one.
 
 ::: eli5
-The mean is where things land on average, and the spread is how far they usually wander from it.
-When you can't add up every possibility, you can try it lots of times and take the average.
-More tries get you closer, but slowly: four times the tries only halves the error.
+The mean is a weighted average, so a fair die averages 3.5 even though you can never roll one.
+When there are too many outcomes to add up, you average random samples instead, and the estimate sharpens only slowly as samples pile up.
+For a language model, whose possible replies can't all be listed, that's the only practical way.
 :::
 
 ## Conditional probability and Bayes' rule
@@ -302,9 +302,9 @@ Change the three rates yourself and watch the flagged pile change.
 </figure>
 
 ::: eli5
-A dog that barks at every burglar sounds great.
-But if it also barks at the mail carrier now and then, and the mail carrier comes every day while burglars almost never do, most barks are about the mail.
-Bayes' rule is how you work out what a bark really means, by counting how often each cause shows up in the first place.
+Bayes' rule turns "how often is phishing flagged?" into "how often is a flagged email phishing?"
+They can be far apart, because phishing is rare and a small false-alarm rate hits a huge pile of normal mail.
+So when the thing you hunt for is rare, most alarms are false, which is called the base-rate trap.
 :::
 
 ## Why models work in log-probabilities
@@ -374,9 +374,8 @@ That's why ML code rarely handles the raw probability of a whole text.
 Libraries return log-probabilities, and unit 11's training loss is the average of $-\log p$ over the tokens.
 
 ::: eli5
-Multiply lots of small fractions together and the answer gets so tiny the computer rounds it to zero.
-Logs swap the multiplying for adding, so you add up a pile of small negative numbers instead.
-The total stays a normal size, and whichever text was more likely still comes out on top.
+A long text's probability is thousands of small numbers multiplied together, and it gets so tiny the computer stores it as 0.
+Taking logs turns that product into a sum of ordinary negative numbers without changing which text ranks higher, which is why libraries return log-probabilities.
 :::
 
 ## Worked example
@@ -430,16 +429,14 @@ The first line's `0.9999999999999999` is six copies of $1/6$ added up in floatin
 - **Chatbot settings.** The "temperature" setting on a chatbot reshapes the token distribution before the model samples from it (unit 14). APIs that return "logprobs" are handing you the log-probabilities from this unit.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 5: logistic regression outputs the probability of a yes/no class, and its loss is a negative log-probability.
-- Unit 7: a test score is an average over test examples, so a small test set gives a noisy score, with the same $\sigma / \sqrt{N}$ behavior.
-- Unit 11: softmax turns a model's scores into a categorical distribution over tokens, and the loss is the average $-\log p$ of the correct token.
-- Unit 14: generating text means sampling from that distribution, one token at a time.
-- Unit 15: reinforcement learning maximizes an expected reward, estimated by averaging over sampled actions.
-- Unit 16: the Bradley–Terry model gives the probability that people prefer one answer over another.
+A language model outputs a probability distribution over tokens, and it scores a text by chaining conditional probabilities.
+We add log-probabilities because multiplying thousands of small numbers underflows to zero.
+Bayes' rule shows the base-rate trap: when the thing you detect is rare, most alerts are false, even with a good detector.
+That matters for any security classifier.
 
-::: review
+::: terms
 Random variable, $X$
 :   A number that comes from a random process.
 
@@ -477,78 +474,18 @@ Log-probability
 :   The log of a chance. Sums of logs replace products and avoid underflow.
 :::
 
-::: say
-A language model outputs a probability distribution over tokens, and it scores a text by chaining conditional probabilities.
-We add log-probabilities because multiplying thousands of small numbers underflows to zero.
-Bayes' rule shows the base-rate trap: when the thing you detect is rare, most alerts are false, even with a good detector.
-That matters for any security classifier.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>A random variable is 0 with probability 0.5, 1 with probability 0.3 and 2 with probability 0.2. What are its mean, variance and standard deviation?</summary>
+- Unit 5: logistic regression outputs the probability of a yes/no class, and its loss is a negative log-probability.
+- Unit 7: a test score is an average over test examples, so a small test set gives a noisy score, with the same $\sigma / \sqrt{N}$ behavior.
+- Unit 11: softmax turns a model's scores into a categorical distribution over tokens, and the loss is the average $-\log p$ of the correct token.
+- Unit 14: generating text means sampling from that distribution, one token at a time.
+- Unit 15: reinforcement learning maximizes an expected reward, estimated by averaging over sampled actions.
+- Unit 16: the Bradley–Terry model gives the probability that people prefer one answer over another.
 
-Mean: $0 \times 0.5 + 1 \times 0.3 + 2 \times 0.2 = 0.7$.
-Variance, each value's squared distance from 0.7 weighted by its probability:
-
-$$
-\begin{aligned}
-&(0 - 0.7)^2 \times 0.5 + (1 - 0.7)^2 \times 0.3 \\
-&\quad + (2 - 0.7)^2 \times 0.2 \\
-&= 0.245 + 0.027 + 0.338 = 0.61
-\end{aligned}
-$$
-
-Standard deviation: $\sqrt{0.61} \approx 0.78$.
-
-</details>
-
-<details>
-<summary>In the dice widget, switch to the loaded die. Where does the running mean settle, and why is the dashed funnel a little wider than for the fair die?</summary>
-
-It settles near 4.5: $0.1 \times (1 + 2 + 3 + 4 + 5) + 0.5 \times 6 = 1.5 + 3 = 4.5$.
-The funnel is $\sigma / \sqrt{N}$, and the loaded die's $\sigma$ is about 1.80 against the fair die's 1.71, so at every $N$ it's about 5% wider.
-
-</details>
-
-<details>
-<summary>Why does 100 times as many samples only make a Monte Carlo estimate about 10 times more accurate?</summary>
-
-The typical miss is $\sigma / \sqrt{N}$, so it shrinks with the square root of the number of samples.
-Multiplying $N$ by 100 divides the miss by $\sqrt{100} = 10$.
-
-</details>
-
-<details>
-<summary>In the Bayes widget, keep the catch rate at 90% and false alarms at 5%, and raise the base rate to 50%. What is P(phish | flag) now, and why is it so different from 15%?</summary>
-
-About 0.95, from Bayes' rule with the new base rate:
-
-$$
-\frac{0.9 \times 0.5}{0.9 \times 0.5 + 0.05 \times 0.5} = \frac{0.45}{0.475} \approx 0.947
-$$
-
-With half the email phishing, the 5% false alarms only apply to as many emails as the catch rate does, so they no longer swamp the real catches.
-
-</details>
-
-<details>
-<summary>Why do models and libraries report log-probabilities for whole texts instead of probabilities?</summary>
-
-A text's probability is a product of one probability per token, all below 1, so for long texts it gets too small for a float and comes out as 0.
-The log turns the product into a sum of ordinary-sized negative numbers, and since log only increases, comparing log-probabilities ranks texts the same way as comparing probabilities.
-
-</details>
-
-::: done-when
-- You can compute the expectation, variance and standard deviation of a small discrete distribution by hand.
-- You can estimate an expectation by averaging samples in NumPy, and say how many more samples it takes to cut the typical miss by 10.
-- You can fill in a joint probability table from a base rate, a catch rate and a false-alarm rate, and read $P(\text{phish} \mid \text{flag})$ off it with Bayes' rule.
-- You can explain why the probability of a long text is computed as a sum of log-probabilities.
-:::
-
-## Go deeper
+### Go deeper
 
 - [Seeing Theory](https://seeing-theory.brown.edu/), chapters 1 and 2 (Basic Probability, Compound Probability): interactive versions of expectation, variance and conditional probability, including a die whose running mean converges like the one above.
 - 3Blue1Brown's [Bayes' theorem](https://www.3blue1brown.com/lessons/bayes-theorem): Bayes' rule as areas of a square, and why thinking in counts ("4 out of 24") makes it click.

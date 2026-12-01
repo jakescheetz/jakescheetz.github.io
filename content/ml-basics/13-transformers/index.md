@@ -140,9 +140,9 @@ The identity part gives the gradient a direct path back to the embeddings, howev
 It's a big part of why stacks as deep as GPT-3's 96 blocks still train.
 
 ::: eli5
-A pot of soup goes down a line of cooks, and each cook stirs in something new without pouring anything out.
-Each token's vector is that pot: every part of the model reads it and adds its own bit.
-Because nothing is thrown away, the starting ingredients are still there at the top, and learning has a straight path back down through even very tall stacks.
+Each token's vector runs straight up through the model, and every part of the model adds to it instead of replacing it.
+This running sum is called the residual stream.
+Because nothing that came in is thrown away, training has a direct path back down, which helps very deep models learn.
 :::
 
 ## Inside one block
@@ -206,9 +206,9 @@ Per block, attention has about $4d^2$ weights and the MLP about $8d^2$.
 So two thirds of a block's weights sit in its MLP.
 
 ::: eli5
-A block works like a class project in two steps: first each kid gathers notes from classmates, then each kid works alone on what they gathered.
-Attention is the gathering step, and the MLP is the working-alone step.
-Before each step, the input is rescaled to a steady size, so neither step gets thrown off as the stream grows.
+Each block does two things in order.
+Attention lets each token pull in information from earlier ones, then a small network called an MLP works on each token alone.
+Before each step, layer norm rescales the vector to a steady size, so neither step gets thrown off as the stream grows.
 :::
 
 ## Telling positions apart
@@ -238,9 +238,8 @@ The rotation is set up so that $q \cdot k$ depends on how far apart the two toke
 Either way, someone has to put position in on purpose.
 
 ::: eli5
-Pour letter tiles into a bag and you can't tell "dog bites man" from "man bites dog."
-Attention sees words a lot like that bag, so the model has to stamp each word with its place in line.
-Different models stamp the order in different ways, but someone always has to put it in on purpose.
+Attention on its own can't tell word order, so "dog bites man" and "man bites dog" look alike to it.
+GPT-2 fixes this by adding a learned vector for each position to each token's vector.
 :::
 
 ## From the top of the stream to a prediction
@@ -267,10 +266,9 @@ The training loss averages the [cross-entropy](../11-next-token-prediction/#the-
 When generating text (unit 14), the model uses only the last position's logits.
 
 ::: eli5
-Every word in the sentence fills in its own blank: "what comes after me?"
-At the top, a word's vector becomes a score for every token the model knows, and those scores become the odds for the next one.
-One pass through the model fills in every blank at once for training, and none of them got to peek at its answer.
-When the model writes new text, it only uses the guess from the last word.
+At the top, each position's vector becomes a score for every token, which is its guess at what comes next.
+In training every position's guess is graded at once, and none of them could see its answer.
+When writing text, the model uses only the last position's guess.
 :::
 
 ## Worked example
@@ -363,13 +361,15 @@ Only about 39 million of those are the embedding table.
 - **Looking inside a model.** The top of the stream is a plain sum, so researchers can measure how much each sublayer pushed toward a given output. Safety and security teams use this to trace where a behavior, such as a refusal, comes from inside the model.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 14: generation runs this stack, takes the last position's logits, picks a token, appends it, and runs again.
-- Unit 15: the policy $\pi_\theta(y \mid x)$ is this whole stack, and $\theta$ is every weight in it.
-- Unit 16: a reward model is usually the same kind of transformer with $W_U$ replaced by a layer that outputs one number.
+Each token's vector is a lane called the residual stream.
+A block reads the lane twice, once with attention and once with an MLP, and adds each result back in.
+Layer norm gives each sublayer an input at a steady scale.
+Attention can't see order, so the model adds a position vector to each token at the start.
+At the top, the unembedding matrix turns each position's vector into logits for the next token.
 
-::: review
+::: terms
 Residual stream
 :   Each token's vector, pictured as a lane running up through the model. Every sublayer reads it and adds to it.
 
@@ -395,64 +395,15 @@ Unembedding matrix, $W_U$
 :   The $V \times d$ matrix that turns a position's final vector into $V$ logits.
 :::
 
-::: say
-Each token's vector is a lane called the residual stream.
-A block reads the lane twice, once with attention and once with an MLP, and adds each result back in.
-Layer norm gives each sublayer an input at a steady scale.
-Attention can't see order, so the model adds a position vector to each token at the start.
-At the top, the unembedding matrix turns each position's vector into logits for the next token.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>In the widget, why do only the attention rows draw lines between columns?</summary>
+- Unit 14: generation runs this stack, takes the last position's logits, picks a token, appends it, and runs again.
+- Unit 15: the policy $\pi_\theta(y \mid x)$ is this whole stack, and $\theta$ is every weight in it.
+- Unit 16: a reward model is usually the same kind of transformer with $W_U$ replaced by a layer that outputs one number.
 
-Attention is the only part of a block that reads other positions.
-Layer norm and the MLP each work on one token's vector by itself, so in an MLP row each column changes based only on its own lane.
-
-</details>
-
-<details>
-<summary>Why does each sublayer add its output to h instead of replacing h?</summary>
-
-Adding keeps everything earlier layers wrote available to later ones.
-It also gives the gradient a direct path back through every block, since the derivative of h + f(h) with respect to h is the identity plus the derivative of f.
-
-</details>
-
-<details>
-<summary>A model has no position embeddings. Why does its first attention layer give the same output at the "." in "dog bites man ." and "man bites dog ."?</summary>
-
-At that position it attends over the same four token vectors in both sentences.
-The scores and the weighted sum only depend on the vectors, not on their order, so the output comes out the same.
-
-</details>
-
-<details>
-<summary>In a pre-norm block, where does layer norm go, and what does it never touch?</summary>
-
-At the input of each sublayer, and once more before the unembedding.
-It never sits on the residual stream itself: the stream only ever gets things added to it.
-
-</details>
-
-<details>
-<summary>Why can training compute a loss at all n positions in one forward pass without the model cheating?</summary>
-
-The causal mask stops position i from attending to anything after it, in every layer.
-So the vector at position i depends only on x1 to xi, and predicting x(i+1) from it is a fair test.
-
-</details>
-
-::: done-when
-- You can write the two lines of a pre-norm block and say what each part does.
-- You can explain why the top vector of the stream is the embedding plus a sum of every sublayer's contribution.
-- You can explain why attention needs position information and name the two ways it gets added.
-- You can compute a block's parameter count from $d$ using $12d^2 + 13d$.
-:::
-
-## Go deeper
+### Go deeper
 
 - [The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/) by Jay Alammar: diagrams of the whole stack, from token embeddings to the output logits.
 - [nanoGPT's model.py](https://github.com/karpathy/nanoGPT/blob/master/model.py) by Andrej Karpathy: a complete GPT-2 in about 330 lines of PyTorch. Its `Block` class is the two lines from this unit.

@@ -131,9 +131,9 @@ Below that size, a GPU works through a batch's examples in parallel, so a bigger
 That's why large models use big batches: [LLaMA](https://arxiv.org/abs/2302.13971)'s were 4 million tokens per step.
 
 ::: eli5
-Ask one person in a crowd which way the beach is, and you get a quick answer that's sometimes wrong.
-Ask a bunch and go with the average, and you get a better answer more slowly, though past a point asking more people barely helps.
-Small batches are the quick, shaky answers, and with a fixed step size those shakes keep you wobbling around the bottom instead of stopping on it.
+A mini-batch gradient uses a few random examples instead of all of them, so each step is cheap but noisy.
+Early on that noise hardly matters, but near the bottom it keeps kicking the parameters around.
+With a fixed step size, they never settle.
 :::
 
 ## Momentum
@@ -189,10 +189,9 @@ With $\beta = 0.9$ you'd normally lower $\eta$.
 At $\eta = 0.05$ it takes 67 steps, against 171 for plain gradient descent at that rate.
 
 ::: eli5
-A kid on a skateboard who keeps getting pushed the same way builds up speed.
-Pushes that keep switching sides mostly cancel, so the wobble stays small.
-Momentum gives the steps that same memory, speeding up along the long gentle slope and calming the back-and-forth.
-Too much of it, though, and it rolls right past the bottom and has to swing back.
+Momentum moves along a running total of recent gradients instead of just the latest one.
+Where the gradient keeps agreeing, the steps build up speed, and where it flips back and forth, they partly cancel.
+That speeds up the slow crawl along a long, flat valley and calms the zig-zag across it.
 :::
 
 ## Adam
@@ -283,10 +282,8 @@ After 600 steps gradient descent and momentum are still 0.0068 and 0.0025 above 
 Now Adam doesn't get there in 600 steps either.
 
 ::: eli5
-Tell a toddler and a grown-up to take ten steps, and they end up very different distances away.
-Adam sizes every setting's step to its own usual push, so each one moves about the same small amount.
-A setting whose pushes keep agreeing takes a full step, and one whose pushes keep flip-flopping takes a small one.
-That fixes problems where one setting is much steeper than the rest, but not when the steepness runs on a slant across several.
+Adam scales each parameter's step by how big that parameter's gradients usually are, so every parameter moves at about the same pace.
+That helps most when one parameter's gradients are far bigger than another's, though it can't fix a valley that runs diagonally across them.
 :::
 
 ## Weight decay and AdamW
@@ -325,9 +322,9 @@ The factor is $1 - 0.00003$.
 10,000 steps of that alone would shrink a weight to 0.74 of its size.
 
 ::: eli5
-Weight decay is a gardener clipping every hedge by the same small fraction each day.
-Hide the clipping inside Adam's step and Adam resizes it along with everything else, so weights with big pushes barely get clipped and quiet ones get clipped hard.
-AdamW keeps the clipping outside Adam's step, so every weight gets the same trim again.
+Weight decay is meant to shrink every weight by the same small fraction each step.
+Inside plain Adam the decay gets divided along with the gradient, so weights with big gradients barely shrink.
+AdamW applies the decay separately, which is why it's the usual starting point for training a transformer.
 :::
 
 ## Learning-rate schedules
@@ -386,9 +383,9 @@ Warmup barely changes this bowl's numbers (0.012 either way).
 A two-parameter bowl has none of the random weights or short $\hat s$ history that warmup is meant for.
 
 ::: eli5
-Walking into a dark room, you go slowly until your eyes adjust, move quickly across, then slow down as you reach the chair.
-Training does the same with its step size.
-Small steps at first while its running averages are still guesses, big steps in the middle, and small steps at the end so the noisy bouncing settles into the bottom.
+A learning-rate schedule changes the step size as training goes.
+Warmup keeps it small at first, while the weights are random and Adam's averages are still shaky.
+Decay shrinks it again at the end, so the noise from mini-batches stops kicking the parameters out of the bottom.
 :::
 
 ## Worked example
@@ -458,14 +455,15 @@ Adam used the same $\eta$ for both and slowed down by a factor of 3.
 - **Adversarial attacks.** An attack that searches for an input to fool a model runs an optimizer too. It takes repeated gradient steps on the input instead of the weights, and some attacks add momentum.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 11: the cross-entropy loss there is what real language model runs minimize with AdamW, warmup and cosine decay, on batches of millions of tokens.
-- Unit 13: a transformer's embedding table, attention matrices and layer-norm parameters are all updated by one AdamW optimizer, each parameter with its own $\hat s$.
-- Unit 15: reinforcement learning estimates its gradient from sampled episodes, and those estimates are much noisier than a mini-batch gradient on labeled data.
-- Unit 16: the reward model and the RLHF policy are trained with these same optimizers; only the loss changes.
+A mini-batch gradient is a noisy copy of the full gradient, and that noise keeps the parameters bouncing near the bottom.
+Momentum remembers past gradients, so it speeds up where they agree and slows down where they flip.
+Adam divides each parameter's gradient by its usual size, so every parameter takes steps of about the same length.
+AdamW adds weight decay that shrinks every weight by the same factor.
+A schedule warms the learning rate up at the start and decays it at the end so the run can settle.
 
-::: review
+::: terms
 Mini-batch gradient
 :   The gradient averaged over a random few examples. It's a noisy estimate of the full gradient, and the noise shrinks like $1 / \sqrt{B}$ for batch size $B$.
 
@@ -497,68 +495,16 @@ Cosine decay
 :   Lowering $\eta$ from its peak to a floor along half a cosine wave.
 :::
 
-::: say
-A mini-batch gradient is a noisy copy of the full gradient, and that noise keeps the parameters bouncing near the bottom.
-Momentum remembers past gradients, so it speeds up where they agree and slows down where they flip.
-Adam divides each parameter's gradient by its usual size, so every parameter takes steps of about the same length.
-AdamW adds weight decay that shrinks every weight by the same factor.
-A schedule warms the learning rate up at the start and decays it at the end so the run can settle.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>Momentum has β = 0.9 and the gradient stays at 2 for a long time. What does the velocity approach, and how far does each step go with η = 0.01?</summary>
+- Unit 11: the cross-entropy loss there is what real language model runs minimize with AdamW, warmup and cosine decay, on batches of millions of tokens.
+- Unit 13: a transformer's embedding table, attention matrices and layer-norm parameters are all updated by one AdamW optimizer, each parameter with its own $\hat s$.
+- Unit 15: reinforcement learning estimates its gradient from sampled episodes, and those estimates are much noisier than a mini-batch gradient on labeled data.
+- Unit 16: the reward model and the RLHF policy are trained with these same optimizers; only the loss changes.
 
-The velocity approaches $2 / (1 - 0.9) = 20$.
-Each step moves $\eta v = 0.01 \cdot 20 = 0.2$, ten times what plain gradient descent would.
-
-</details>
-
-<details>
-<summary>Why does Adam need bias correction, and why does it matter more for s than for m?</summary>
-
-Both averages start at zero, so for the first steps they're mostly zero and far too small.
-The correction divides by $1 - \beta^t$, the share of the average that real gradients have filled so far.
-With $\beta_2 = 0.999$, $s$ fills up slowly: after 100 steps only about 9.5% of it is real gradients, while $m$ with $\beta_1 = 0.9$ is nearly all real gradients by then.
-
-</details>
-
-<details>
-<summary>In the race widget, "1000× along w" lets Adam reach the bottom in 77 steps, but "1000× tilted 45°" doesn't. Why does turning the bowl matter to Adam and not to gradient descent?</summary>
-
-Adam divides each parameter's step by that parameter's own typical gradient size.
-When the steep direction is the $w$ axis, $w$ has big gradients and $b$ small ones, and the division evens them out.
-Tilted 45°, both parameters get a mix of the steep and flat directions, so their gradient sizes look alike and dividing them separately can't undo the stretch.
-Gradient descent and momentum only see the two curvatures, not which way they point.
-(Their numbers in the widget still change a little when you turn the bowl, because the start point doesn't turn with it.)
-
-</details>
-
-<details>
-<summary>Why does mini-batch gradient descent with a constant learning rate keep bouncing near the bottom, and what are two ways to calm it?</summary>
-
-At the bottom the full gradient is zero, but each batch's gradient isn't, so every step still gets a random kick of size about $\eta$ times the batch gradient.
-A bigger batch makes the kicks smaller (the noise shrinks like $1/\sqrt{B}$), and a decaying learning rate makes each kick count for less near the end.
-
-</details>
-
-<details>
-<summary>With Adam plus an L2 penalty in the loss, which weights get decayed the least, and how does AdamW change that?</summary>
-
-The weights whose gradients are usually large: their $\hat s$ is large, and the penalty's gradient gets divided by $\sqrt{\hat s}$ along with the rest.
-AdamW applies $\lambda\theta$ outside that division, so every weight shrinks by the same $1 - \eta\lambda$ each step.
-
-</details>
-
-::: done-when
-- You can write the momentum update and say what $v$ grows to when the gradient is steady and when it flips sign.
-- You can compute Adam's first step for a given gradient, with and without bias correction.
-- You can explain with the race widget why Adam handles a stretch along the parameter axes but not a diagonal one.
-- You can sketch warmup plus cosine decay and say which problem each part addresses.
-:::
-
-## Go deeper
+### Go deeper
 
 - [Why Momentum Really Works](https://distill.pub/2017/momentum/) (Gabriel Goh, Distill). Its section "The Dynamics of Momentum" does this unit's momentum analysis exactly, and the "Optimal parameters" part gives the best $\beta$ for a bowl with a given stretch.
 - [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980) (Kingma and Ba). Section 2.1 explains why the step is about $\eta$ in size, and section 3 derives the bias correction.

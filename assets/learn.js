@@ -1,8 +1,7 @@
-// Helpers for /learn widgets, plus unit progress saved in this browser (localStorage).
+// Helpers for /learn widgets, plus the quizzes.
 // Widgets live in each unit's own script (front matter `scripts:`) and build on window.Learn.
 (function () {
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const DONE_KEY = "learn:done:";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // One grid row in SVG user units: stages use 1 unit = 1px at the desktop font size.
   const ROW = 19.2;
@@ -314,50 +313,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(repaintDemos);
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaintDemos);
 
-  // Progress -------------------------------------------------------------------------------
-
-  function isDone(slug) {
-    try { return localStorage.getItem(DONE_KEY + slug) === "1"; } catch (e) { return false; }
-  }
-
-  function setDone(slug, done) {
-    try {
-      if (done) localStorage.setItem(DONE_KEY + slug, "1");
-      else localStorage.removeItem(DONE_KEY + slug);
-    } catch (e) { /* storage unavailable: progress just isn't remembered */ }
-  }
-
-  function renderProgress() {
-    for (const box of document.querySelectorAll("input[data-unit-done]")) box.checked = isDone(box.dataset.unitDone);
-    for (const mark of document.querySelectorAll("[data-unit-mark]")) {
-      const done = isDone(mark.dataset.unitMark);
-      mark.textContent = done ? "✓" : "·";
-      mark.classList.toggle("done", done);
-    }
-    for (const node of document.querySelectorAll("[data-progress]")) {
-      const slugs = node.dataset.progress.split(" ").filter(Boolean);
-      node.textContent = `${slugs.filter(isDone).length}/${slugs.length}`;
-    }
-    for (const node of document.querySelectorAll("[data-progress-bar]")) {
-      const slugs = node.dataset.progressBar.split(" ").filter(Boolean);
-      const done = slugs.filter(isDone).length;
-      node.replaceChildren(
-        el("span", { class: "done", text: "█".repeat(done) }),
-        el("span", { class: "muted", text: "░".repeat(slugs.length - done) }),
-        ` ${done} of ${slugs.length} done`,
-      );
-    }
-  }
-
-  document.addEventListener("change", (event) => {
-    const slug = event.target.dataset && event.target.dataset.unitDone;
-    if (slug) {
-      setDone(slug, event.target.checked);
-      renderProgress();
-    }
-  });
-  renderProgress();
-
   // Quizzes --------------------------------------------------------------------------------
   // A <section class="quiz" data-pick="N"> holds a hidden .quiz-bank (built by build.py from
   // front matter). Each draw takes N random questions, alternating "term" and "apply" kinds
@@ -391,23 +346,13 @@
     const pick = Number(section.dataset.pick) || 5;
     const bank = [...section.querySelectorAll(".quiz-bank .quiz-q")];
     if (!bank.length) return;
-    const filter = section.querySelector("input[data-quiz-filter]");
-    const note = el("p", { class: "quiz-note muted" }, section);
+    // The course page's review quiz (data-review) links each answer back to its unit.
+    const review = "review" in section.dataset;
     const card = el("div", { class: "quiz-card" }, section);
     let questions = [], answers = [], index = 0;
 
-    function pool() {
-      if (!filter || !filter.checked) return { questions: bank, note: "" };
-      const done = bank.filter((q) => isDone(q.dataset.unit));
-      if (done.length) return { questions: done, note: "" };
-      return { questions: bank, note: "No units are marked done yet, so these come from all of them." };
-    }
-
     function draw() {
-      const drawn = pool();
-      note.textContent = drawn.note;
-      note.hidden = !drawn.note;
-      questions = mixedDraw(drawn.questions, pick);
+      questions = mixedDraw(bank, pick);
       answers = [];
       index = 0;
       show();
@@ -453,7 +398,7 @@
         mark.textContent = chosen.correct ? "✓ Right." : "✗ Not quite.";
         const why = el("div", { class: "quiz-why" }, feedback);
         why.innerHTML = q.querySelector(".quiz-why").innerHTML;
-        if (filter && q.dataset.unit) {
+        if (review && q.dataset.unit) {
           const from = el("p", { class: "quiz-from muted" }, why);
           from.append("From ");
           el("a", { href: `${q.dataset.unit}/`, text: `${q.dataset.unitNumber} ${q.dataset.unitTitle}` }, from);
@@ -478,7 +423,6 @@
       button(el("div", { class: "buttons" }, card), "New questions", draw).focus();
     }
 
-    if (filter) filter.addEventListener("change", draw);
     draw();
   }
   document.querySelectorAll("section.quiz").forEach(setupQuiz);

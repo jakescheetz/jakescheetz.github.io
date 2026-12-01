@@ -187,8 +187,7 @@ def unit_rows(units):
         rows.append(
             f'<tr><td class="width-min">{unit.unit_number:02d}</td>'
             f'<td class="width-auto">{link}{summary}</td>'
-            f'<td class="width-min">{unit.minutes} min</td>'
-            f'<td class="width-min"><span data-unit-mark="{html.escape(unit.slug)}">·</span></td></tr>'
+            f'<td class="width-min">{unit.minutes} min</td></tr>'
         )
     return "\n".join(rows)
 
@@ -199,11 +198,10 @@ def unit_index(sections):
     parts = []
     for section in sections:
         units = section["units"]
-        slugs = " ".join(u.slug for u in units)
-        span = f"{units[0].unit_number:02d}" + (f"–{units[-1].unit_number:02d}" if len(units) > 1 else "")
+        span =f"{units[0].unit_number:02d}" + (f"–{units[-1].unit_number:02d}" if len(units) > 1 else "")
         parts.append(
             f'<h3 class="unit-section"><span class="{section["color"]}">■</span> {section["name"]}'
-            f' <span class="muted">· {span} · <span data-progress="{slugs}">0/{len(units)}</span> done</span></h3>\n'
+            f' <span class="muted">· {span}</span></h3>\n'
             f'<table class="unit-index">\n<tbody>\n{unit_rows(units)}\n</tbody>\n</table>'
         )
     return "\n".join(parts)
@@ -284,13 +282,15 @@ def render(page, out, site, today, dev):
             f"--metadata=unit-link-prefix:{'../' if page.is_unit else ''}",
             f"--metadata=unit-self:{page.slug if page.is_unit else ''}",
         ]
+    if page.is_unit:
+        args.append(f"--lua-filter={FILTERS / 'unit-tail.lua'}")
     if page.is_learn_index:
         variables.update({
             "learn": "true",
             "learn-index": "true",
             "unit-index": unit_index(site["sections"]),
             "unit-count": str(len(units)),
-            "unit-slugs": " ".join(u.slug for u in units),
+            "section-count": str(len(site["sections"])),
             "route-time": total_time(units) if units else "-",
             "review-bank": quiz_bank(units),
         })

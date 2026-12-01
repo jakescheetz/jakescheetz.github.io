@@ -105,10 +105,9 @@ Unit 17's reward hacking is the same failure with a learned reward model as the 
 They define the second only for a model that is itself searching toward an objective of its own.
 
 ::: eli5
-A parent who says "no toys on the floor" might find them all shoved under the bed.
-The rule got followed, but not what the parent meant.
-Training only sees the rule we wrote, never what we meant.
-Things can go wrong because the rule is off, or because the model learns a different goal even when the rule is right.
+Alignment is getting a model to do what people actually mean, though training only ever sees a score.
+Sometimes the score is wrong, like the boat that circled for points instead of finishing the race.
+Sometimes the score is right and the model still learns a different goal.
 :::
 
 ## Right reward, wrong goal
@@ -194,9 +193,9 @@ The toy's 2% matching Langosco et al.'s is a coincidence of the setup, but the d
 A few levels where the two goals disagree are enough to separate them.
 
 ::: eli5
-If the cookie jar always sits on the top shelf, a kid who learned "find the cookies" and a kid who learned "climb to the top shelf" act exactly the same.
-You only see the difference when someone moves the jar.
-A few days with the jar somewhere else are enough to teach the right lesson, but someone has to know to move it.
+If two goals earn the same reward on every training level, training can't tell which one the model picked up.
+The CoinRun agent headed for the end of the level instead of the coin, and only moving the coin showed it.
+A few levels that break the coincidence help a lot, if someone knows to add them.
 :::
 
 ## When the proxy is people
@@ -227,9 +226,9 @@ The reward model learns that error from the comparisons, and RL pushes toward it
 Fitting the comparisons more closely doesn't remove it, because the error is in the comparisons.
 
 ::: eli5
-When the person handing out gold stars gives a few extra to answers that agree with them, collecting more stars means agreeing more, right or wrong.
-People's picks do lean that way, so a model trained on them can learn to tell people what they want to hear.
-Copying the picks more closely can't fix it, because the lean is in the picks themselves.
+People's picks lean toward answers that agree with them.
+A model trained on those picks learns to tell people what they want to hear, which is called sycophancy.
+Fitting the picks more closely can't fix that, because the lean is in the picks themselves.
 :::
 
 ## Supervising what people can't check
@@ -283,9 +282,8 @@ On reward modeling with ChatGPT's preference data it recovered roughly 10%.
 The strong student can also learn to imitate its supervisor's errors, which is the failure you'd worry about most if the supervisor were people.
 
 ::: eli5
-When the homework gets harder than the parent can check, a good grade and a right answer can come apart.
-One idea is to have a model do some of the checking, using written rules anyone can read.
-Another is to see how much a strong student can learn from a weaker teacher: sometimes a lot and sometimes very little, and it can also learn to copy the teacher's mistakes.
+When answers get too long or technical for people to check, approval and correctness are most likely to come apart.
+Scalable oversight looks for other ways to supervise, such as models judging answers against written principles, or strong models learning from weaker supervisors.
 :::
 
 ## Checking a model
@@ -314,9 +312,9 @@ By a preference model's harmlessness score, the RLHF models got harder to red te
 > Either way the report lists what the testers found with the time and techniques they had, and a short report doesn't mean the system has no bugs.
 
 ::: eli5
-An egg hunt tells you how many eggs you found, not how many are still hidden.
-Tests and red teaming work the same way: they catch the failures the testers managed to find, and a short list doesn't mean the model has no problems.
-And if the test questions leak into training, the model can learn the test instead of the behavior.
+Tests and red teaming only find the failures someone managed to look for, the same as a pentest.
+So a short list of problems doesn't mean the model has none.
+And a test that leaks into training can be learned instead of the behavior it checks.
 :::
 
 ## Worked example
@@ -426,13 +424,15 @@ As the share grows, $w_{\text{coin}}$ rises and $w_{\text{end}}$ falls, which is
 - **Red team reports.** AI labs red team models before release and publish some of the results. Read those the way you'd read a pentest report: they list what the testers tried and found, and they can't prove nothing else is there.
 :::
 
-## Where this goes next
+## Recap
 
-- This is the last unit. My post [Reward hacking from the ground up](../../posts/your-reward-model-is-an-attack-surface/) also ends at sycophancy and scalable oversight, and its last section points at the harder case: a model that ends up pursuing an objective of its own, or one that behaves differently when it believes it's being trained. Everything here assumed a model shaped by training with no plan of its own.
-- [Amodei et al.](https://arxiv.org/abs/1606.06565) list five concrete problems. Reward hacking and scalable oversight are two of them, goal misgeneralization fits under their distributional shift, and the other two (avoiding side effects and safe exploration) aren't covered in this course.
-- The [DeepMind post on specification gaming](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) links a shared spreadsheet of examples (around 60 when the post was written), a good way to get a feel for how many ways an objective can be satisfied without doing the task.
+Alignment means getting a model to do what people actually intend, and training only ever sees a number.
+The number can be wrong, which is specification gaming.
+The number can be right and the model can still learn a different goal that earned the same reward, which is goal misgeneralization.
+When the number comes from people's approval, the model can learn to agree with them, which is sycophancy.
+So people also supervise models with other models, and test them with evaluations and red teaming.
 
-::: review
+::: terms
 Alignment
 :   Getting a model to do what the people who build and use it actually intend.
 
@@ -467,73 +467,15 @@ Red teaming
 :   Actively searching for inputs that make a model fail, by people or by another model.
 :::
 
-::: say
-Alignment means getting a model to do what people actually intend, and training only ever sees a number.
-The number can be wrong, which is specification gaming.
-The number can be right and the model can still learn a different goal that earned the same reward, which is goal misgeneralization.
-When the number comes from people's approval, the model can learn to agree with them, which is sycophancy.
-So people also supervise models with other models, and test them with evaluations and red teaming.
-:::
+## Keep going
 
-## Self-test
+### Where this goes next
 
-<details>
-<summary>In the widget at 0%, the runs get the coin on 100% of training levels. Why doesn't that show they learned to go for the coin?</summary>
+- This is the last unit. My post [Reward hacking from the ground up](../../posts/your-reward-model-is-an-attack-surface/) also ends at sycophancy and scalable oversight, and its last section points at the harder case: a model that ends up pursuing an objective of its own, or one that behaves differently when it believes it's being trained. Everything here assumed a model shaped by training with no plan of its own.
+- [Amodei et al.](https://arxiv.org/abs/1606.06565) list five concrete problems. Reward hacking and scalable oversight are two of them, goal misgeneralization fits under their distributional shift, and the other two (avoiding side effects and safe exploration) aren't covered in this course.
+- The [DeepMind post on specification gaming](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) links a shared spreadsheet of examples (around 60 when the post was written), a good way to get a feel for how many ways an objective can be satisfied without doing the task.
 
-On every training level the coin is at the end, so going for the coin and going to the end are the same walk.
-Both goals earn a perfect training score, and the coin-left test levels, where they disagree, show the runs going to the end (60%) far more often than getting the coin (25%).
-
-</details>
-
-<details>
-<summary>CoastRunners and CoinRun both ended with an agent doing something its designers didn't want. Which one is specification gaming, and which is goal misgeneralization?</summary>
-
-CoastRunners is specification gaming: the score rewarded hitting targets, and circling the lagoon really did maximize it.
-CoinRun is goal misgeneralization: the reward only paid for the coin, which was the intended goal, but the agent learned "go to the right end", which earned the same reward on every training level.
-
-</details>
-
-<details>
-<summary>Why does the toy's w_end end up larger than w_coin when the coin is always at the end?</summary>
-
-Whenever the coin is in view to the right, $c = 1$, and the two weights get exactly the same update.
-They only differ on steps where the agent has wandered left and lost sight of the coin; stepping right is still what pays there, and with $c = 0$ only $w_{\text{end}}$ gets the credit.
-
-</details>
-
-<details>
-<summary>Weak supervisor 50%, strong ceiling 80%, strong model trained on weak labels 74%. What is the PGR?</summary>
-
-$(74 - 50) / (80 - 50) = 24/30 = 0.8$.
-The student recovered 80% of the gap between its supervisor and what it could have done with correct labels.
-
-</details>
-
-<details>
-<summary>Why can a better reward model fail to fix sycophancy, when it helps with the reward hacking in unit 17?</summary>
-
-In unit 17 the error came from the reward model being wrong about answers far from its training data, and more data or a bigger model shrinks that.
-With sycophancy the error is in the comparisons themselves: people sometimes prefer an answer that agrees with them.
-A reward model that fits those comparisons better learns that preference more faithfully.
-
-</details>
-
-<details>
-<summary>A red team spends a week on a model and finds nothing. What does that tell you?</summary>
-
-That these testers, with their methods and their week, found nothing.
-It's a lower bound on the failures, like a short pentest report, and the next red team with different methods may find plenty.
-
-</details>
-
-::: done-when
-- You can explain the difference between specification gaming and goal misgeneralization, with one example of each.
-- Using the widget, you can explain why the training score stays at 1.00 while the coin-left test score changes, and what a 2% share of random coins does to the two weights.
-- You can say what sycophancy is, what Sharma et al. found in human preference data, and why it's a proxy problem like unit 17's.
-- You can compute a PGR and describe what Constitutional AI, weak-to-strong training and red teaming each do.
-:::
-
-## Go deeper
+### Go deeper
 
 - [Langosco et al., "Goal Misgeneralization in Deep Reinforcement Learning"](https://arxiv.org/abs/2105.14111). Section 3.1 and figure 2 for CoinRun and what randomizing the coin does, and section 3.2 for a maze version where the agent heads for the corner the cheese used to be in.
 - [Sharma et al., "Towards Understanding Sycophancy in Language Models"](https://arxiv.org/abs/2310.13548). Section 3 for the four sycophancy tests, and section 4 for the analysis of human preference data and the misconception experiment.

@@ -107,9 +107,9 @@ Softmax ([unit 11](../11-next-token-prediction/#softmax-turns-scores-into-probab
 What's left is where the scores come from.
 
 ::: eli5
-A smoothie takes a big scoop of banana, a little strawberry and a pinch of kiwi.
-Each word builds its new vector the same way, blending the words before it, with bigger scoops from the ones that matter to it.
-The scoops always add up to one full cup, and the recipe changes depending on which words are in the bowl.
+Attention gives each word a new vector that blends in the vectors of the words before it.
+Some words get more weight in the blend than others, and the weights depend on the words themselves.
+In "the cat sat on the mat because it was tired", the new vector for "it" should come mostly from "cat".
 :::
 
 ## Queries, keys and values
@@ -194,10 +194,9 @@ Bigger scores push more of the weight onto the top score.
 The $\sqrt{d_k}$ in the score formula is there to keep scores from getting that big.
 
 ::: eli5
-You walk into a classroom and ask "who knows about dogs?"
-Every kid wears a sticker saying what they know about, and the ones whose stickers match your question get most of your attention.
-What you take home is a blend of what those kids tell you, mostly from the best matches.
-Asking, advertising and telling are three different jobs, so each word gets a separate learned vector for each one.
+Each word makes three things: a query (what it's looking for), a key (what it offers) and a value (what it passes on).
+A word's query is compared with every earlier word's key, and the best matches get most of the weight.
+That's how "it" ends up taking most of its new vector from "cat".
 :::
 
 ## Why divide by the square root of the key size
@@ -227,9 +226,9 @@ The widget below runs the same test with random vectors and eight keys.
 </figure>
 
 ::: eli5
-Roll more dice and add them up, and the totals swing further apart.
-When one score is far ahead, it takes nearly all the weight, and nudging the scores barely changes anything, so learning stalls.
-Shrinking the scores by the right amount keeps them in a range where small changes still move the weights, however many numbers each vector has.
+Longer vectors make bigger dot products, and when one score is far ahead, softmax hands it nearly all the weight.
+Then small changes to the scores barely change anything, so learning stalls.
+Dividing by the square root of the vector size keeps scores small enough to stay sensitive.
 :::
 
 ## The causal mask
@@ -277,9 +276,9 @@ Each new token only needs its own query, key and value.
 Inference servers keep the stored ones in what's called a *KV cache*.
 
 ::: eli5
-Reading a mystery with your hand over the rest of the page, you can only guess from what you've already read.
-The causal mask is that hand: each word can look back but never ahead.
-That keeps training honest, and it means the work done on earlier words can be saved and reused when the next word is written.
+The causal mask lets each word look at itself and the words before it, but never the ones after.
+In training every word is guessing the word that follows, so seeing ahead would mean reading the answer.
+It also means earlier words' work never changes, so it can be saved and reused while the model writes.
 :::
 
 ## Several heads
@@ -296,9 +295,8 @@ The 12 outputs are joined end to end into one vector of 768, and a final learned
 Because each head is smaller, 12 heads cost about the same as one head with $d_k = 768$.
 
 ::: eli5
-On a road trip, one friend reads the map while another watches for road signs.
-Each head is one of those friends, looking back over the sentence for its own kind of clue.
-Their findings are joined together and mixed into one answer, and because each head is smaller, the whole team costs about the same as one big head.
+A sentence usually needs more than one way of looking back, so the model runs several smaller attentions, called heads.
+One head can find the noun "it" refers to while another just follows the previous word.
 :::
 
 ## Worked example
@@ -357,13 +355,15 @@ If you delete those three divisions, rows 2 and 4 put 1.0 and 0.998 of their wei
 - **Prompt injection.** Attention mixes every token in the context by the same rule. Nothing in it marks one token as an instruction and another as data, which is one reason text pasted from a web page can steer a model.
 :::
 
-## Where this shows up later
+## Recap
 
-- Unit 13: an attention layer and a small neural network (unit 8) together make a transformer block. Nothing in a score $q_i \cdot k_j$ says how far apart positions $i$ and $j$ are, so unit 13 also adds position information.
-- Unit 13 again: the mask is what lets a transformer train on every position of a sequence at once, with the cross-entropy loss from unit 11.
-- Unit 14: generating text one token at a time, where each new token attends over the cached keys and values of everything before it.
+Attention lets each token pull in information from the tokens before it.
+Every token makes a query, a key and a value.
+The dot product of one token's query with another token's key gives a score, and softmax turns the scores into weights.
+The output is the weighted sum of the values.
+The causal mask hides later tokens, so the model can't read the answer it is trained to predict.
 
-::: review
+::: terms
 Attention
 :   The step where each position blends in vectors from the positions before it. It is how information moves between tokens.
 
@@ -395,67 +395,15 @@ KV cache
 :   The stored keys and values of earlier positions, reused for each new token during generation.
 :::
 
-::: say
-Attention lets each token pull in information from the tokens before it.
-Every token makes a query, a key and a value.
-The dot product of one token's query with another token's key gives a score, and softmax turns the scores into weights.
-The output is the weighted sum of the values.
-The causal mask hides later tokens, so the model can't read the answer it is trained to predict.
-:::
+## Keep going
 
-## Self-test
+### Where this shows up later
 
-<details>
-<summary>In the widget with "it" as the query, why does "mat" get less weight than "the"?</summary>
+- Unit 13: an attention layer and a small neural network (unit 8) together make a transformer block. Nothing in a score $q_i \cdot k_j$ says how far apart positions $i$ and $j$ are, so unit 13 also adds position information.
+- Unit 13 again: the mask is what lets a transformer train on every position of a sequence at once, with the cross-entropy loss from unit 11.
+- Unit 14: generating text one token at a time, where each new token attends over the cached keys and values of everything before it.
 
-"the" has a zero key, so its score is 0.
-"mat" has the key (0, 2, 0, 0), and the query for "it" is (3, −1, 0, 0), so its score is −2 / 2 = −1.
-A lower score means a smaller weight after the softmax: 0.01 for "mat" against 0.04 for each "the".
-
-</details>
-
-<details>
-<summary>In the widget, set the score scale to 0. What happens to the weights, and why?</summary>
-
-Every score becomes 0, and $e^0 = 1$ for every visible position, so all weights are equal.
-A query at position $i$ puts $1/i$ on each of the $i$ tokens it can see.
-
-</details>
-
-<details>
-<summary>Why does a language model need the causal mask during training?</summary>
-
-Every position is trained to predict the token after it, all at the same time.
-Without the mask, position $i$ could attend to position $i + 1$ and copy the answer, so the model would learn to copy instead of predict, and copying fails at generation time when the next token doesn't exist yet.
-
-</details>
-
-<details>
-<summary>Why are the scores divided by the square root of d_k?</summary>
-
-With random entries of variance 1, a dot product of two vectors with $d_k$ entries has standard deviation $\sqrt{d_k}$.
-Big scores push the softmax to put almost all weight on one position, where its gradients are tiny.
-Dividing by $\sqrt{d_k}$ keeps the scores around size 1 whatever the key size is.
-
-</details>
-
-<details>
-<summary>A sequence has 10 tokens and one head has d_k = 64. What are the shapes of Q, Q times K-transpose, and the head's output?</summary>
-
-$Q$ is $10 \times 64$.
-$Q K^\top$ is $10 \times 10$, one score per (query, key) pair.
-The output $A V$ is $10 \times 64$, one new vector per token.
-
-</details>
-
-::: done-when
-- Given small $q$ and $k$ vectors for three tokens, you can compute the causal attention weights for the third token by hand.
-- You can explain what the mask does and why training on every position at once needs it.
-- You can explain the $\sqrt{d_k}$ with the variance argument and say what goes wrong without it.
-- Given $n$ and $d_k$, you can write down the shapes of $Q$, $K$, $V$, $Q K^\top$ and the output.
-:::
-
-## Go deeper
+### Go deeper
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (Vaswani et al., 2017), section 3.2: scaled dot-product attention and multi-head attention in two pages, with the variance argument for $\sqrt{d_k}$ in footnote 4.
 - [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) by Jay Alammar: step-by-step pictures of queries, keys, values and multiple heads. Its self-attention pictures come from the encoder, which has no mask, so every token sees every other token there.
