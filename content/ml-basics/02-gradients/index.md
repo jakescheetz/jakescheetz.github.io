@@ -150,7 +150,7 @@ At $x = 0$ the slope is 0, which is what the bottom of a valley looks like.
 Training uses exactly this: find the slope of the loss, then move the knob in the direction that goes down.
 
 <figure class="widget" id="tangent">
-<figcaption>The curve is f(x) = x². The blue line is the tangent at x, with slope 2x. The orange line goes through the points at x and x + h, and its slope is the dashed rise divided by the dashed run h. Shrink h and the orange slope closes in on the blue one. Press play to slide x along the curve and watch the blue slope change sign at the bottom.</figcaption>
+<figcaption>The blue line is the tangent at x, and the orange line is the secant through the points at x and x + h. Shrink the gap h and the orange slope, the dashed rise divided by the dashed run, closes in on the blue one. Slide x, or let it run, and watch the blue slope change sign at the bottom of the curve.</figcaption>
 </figure>
 
 ::: eli5
@@ -315,10 +315,10 @@ Walking along a contour line doesn't change your height, so the contour runs in 
 That's why the gradient always crosses the contour at a right angle.
 
 <figure class="widget" id="gradient">
-<figcaption>Contour lines of f(x, y) = x² + 3y². The orange ellipse is the contour through the point, and the blue arrow is the gradient there, drawn at a fifth of its length. The green arrow is a step s of length 1 in the direction you choose, and the readout shows how fast f changes along it. Drag the point, click anywhere on the map, or press play.</figcaption>
+<figcaption>The blue arrow is the gradient at the orange point, drawn at a fifth of its length, and the green arrow is a step s of length 1. The thick blue bar is the gradient's shadow on s, as in unit 1, and the longer it is, the faster f changes along s. Turn s, or drag the point, and watch the bar vanish when s runs along the orange contour.</figcaption>
 </figure>
 
-In the widget, the gradient at $(1, 1)$ doesn't point straight away from the bottom of the bowl (that would be the direction $(1, 1)$).
+In the widget, the gradient at $(1, 1)$ doesn't point straight away from the bottom of the bowl (that would be the direction $(1, 1)$, where the green arrow starts).
 It leans toward $y$, because $f$ climbs three times faster in $y$ there.
 Unit 4 shows what this does to gradient descent in a stretched bowl.
 

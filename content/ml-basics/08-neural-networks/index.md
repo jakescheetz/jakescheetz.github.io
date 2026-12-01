@@ -167,11 +167,11 @@ Two ReLU units are enough.
 Set $h_1 = \mathrm{ReLU}(x_1 + x_2)$, $h_2 = \mathrm{ReLU}(x_1 + x_2 - 1)$ and $\hat y = h_1 - 2 h_2$:
 
 <figure>
-<pre>x1  x2   h1  <span class="orange">h2</span>   <span class="blue">ŷ</span> = h1 − 2·h2
- 0   0    0   <span class="orange">0</span>   <span class="blue">0</span>
- 0   1    1   <span class="orange">0</span>   <span class="blue">1</span>
- 1   0    1   <span class="orange">0</span>   <span class="blue">1</span>
- 1   1    2   <span class="orange">1</span>   <span class="blue">0</span></pre>
+<pre>x1  x2   <span class="green">h1</span>  <span class="orange">h2</span>   <span class="blue">ŷ</span> = h1 − 2·h2
+ 0   0    <span class="green">0</span>   <span class="orange">0</span>   <span class="blue">0</span>
+ 0   1    <span class="green">1</span>   <span class="orange">0</span>   <span class="blue">1</span>
+ 1   0    <span class="green">1</span>   <span class="orange">0</span>   <span class="blue">1</span>
+ 1   1    <span class="green">2</span>   <span class="orange">1</span>   <span class="blue">0</span></pre>
 <figcaption>A hand-built XOR network. h2 stays at zero until both inputs are on, then cancels h1.</figcaption>
 </figure>
 
@@ -225,7 +225,7 @@ There are only three local derivatives to know.
 - For ReLU, it's 1 if $z > 0$ and 0 otherwise.
 
 <figure class="widget" id="backprop-steps">
-<figcaption>Step through the forward pass (blue numbers above each node) and then the backward pass (orange numbers below, each one ∂L/∂node). Underlined values are forward results that a backward step reads again.</figcaption>
+<figcaption>Step through the forward pass (blue numbers above each node) and then the backward pass (orange numbers below, each one ∂L/∂node). The number on each line is its weight. Underlined values are forward results that a backward step reads again.</figcaption>
 </figure>
 
 Two things make this cheap.
@@ -294,7 +294,7 @@ Run the backward pass.
 Apply the [update rule](../04-gradient-descent/#walk-downhill) $\theta \leftarrow \theta - \eta \nabla L$, which moves every parameter a step of size $\eta$ (the learning rate) against its gradient.
 
 <figure class="widget" id="xor-training">
-<figcaption>The worked example's network and η = 0.1, training live. Blue shading is where the output is above 0.5, orange below, and dashed lines are the hidden units' folds (where z = 0). Try 1 and 2 hidden units, pressing New start a few times at each.</figcaption>
+<figcaption>The worked example's network learning XOR live, with η = 0.1. Blue shading is where the output ŷ is above 0.5 and orange is where it is below, so XOR is learned when every dot sits on its own color. Dashed lines are the hidden units' folds (where z = 0). Try 1 and 2 hidden units, pressing New start a few times at each.</figcaption>
 </figure>
 
 The output is a sum of folded planes.

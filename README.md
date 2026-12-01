@@ -44,6 +44,7 @@ Units are written at an eighth-grade to high-school reading level and share one 
 - `## Worked example`, followed by a `::: real-world` box ("Where you'll see it");
 - `## Recap`: the short version in a few sentences, then a `::: terms` div holding a definition list of the key terms;
 - `## Keep going`, with `### Where this shows up later` and `### Go deeper`. `filters/unit-tail.lua` moves this section below the quiz, so it has to come last.
+
 Other units link to section anchors, so don't rename a `##` heading without updating those links.
 
 A step-through animation is an empty `<figure class="widget demo" id="demo-name"></figure>` filled by `Learn.demo(figure, { height, label, steps, draw })` in the unit's `widgets.js`.
@@ -52,6 +53,16 @@ Each step has a caption and the state values that change; the player eases numbe
 
 Widgets are plain JavaScript on top of the `window.Learn` helpers in `assets/learn.js` (SVG stage, sliders, buttons, readout, animation loop that respects reduced motion); styles and color classes are in `assets/learn.css`.
 `content/ml-basics/01-vectors/` is the reference unit.
+
+What the figures have in common:
+
+- The picture shows what the words say. If a caption says something moves, splits or adds up, the reader can see it happen.
+- Each step changes one thing, and marks it with an accent color or an outline. A `c.soft` fill doesn't show on the dark theme.
+- A unit uses one color per thing across its demos, widgets, readouts and text. `d.parts(...)` draws an equation in those colors.
+- Labels sit on the thing they name. SVG text that crosses lines takes `class="halo"`.
+- Numbers come from the unit's worked example, and a widget opens in the state the text describes.
+- Readouts stay near four lines of 40 characters, with `<b>` on the number that matters.
+- Check a new figure at 375px wide and in both themes.
 
 `./build.py build --out DIR` and `./build.py serve --port N --out DIR` build somewhere other than `_site/`, so several previews can run at once.
 

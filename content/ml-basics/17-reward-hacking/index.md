@@ -266,7 +266,7 @@ The widget runs the same search live.
 Set $n$ yourself and watch where the picks land.
 
 <figure class="widget" id="best-of-n">
-<figcaption>Best-of-n on the toy, running live. Left: π₀'s spread of x (grey), the reward model's straight line (blue, dashed) and what people actually think (orange), with the last few picks scored both ways. Right: average scores at every n, placed by KL. Slide n and watch the picks move past x = 5, where the line and the curve split.</figcaption>
+<figcaption>Best-of-n on the toy, running live. On the left, each pick gets a blue dot at its score and an orange dot at its true reward, and the red bar is the gap for the newest pick. On the right are the averages at every n, placed by KL. Slide n up and watch the picks move right, past the top of the orange curve at x = 5.</figcaption>
 </figure>
 
 At small $n$ both colors rise together, because near $\pi_0$ the line and the curve agree.

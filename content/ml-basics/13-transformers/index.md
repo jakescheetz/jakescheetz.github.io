@@ -123,7 +123,7 @@ The vector here has only 4 numbers, and I made the numbers up so the sums are ea
 The widget below does the same thing with a real (tiny) transformer, for four tokens at once.
 
 <figure class="widget" id="residual-stream">
-<figcaption>Four tokens flow up through two blocks of a tiny transformer with random weights, computed live in this page. Each row is every token's vector (8 numbers as bars) after one more sublayer. The faint bar is what came in, the colored piece is what that sublayer added (orange for attention, green for the MLP), and the tick is the new value. Orange lines show the selected token's attention weights to earlier tokens. Click a column or use the sliders.</figcaption>
+<figcaption>Four tokens go up through two blocks of a tiny transformer with random weights. Each group of 8 bars is one token's vector. Blue is what came up the lane, the orange or green piece is what that sublayer added, and the tick marks the new value. Click a token to see where its attention looked (a thicker line means a bigger weight), or press Play to build the stack row by row.</figcaption>
 </figure>
 
 Look for two things in the widget.

@@ -202,7 +202,7 @@ At $t = 0.8$ every flag is right (precision 1.00), and it catches only 3 (recall
 Now drag the threshold yourself and watch all three curves at once.
 
 <figure class="widget" id="threshold">
-<figcaption>Left: the 100 test emails sorted by the filter's score p, phishing in orange. Filled dots are flagged (p ≥ t). Right: precision (blue), recall (green) and F1 (dashed) at every threshold, drawn sideways so the threshold line crosses all three at the current t. Drag t and watch which dots change state.</figcaption>
+<figcaption>The dots are the 100 test emails, placed by score p. Phishing is orange, and the grey legitimate emails mostly pile up near 0. Filled dots are flagged. Drag t to read precision (blue), recall (green) and F1 (dashed) at any threshold, and find where F1 peaks.</figcaption>
 </figure>
 
 Which $t$ to use depends on what each mistake costs you.
@@ -256,7 +256,7 @@ $$
 
 ::: formula
 The sum runs over the bins $m$.
-$\text{score}_m$ is bin $m$'s average score and $\text{phish}_m$ is the share of its emails that are phishing, so the difference between them is that bin's gap (the orange bars in the widget below).
+$\text{score}_m$ is bin $m$'s average score and $\text{phish}_m$ is the share of its emails that are phishing, so the difference between them is that bin's gap (the red bars in the widget below).
 $n_m / N$ is the share of all $N$ emails that land in bin $m$, so a bin with 5 emails counts for little.
 :::
 
@@ -264,7 +264,7 @@ A perfectly calibrated model has ECE 0.
 The widget below shows every bin at once, for any amount of stretch.
 
 <figure class="widget" id="reliability">
-<figcaption>Each blue dot is one bin of scores: across is the bin's average score, up is the share of its emails that were phishing. The dashed diagonal is perfect calibration and the orange bars are the gaps. The stretch k multiplies z before the sigmoid: k = 1 is the calibrated filter, k = 2 the overconfident one from the text. "New 10,000 emails" redraws the simulation, so you can see how much each bin moves by chance.</figcaption>
+<figcaption>Each orange dot is one bin of scores. Across is the bin's average score, and up is the share of its emails that were phishing. On the dashed line the two are equal, and the red bars are the gaps. The stretch k multiplies z before the sigmoid, so k = 1 is the calibrated filter and k = 2 the overconfident one from the text. "New 10,000 emails" redraws the simulation, so you can see how much each bin moves by chance.</figcaption>
 </figure>
 
 Calibration matters whenever someone uses $p$ as a probability.

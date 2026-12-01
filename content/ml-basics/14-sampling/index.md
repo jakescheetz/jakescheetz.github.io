@@ -281,7 +281,7 @@ Order changes the result.
 A higher temperature flattens $p$, so it takes more tokens to reach 0.9: at $T = 2$, top-p 0.9 keeps six of the eight.
 
 <figure class="widget" id="sampler">
-<figcaption>Blue bars are the distribution actually sampled from, after temperature, the top-k and top-p cuts, and renormalizing. Greyed tokens are cut, and their faint bars show the probability they lost. The tick on a blue bar marks where it ended before renormalizing. "Sample 20" draws 20 tokens from the blue bars; moving a slider clears the counts.</figcaption>
+<figcaption>Blue bars are the probabilities the draw uses, after temperature, the two cuts and renormalizing. A tick marks where a bar ended before renormalizing. Each orange block is one of 20 draws, so 20 blocks would reach 100%. Move a slider to see what the same 20 random numbers pick now, or press Draw again for new ones.</figcaption>
 </figure>
 
 ::: eli5

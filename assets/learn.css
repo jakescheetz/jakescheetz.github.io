@@ -44,6 +44,14 @@ figure.widget figcaption {
 .stage .green { color: var(--accent-green); }
 .stage .purple { color: var(--accent-purple); }
 .stage .cyan { color: var(--accent-cyan); }
+.stage .red { color: var(--accent-red); }
+/* A label that sits on top of lines: an outline in the background color keeps it readable. */
+.stage text.halo {
+  paint-order: stroke;
+  stroke: var(--background-color);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
 .stage .faint { opacity: 0.35; }
 .stage .dashed { stroke-dasharray: 4 4; }
 .stage .thin { stroke-width: 1; }
@@ -121,10 +129,18 @@ figure.widget figcaption {
 .buttons > * {
   margin: 0;
 }
+.buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 
 pre.readout {
   margin: 0;
   white-space: pre-wrap;
+}
+/* The one number a readout is about. */
+pre.readout b {
+  font-weight: var(--font-weight-bold);
 }
 /* Accent text anywhere on learn pages: readouts, raw <pre> diagrams, inline notes. */
 span.blue { color: var(--accent-blue); }
@@ -132,6 +148,7 @@ span.orange { color: var(--accent-orange); }
 span.green { color: var(--accent-green); }
 span.purple { color: var(--accent-purple); }
 span.cyan { color: var(--accent-cyan); }
+span.red { color: var(--accent-red); }
 
 @media (prefers-reduced-motion: reduce) {
   .widget *, .widget *::before, .widget *::after {

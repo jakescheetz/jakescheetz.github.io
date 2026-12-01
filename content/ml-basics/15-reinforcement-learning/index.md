@@ -342,7 +342,7 @@ It predicts the expected return from the current state and serves as $b$.
 The widget runs the whole thing for 300 pulls at a time, with the baseline on or off.
 
 <figure class="widget" id="bandit">
-<figcaption>Each bar is the policy's probability of pulling that arm, with the arm's average payout underneath. The lines on the right follow those probabilities through one run of 300 pulls, then a new run starts. The number above the outlined bar is the advantage of the last pull. With the baseline off it's always positive and some runs settle on A or B; switch it on and watch the tally.</figcaption>
+<figcaption>The bars are the policy's probabilities, and the lines follow them through one run of 300 pulls. The arrow beside the outlined bar shows how hard the last pull pushed that arm, and with the baseline off it always points up. Press +10 runs with the baseline off and then on, and compare how many runs each arm won.</figcaption>
 </figure>
 
 Plain REINFORCE uses each batch of samples for one gradient step and then throws it away.

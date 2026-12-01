@@ -176,11 +176,11 @@ The demo plugs those average weights into the formula, first with the coin on th
 
 <figure class="widget demo" id="demo-weights"></figure>
 
-The widget plays whole test levels with the 20 trained runs.
+The widget plays whole test levels with all 20 trained runs at once.
 You choose the share of training levels that had a random coin.
 
 <figure class="widget" id="coin-corridor">
-<figcaption>Top: one test level at a time, played by one of the 20 trained runs. The coin is orange, the end of the level is blue, and the dashed box is what the agent can see. Bottom: for each share of training levels with a random coin, how often the runs get a coin placed to the left of the start (orange) and how often they're standing at the end when time runs out (blue). Start at 0% and watch the coin-left levels, then move the slider to 2%.</figcaption>
+<figcaption>Each small square is one of the 20 trained runs, all playing the same test level. A square turns orange when it gets the coin and blue while it stands at the end, and it can only see the coin from inside the dashed box. The bars show how often the runs get a left-side coin (orange) and how often they're standing at the end when time runs out (blue), for each share of training levels with a random coin. Start at 0% and watch where the squares go, then move the slider to 2%.</figcaption>
 </figure>
 
 At 0%, every run gets the coin on its training levels.

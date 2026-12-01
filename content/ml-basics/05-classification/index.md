@@ -351,7 +351,7 @@ Now watch the whole thing train.
 The widget starts from $w = 0$, $b = 0$ and runs gradient descent on all 22 emails.
 
 <figure class="widget" id="logistic">
-<figcaption>Gradient descent from w = 0, b = 0 on the 22 emails (orange dots spam, blue rings not spam). Left: the boundary (solid), the p = 0.1 and p = 0.9 lines (dashed), w as an arrow, and shading for p. Right: each email at its score on the sigmoid, with its miss p − y dashed. Steps speed up as training goes on. Try the separable data and watch |w|.</figcaption>
+<figcaption>Gradient descent trains on the 22 emails, starting from w = 0, b = 0. The steps speed up as it goes. Left: the boundary swings into place, with dashed lines at p = 0.1 and p = 0.9. Right: each email sits on the sigmoid at its score, and the green line to its label is its miss p − y. Try the separable data and watch the length of w.</figcaption>
 </figure>
 
 Training from $w = 0$, $b = 0$ is slow.

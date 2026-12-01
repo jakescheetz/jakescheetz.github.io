@@ -158,7 +158,7 @@
   //          Each step's `s` only lists what changes; values carry over from earlier steps.
   //   draw(ctx, s, c, d): paint one frame on a 640 x `height` drawing area. `s` is the current
   //          state (numbers are eased between steps), `c` the theme colors, `d` the helpers
-  //          below (text, line, arrow, panel, dot, rect, clamp, fmt).
+  //          below (text, parts, line, arrow, panel, dot, rect, clamp, fmt).
   const DEMO_W = 640;
   const demoPainters = [];
 
@@ -191,6 +191,17 @@
         ctx.textAlign = o.a || "left";
         ctx.textBaseline = o.b || "middle";
         ctx.fillText(str, x, y);
+      },
+      // Several strings in a row, each in its own color, so an equation can match the picture:
+      // parts([["3", c.blue], ["×", c.muted], ["2", c.orange]], x, y, { s, w, a, b }).
+      // `a` aligns the whole run ("left", "center" or "right"). Returns the run's width.
+      parts(list, x, y, o = {}) {
+        ctx.font = `${o.w || 500} ${(o.s || 14) * fontScale}px "JetBrains Mono", ui-monospace, monospace`;
+        const widths = list.map(([str]) => ctx.measureText(str).width);
+        const total = widths.reduce((sum, w) => sum + w, 0);
+        let at = o.a === "center" ? x - total / 2 : o.a === "right" ? x - total : x;
+        list.forEach(([str, color], i) => { tools.text(str, at, y, { ...o, c: color, a: "left" }); at += widths[i]; });
+        return total;
       },
       line(x1, y1, x2, y2, color, width = 1, dash) {
         ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "butt";

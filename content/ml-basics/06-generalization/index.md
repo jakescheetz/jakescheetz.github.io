@@ -62,7 +62,7 @@ quiz:
     wrong: ['Shuffling the examples randomly before splitting them', 'Making the validation set larger than the test set', 'Fitting the weights on the training set only']
     why: 'If the mean and standard deviation used for normalizing come from all the data, they include the validation points, so the training inputs carry a little information about them.'
   - kind: apply
-    q: 'In the capacity widget at degree 9 with no penalty, you click "Add 30 training points". What happens to the validation MSE?'
+    q: 'In the capacity widget at degree 9 with no penalty, you click "Add 30 training points". What happens to the validation loss?'
     answer: 'It drops from about 1.47 to about 0.06'
     wrong: ['It rises, because there is more noise to fit', 'It stays the same, because the degree didn''t change', 'It drops to 0, because the curve now hits every point']
     why: 'Ten weights can''t pass through 40 points, so the fit has to follow the trend they share. It goes from 1.4732 to 0.0574.'
@@ -150,7 +150,7 @@ On new data, extra capacity helps until the model can fit the noise, and then it
 Now try every degree yourself.
 
 <figure class="widget" id="capacity">
-<figcaption>Left: the ten training points (filled blue), the 20 validation points (hollow orange), the true curve sin(πx) (dashed) and the current fit. Right: training (blue) and validation (orange) error for every degree on a log scale, with the noise level 0.0625 dashed. Drag the degree first. Then, at degree 9, turn up the penalty λ, or add 30 training points.</figcaption>
+<figcaption>The chart on the right plots both losses for every degree, on a log scale. The green ring marks the lowest validation loss, and the line marked noise is the noise level, 0.0625. Drag the degree first, then at degree 9 turn up the penalty λ or add 30 training points.</figcaption>
 </figure>
 
 Counting weights works as a measure of capacity for polynomials.
@@ -256,10 +256,10 @@ Start from all weights at zero with $\eta = 0.3$, and record both losses as it g
 
 <figure class="widget demo" id="demo-stop"></figure>
 
-The widget below runs the same training live.
+The widget below lets you stop the same training at any step.
 
 <figure class="widget" id="early-stopping">
-<figcaption>Gradient descent on the degree-9 fit. Left: the curve as training goes. Right: training (blue) and validation (orange) loss against the step number, both on log scales, up to a million steps. The green line marks the step with the lowest validation loss so far.</figcaption>
+<figcaption>The same gradient descent on the degree-9 fit, shown here after a million steps. Drag the slider to stop training earlier, or press Play to watch the whole run. The green line marks step 305, where validation loss is lowest.</figcaption>
 </figure>
 
 Validation loss bottoms out at 0.0679 at step 305.

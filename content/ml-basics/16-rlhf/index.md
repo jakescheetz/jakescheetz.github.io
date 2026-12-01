@@ -258,7 +258,7 @@ Now try any gap you like.
 The widget shows the same curve, and you drag the gap yourself.
 
 <figure class="widget" id="bt-curve">
-<figcaption>The curve is σ of the reward gap. The blue part is the probability the model gives to the pick people made, and the orange part is what's left, which sets how hard that comparison pushes the two rewards apart. Drag the gap below 0 to see a pick the model didn't expect.</figcaption>
+<figcaption>The curve is σ of the reward gap. Blue is P, the probability the model gave to the pick people made, and orange is what's left, the push. Drag the gap below 0 to see a pick the model didn't expect.</figcaption>
 </figure>
 
 One comparison moves two rewards a little.
@@ -271,7 +271,7 @@ They use the hidden rewards 1.5, 0.6, −0.4 and −1.7 through Bradley–Terry.
 The model starts every answer at 0 and only ever sees who won.
 
 <figure class="widget" id="bt-fit">
-<figcaption>Rings are the hidden rewards, dots are the model's estimates. The last comparison's winner is green and its loser orange. Each update adds to one reward and subtracts the same amount from the other, so the estimates always average 0, like the hidden ones.</figcaption>
+<figcaption>Rings are the hidden rewards, dots are the model's estimates. The last comparison's winner is blue and its loser orange. Each update adds to one reward and subtracts the same amount from the other, so the estimates always average 0, like the hidden ones.</figcaption>
 </figure>
 
 Even the hidden rewards don't call every pick.

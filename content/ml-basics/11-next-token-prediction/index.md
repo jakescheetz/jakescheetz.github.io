@@ -203,7 +203,7 @@ It also avoids a product that underflows to zero.
 Now move the logits yourself and watch the probabilities and the loss change together.
 
 <figure class="widget" id="softmax-loss">
-<figcaption>Drag the logits and watch the probabilities (mat in blue) and the loss. The curve on the right is −log p, with the dot at p(mat). Step does one gradient step on the logits, z ← z − (p − y); Train keeps stepping. Try pushing floor up and mat down to see how fast the loss climbs.</figcaption>
+<figcaption>Drag the logits and watch the probabilities and the loss. The loss is the height of the orange curve above the tip of mat's blue bar. Try pushing floor up and mat down. Step subtracts the orange numbers p&nbsp;−&nbsp;y from the logits, and Train keeps stepping.</figcaption>
 </figure>
 
 ::: eli5

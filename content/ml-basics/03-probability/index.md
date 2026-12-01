@@ -208,7 +208,7 @@ So expected values over replies are always estimated from samples.
 Now roll it yourself, and try the loaded die.
 
 <figure class="widget" id="dice">
-<figcaption>Rolls of a die. Left: the share of rolls that landed on each face (blue) against the true probabilities (orange ticks). Right: the running mean after N rolls, on a log scale, against E[X] (orange). The dashed curves sit at E[X] ± σ/√N, the typical miss after N rolls. Press play, roll by hand, or switch to a die that lands on 6 half the time.</figcaption>
+<figcaption>On the left, blue bars show the share of rolls that landed on each face, and orange ticks mark the true chances. On the right, the blue running average closes in on E[X] (orange) as rolls pile up on a log scale. The green funnel is E[X] ± σ/√N, the typical miss. Roll once a few times, press Play, then switch to a die that lands on 6 half the time.</figcaption>
 </figure>
 
 The loaded die has $\mathbb{E}[X] = 4.5$ and $\sigma \approx 1.80$, so its funnel is a little wider and centered higher.
@@ -298,7 +298,7 @@ The 5% false-alarm rate applies to 99 times as many emails as the 90% catch rate
 Change the three rates yourself and watch the flagged pile change.
 
 <figure class="widget" id="bayes">
-<figcaption>1,000 emails, one square each (counts rounded to whole emails). Orange squares are phishing, solid if the filter flagged them and faint if it missed them. Solid blue squares are legit emails it flagged, and faint grey ones are legit and left alone. The flagged pile is all the solid squares, and P(phish | flag) is the orange share of it. Base rate is P(phish), catch rate is P(flag | phish), and false alarms is P(flag | legit).</figcaption>
+<figcaption>Each square is one of 1,000 emails, with counts rounded to whole emails. Orange squares are phishing, blue ones are legit emails the filter flagged, and faint ones were not flagged. The outline marks the flagged pile, and the bar under it shows P(phish | flag) as its orange share. The sliders set the base rate P(phish), the catch rate P(flag | phish) and the false alarms P(flag | legit). Raise the base rate and watch the orange share grow.</figcaption>
 </figure>
 
 ::: eli5
@@ -487,6 +487,6 @@ Log-probability
 
 ### Go deeper
 
-- [Seeing Theory](https://seeing-theory.brown.edu/), chapters 1 and 2 (Basic Probability, Compound Probability): interactive versions of expectation, variance and conditional probability, including a die whose running mean converges like the one above.
+- [Seeing Theory](https://seeing-theory.brown.edu/), chapters 1 and 2 (Basic Probability, Compound Probability): interactive versions of expectation, variance and conditional probability, including a die whose running average converges like the one above.
 - 3Blue1Brown's [Bayes' theorem](https://www.3blue1brown.com/lessons/bayes-theorem): Bayes' rule as areas of a square, and why thinking in counts ("4 out of 24") makes it click.
 - [Mathematics for Machine Learning](https://mml-book.github.io/), chapter 6, sections 6.2 to 6.5: distributions, the sum and product rules, Bayes' theorem, expectations and variances, and the Gaussian, done more formally.

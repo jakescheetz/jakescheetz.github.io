@@ -146,7 +146,7 @@ It also shortens the corpus by the number of times the pair appeared: 79 tokens,
 The widget below runs the same corpus all the way to the end, one merge per click.
 
 <figure class="widget" id="bpe-merges">
-<figcaption>The four words of the corpus with their counts. The orange outline marks the most frequent pair, which the next merge glues together; blue text marks the tokens the last merge created. Step through by hand or press play, and watch the vocabulary bar grow while the corpus bar shrinks.</figcaption>
+<figcaption>The four words of the corpus with their counts. Orange outlines mark the most frequent pair, which the next merge glues together, and blue marks the token the last merge made. Press Next merge or Play, and watch the vocabulary bar gain a cell while the corpus bar shrinks.</figcaption>
 </figure>
 
 The number of merges is the only setting BPE has.
@@ -304,10 +304,10 @@ The closest row to `" lowest"` is `" highest"`, at 0.80.
 Opposites fill the same slots in a sentence, so they end up close too.
 
 <figure class="widget" id="embedding-neighbors">
-<figcaption>Cosine similarities between twelve rows of GPT-2 small's embedding table (each token includes its leading space). Pick a token to sort the other eleven by how close their rows are to its row.</figcaption>
+<figcaption>Cosine similarities between twelve rows of GPT-2 small's embedding table (each token includes its leading space). Pick a token to sort the other eleven by how close their rows are to its row. The grey band is where unrelated pairs land, and a bar that reaches past it turns orange.</figcaption>
 </figure>
 
-In the widget, the pairs that aren't related land between 0.12 and 0.35, not near 0.
+In the widget, the pairs that aren't related land between 0.12 and 0.35 (the grey band), not near 0.
 GPT-2's rows all lean a little toward one shared direction.
 If you subtract the average row from every row first, `" cat"` against `" however"` drops from 0.19 to 0.07.
 So read these numbers against each other.

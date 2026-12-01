@@ -269,13 +269,13 @@ Multiplying every $x$ by 10 stretched the bowl almost purely along $w$ (the stee
 If the bowl is stretched along a diagonal, both parameters see the same mix of big and small gradients.
 No per-parameter division can separate them.
 
-The widget races all three on a bowl you can reshape.
+The widget races all three on three bowls.
 
 <figure class="widget" id="optimizer-race">
-<figcaption>Gradient descent (GD, blue), momentum (orange) and Adam (purple) start from w = −1, b = 3 on a bowl with its bottom at the green cross. One η drives all three, and β is momentum's. Stretch and tilt reshape the bowl (unit 4's bowl is 14× and 25°). Try the three bowl buttons, or click anywhere to start from there.</figcaption>
+<figcaption>Gradient descent (GD), momentum and Adam race from w = −1, b = 3 to the bottom of a bowl, with η = 0.1 and momentum's β = 0.5. Try the three bowls. The second is 1000 times steeper along w than along b, and the third is that bowl turned 45°.</figcaption>
 </figure>
 
-At the starting settings the widget reproduces the 36, 84 and 117 steps above.
+On unit 4's bowl the widget reproduces the 36, 84 and 117 steps above.
 Press "1000× along w" for a bowl shaped like the $x \times 10$ case.
 After 600 steps gradient descent and momentum are still 0.0068 and 0.0025 above the lowest loss, and Adam got there in 77 steps.
 "1000× tilted 45°" keeps the same stretch and only turns it.
@@ -369,7 +369,7 @@ The bounce grows with $\eta$, so lowering $\eta$ toward the end lets the paramet
 The widget shows that on unit 4's four points.
 
 <figure class="widget" id="sgd-schedule">
-<figcaption>Left: 200 steps of mini-batch gradient descent on unit 4's four points, with each batch drawn at random. Right: the learning rate over the run (purple), and where the run is now (orange). The readout averages the last ten runs' final loss, so you can compare settings over several runs.</figcaption>
+<figcaption>Each run is 200 steps of mini-batch gradient descent on unit 4's four points, with each batch drawn at random. The orange dots show where the run is now, and a ring marks where each of the last ten runs ended. Try constant, then cosine, and watch the rings close in on the bottom.</figcaption>
 </figure>
 
 I ran the widget's setup 1,000 times with a batch of one point and a peak $\eta$ of 0.05.

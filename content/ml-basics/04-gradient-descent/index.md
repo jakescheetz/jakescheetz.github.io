@@ -209,7 +209,7 @@ The same four cases as a table:
   0.1     1.00    0.90    0.81    0.73    0.66    0.59   slow
 <span class="green">  0.9     1.00    0.10    0.01    0.00    0.00    0.00   fast</span>
   1.5     1.00   -0.50    0.25   -0.12    0.06   -0.03   zig-zag
-<span class="orange">  2.5     1.00   -1.50    2.25   -3.38    5.06   -7.59   diverges</span></pre>
+<span class="red">  2.5     1.00   -1.50    2.25   -3.38    5.06   -7.59   diverges</span></pre>
 <figcaption>θ after each step on the bowl ½λθ², starting from θ = 1. Each row multiplies by 1 − ηλ per step.</figcaption>
 </figure>
 
@@ -233,7 +233,7 @@ Now try it yourself.
 Pick a preset or drag $\eta$, and watch the path in the bowl and the line on the data move together.
 
 <figure class="widget" id="descent">
-<figcaption>Right: contours of the loss over w (across) and b (up), with the bottom marked by the green cross. The blue path is gradient descent from w = −1, b = 3; the orange dot is the current (w, b), and the orange line on the left is the same (w, b) drawn through the data, with dashed misses. Try the four presets, drag η, or click in the bowl to start somewhere else.</figcaption>
+<figcaption>The blue dot in the bowl and the blue line on the data are the same (w, b). The bowl is seen from above, and the green cross is its bottom. Try the four presets, drag the learning rate, or click in the bowl to start somewhere else. The last line of numbers is what each step multiplies the distance to the bottom by, across the valley (steep) and along it (flat).</figcaption>
 </figure>
 
 The zig-zag preset ($\eta = 0.2$) overshoots on its first step.

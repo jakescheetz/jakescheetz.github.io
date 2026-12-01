@@ -181,7 +181,7 @@ After the softmax, "it" puts 0.76 of its weight on "cat" and 0.01 on "mat".
 The widget below uses the same vectors and lets you pick any word as the query.
 
 <figure class="widget" id="attention-picker">
-<figcaption>Orange bars are the weights from the blue query token to every token up to and including it. Tokens after the query are masked. Click a word or use the slider to change the query, and drag the score scale to see the softmax sharpen or flatten. The query and key vectors are four numbers I picked by hand, not taken from a trained model.</figcaption>
+<figcaption>Orange bars are the weights from the purple query token to every token up to and including it, and the blue numbers are the scores behind them. Tokens after the query are hidden from it. Click a token or use the slider to change the query, and drag the score scale to make every score bigger or smaller. The query and key vectors are four numbers I picked by hand, not taken from a trained model.</figcaption>
 </figure>
 
 In a trained model nobody picks these numbers.
@@ -222,7 +222,7 @@ Dividing by $\sqrt{d_k}$ brings the typical score back to about 1 for any key si
 The widget below runs the same test with random vectors and eight keys.
 
 <figure class="widget" id="scaling">
-<figcaption>One random query against eight random keys, all entries drawn with mean 0 and variance 1. Blue bars are the scores (clipped at ±20, a notch marks a clipped bar), orange bars their softmax weights. "Scaling" divides every score by √d_k. Raise d_k with scaling off and the largest weight heads to 1. Turn scaling on and the scores stay within a few units of 0 at every d_k.</figcaption>
+<figcaption>One random query is scored against eight random keys, with every entry drawn with mean 0 and variance 1. Blue bars are the scores, the shaded band is their typical size, and orange bars are their weights. Raise the key size with scaling off and the largest weight heads to 1. Turn scaling on, which divides every score by √d_k, and the scores stay within a few units of 0 at every key size. A pointed bar runs past ±20.</figcaption>
 </figure>
 
 ::: eli5
