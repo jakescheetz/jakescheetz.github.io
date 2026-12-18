@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335" width="560" height="335" role="img" aria-labelledby="t d"><title id="t">Wins against Brock, out of 16</title><desc id="d">A bar chart with nine bars, one per saved snapshot of one training run, from 100 to 200 million steps of training, 12.5 million steps apart. Each bar is how many of 16 test games that snapshot won against Brock: 0, 0, 14, 0, 3, 16, 3, 5, 0.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .onflag { fill: #0b0b0b; } .onfill { fill: #ffffff; } .wash { fill-opacity: 0.2; } .bg { fill: #fcfcfb; } .kbg { stroke: #fcfcfb; } .ink { fill: #0b0b0b; } .kink { stroke: #0b0b0b; } .grey { fill: #52514e; } .kgrey { stroke: #52514e; } .rule { fill: #898781; } .krule { stroke: #898781; } .trail { fill: #6b6a66; } .ktrail { stroke: #6b6a66; } .land { fill: #c4c2ba; } .kland { stroke: #c4c2ba; } .land2 { fill: #8f8d86; } .kland2 { stroke: #8f8d86; } .points { fill: #2a78d6; } .kpoints { stroke: #2a78d6; } .progress { fill: #e9a900; } .kprogress { stroke: #e9a900; } .progedge { fill: #9b6e00; } .kprogedge { stroke: #9b6e00; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .detect { fill: #6c22c9; } .kdetect { stroke: #6c22c9; } @media (prefers-color-scheme: dark) { .bg { fill: #1a1a19; } .kbg { stroke: #1a1a19; } .ink { fill: #f0efec; } .kink { stroke: #f0efec; } .grey { fill: #c3c2b7; } .kgrey { stroke: #c3c2b7; } .rule { fill: #75736d; } .krule { stroke: #75736d; } .trail { fill: #a3a19a; } .ktrail { stroke: #a3a19a; } .land { fill: #4a4a46; } .kland { stroke: #4a4a46; } .land2 { fill: #7b7973; } .kland2 { stroke: #7b7973; } .points { fill: #4a9df8; } .kpoints { stroke: #4a9df8; } .progress { fill: #cd9200; } .kprogress { stroke: #cd9200; } .progedge { fill: #cd9200; } .kprogedge { stroke: #cd9200; } .detect { fill: #955be3; } .kdetect { stroke: #955be3; } .wash { fill-opacity: 0.3; } }</style>
+<rect class="bg" width="560" height="335"/>
+<rect class="ink" x="15" y="10" width="530" height="5"></rect>
+<rect class="ink" x="15" y="320" width="530" height="5"></rect>
+<rect class="ink" x="10" y="15" width="5" height="305"></rect>
+<rect class="ink" x="545" y="15" width="5" height="305"></rect>
+<text class="ink" x="25" y="41" font-size="18" font-weight="bold">WINS AGAINST BROCK, OUT OF 16</text>
+<text class="grey" x="25" y="61" font-size="13">the same run, tested at nine snapshots as it trained</text>
+<text class="grey" x="44.5" y="110" text-anchor="end" font-size="13">16</text>
+<text class="grey" x="44.5" y="260" text-anchor="end" font-size="13">0</text>
+<text class="ink" x="70" y="92" text-anchor="middle" font-size="20" font-weight="bold">0</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="53.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 100 million steps: 0 of 16 test games won against Brock</title></rect>
+<text class="grey" x="70" y="280" text-anchor="middle" font-size="13">100</text>
+<text class="ink" x="125" y="92" text-anchor="middle" font-size="20" font-weight="bold">0</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="108.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 112.5 million steps: 0 of 16 test games won against Brock</title></rect>
+<text class="ink" x="180" y="92" text-anchor="middle" font-size="20" font-weight="bold">14</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="163.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 125 million steps: 14 of 16 test games won against Brock</title></rect>
+<rect class="progedge" x="162.5" y="120" width="35" height="140"><title>snapshot at 125 million steps: 14 of 16 test games won against Brock</title></rect>
+<rect class="progress" x="164.167" y="121.667" width="31.667" height="136.667"><title>snapshot at 125 million steps: 14 of 16 test games won against Brock</title></rect>
+<text class="grey" x="180" y="280" text-anchor="middle" font-size="13">125</text>
+<text class="ink" x="235" y="92" text-anchor="middle" font-size="20" font-weight="bold">0</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="218.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 137.5 million steps: 0 of 16 test games won against Brock</title></rect>
+<text class="ink" x="290" y="92" text-anchor="middle" font-size="20" font-weight="bold">3</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="273.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 150 million steps: 3 of 16 test games won against Brock</title></rect>
+<rect class="progedge" x="272.5" y="230" width="35" height="30"><title>snapshot at 150 million steps: 3 of 16 test games won against Brock</title></rect>
+<rect class="progress" x="274.167" y="231.667" width="31.667" height="26.667"><title>snapshot at 150 million steps: 3 of 16 test games won against Brock</title></rect>
+<text class="grey" x="290" y="280" text-anchor="middle" font-size="13">150</text>
+<text class="ink" x="345" y="92" text-anchor="middle" font-size="20" font-weight="bold">16</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="328.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 162.5 million steps: 16 of 16 test games won against Brock</title></rect>
+<rect class="progedge" x="327.5" y="100" width="35" height="160"><title>snapshot at 162.5 million steps: 16 of 16 test games won against Brock</title></rect>
+<rect class="progress" x="329.167" y="101.667" width="31.667" height="156.667"><title>snapshot at 162.5 million steps: 16 of 16 test games won against Brock</title></rect>
+<text class="ink" x="400" y="92" text-anchor="middle" font-size="20" font-weight="bold">3</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="383.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 175 million steps: 3 of 16 test games won against Brock</title></rect>
+<rect class="progedge" x="382.5" y="230" width="35" height="30"><title>snapshot at 175 million steps: 3 of 16 test games won against Brock</title></rect>
+<rect class="progress" x="384.167" y="231.667" width="31.667" height="26.667"><title>snapshot at 175 million steps: 3 of 16 test games won against Brock</title></rect>
+<text class="grey" x="400" y="280" text-anchor="middle" font-size="13">175</text>
+<text class="ink" x="455" y="92" text-anchor="middle" font-size="20" font-weight="bold">5</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="438.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 187.5 million steps: 5 of 16 test games won against Brock</title></rect>
+<rect class="progedge" x="437.5" y="210" width="35" height="50"><title>snapshot at 187.5 million steps: 5 of 16 test games won against Brock</title></rect>
+<rect class="progress" x="439.167" y="211.667" width="31.667" height="46.667"><title>snapshot at 187.5 million steps: 5 of 16 test games won against Brock</title></rect>
+<text class="ink" x="510" y="92" text-anchor="middle" font-size="20" font-weight="bold">0</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="493.333" y="100.833" width="33.333" height="158.333" pointer-events="all"><title>snapshot at 200 million steps: 0 of 16 test games won against Brock</title></rect>
+<text class="grey" x="510" y="280" text-anchor="middle" font-size="13">200</text>
+<text class="grey" x="370" y="302" text-anchor="end" font-size="13">million steps of training</text>
+<rect class="grey" x="377" y="296.5" width="10" height="2.5"></rect>
+<polygon class="grey" points="385,292.5 392,297.75 385,303"/>
+</svg>

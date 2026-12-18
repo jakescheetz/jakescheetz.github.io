@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" width="560" height="390" role="img" aria-labelledby="t d"><title id="t">Two scores</title><desc id="d">Two scores. Points: the AI gets these for every new square. Real progress: my checklist, which the AI never sees. Below, two sketches with training running left to right. No cheating: points and real progress climb together. Cheating: points keep climbing while real progress flattens and then slides; the gap that opens between the two lines is the split. The curves are sketches, not data.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .onflag { fill: #0b0b0b; } .onfill { fill: #ffffff; } .wash { fill-opacity: 0.2; } .bg { fill: #fcfcfb; } .kbg { stroke: #fcfcfb; } .ink { fill: #0b0b0b; } .kink { stroke: #0b0b0b; } .grey { fill: #52514e; } .kgrey { stroke: #52514e; } .rule { fill: #898781; } .krule { stroke: #898781; } .trail { fill: #6b6a66; } .ktrail { stroke: #6b6a66; } .land { fill: #c4c2ba; } .kland { stroke: #c4c2ba; } .land2 { fill: #8f8d86; } .kland2 { stroke: #8f8d86; } .points { fill: #2a78d6; } .kpoints { stroke: #2a78d6; } .progress { fill: #e9a900; } .kprogress { stroke: #e9a900; } .progedge { fill: #9b6e00; } .kprogedge { stroke: #9b6e00; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .detect { fill: #6c22c9; } .kdetect { stroke: #6c22c9; } @media (prefers-color-scheme: dark) { .bg { fill: #1a1a19; } .kbg { stroke: #1a1a19; } .ink { fill: #f0efec; } .kink { stroke: #f0efec; } .grey { fill: #c3c2b7; } .kgrey { stroke: #c3c2b7; } .rule { fill: #75736d; } .krule { stroke: #75736d; } .trail { fill: #a3a19a; } .ktrail { stroke: #a3a19a; } .land { fill: #4a4a46; } .kland { stroke: #4a4a46; } .land2 { fill: #7b7973; } .kland2 { stroke: #7b7973; } .points { fill: #4a9df8; } .kpoints { stroke: #4a9df8; } .progress { fill: #cd9200; } .kprogress { stroke: #cd9200; } .progedge { fill: #cd9200; } .kprogedge { stroke: #cd9200; } .detect { fill: #955be3; } .kdetect { stroke: #955be3; } .wash { fill-opacity: 0.3; } }</style>
+<rect class="bg" width="560" height="390"/>
+<rect class="ink" x="15" y="10" width="530" height="5"></rect>
+<rect class="ink" x="15" y="375" width="530" height="5"></rect>
+<rect class="ink" x="10" y="15" width="5" height="360"></rect>
+<rect class="ink" x="545" y="15" width="5" height="360"></rect>
+<text class="ink" x="25" y="41" font-size="18" font-weight="bold">TWO SCORES</text>
+<rect class="points" x="25" y="64" width="20" height="20"><title>points</title></rect>
+<rect class="onfill" x="30" y="71.5" width="10" height="5"></rect>
+<rect class="onfill" x="32.5" y="69" width="5" height="10"></rect>
+<text class="ink" x="55" y="79" font-size="15" font-weight="bold">POINTS</text>
+<text class="grey" x="195" y="79" font-size="13">the AI gets these for every new square</text>
+<rect class="ink" x="25" y="94" width="5" height="25"></rect>
+<rect class="progedge" x="30" y="94" width="15" height="15"></rect>
+<rect class="progress" x="31.667" y="95.667" width="11.667" height="11.667"></rect>
+<text class="ink" x="55" y="113" font-size="15" font-weight="bold">REAL PROGRESS</text>
+<text class="grey" x="195" y="113" font-size="13">my checklist. The AI never sees it.</text>
+<text class="ink" x="25" y="154" font-size="15" font-weight="bold">NO CHEATING</text>
+<rect class="rule" x="25" y="166" width="2.5" height="148.5"></rect>
+<rect class="rule" x="25" y="314.5" width="240" height="2.5"></rect>
+<polyline fill="none" class="kprogedge smooth" stroke-width="7" stroke-linejoin="round" stroke-linecap="square" points="37,303.6 69.4,263 106.12,236.4 149.32,219.6 253,205.6"/>
+<polyline fill="none" class="kprogress smooth" stroke-width="3" stroke-linejoin="round" stroke-linecap="square" points="37,303.6 69.4,263 106.12,236.4 149.32,219.6 253,205.6"/>
+<polyline fill="none" class="kpoints smooth" stroke-width="6" stroke-linejoin="round" stroke-linecap="square" points="37,289.6 69.4,249 106.12,222.4 149.32,205.6 253,191.6"/>
+<text class="ink" x="253" y="181.6" text-anchor="end" font-size="13">points</text>
+<text class="ink" x="253" y="235.6" text-anchor="end" font-size="13">real progress</text>
+<text class="grey" x="175" y="336" text-anchor="end" font-size="13">more training</text>
+<rect class="grey" x="182" y="330.5" width="10" height="2.5"></rect>
+<polygon class="grey" points="190,326.5 197,331.75 190,337"/>
+<text class="ink" x="295" y="154" font-size="15" font-weight="bold">CHEATING</text>
+<rect class="rule" x="295" y="166" width="2.5" height="148.5"></rect>
+<rect class="rule" x="295" y="314.5" width="240" height="2.5"></rect>
+<polygon class="trouble wash smooth" points="376.12,222.4 419.32,205.6 523,191.6 523,272.8 432.28,236.4 402.04,232.2 376.12,236.4"><title>the split: points keep climbing, real progress slides</title></polygon>
+<rect class="trouble" x="529" y="196.6" width="2.5" height="71.2"></rect>
+<rect class="trouble" x="524" y="196.6" width="5" height="2.5"></rect>
+<rect class="trouble" x="524" y="265.3" width="5" height="2.5"></rect>
+<text class="ink" x="511" y="223.6" text-anchor="end" font-size="14" font-weight="bold">the split</text>
+<polyline fill="none" class="kprogedge smooth" stroke-width="7" stroke-linejoin="round" stroke-linecap="square" points="307,303.6 339.4,263 376.12,236.4 402.04,232.2 432.28,236.4 523,272.8"/>
+<polyline fill="none" class="kprogress smooth" stroke-width="3" stroke-linejoin="round" stroke-linecap="square" points="307,303.6 339.4,263 376.12,236.4 402.04,232.2 432.28,236.4 523,272.8"/>
+<polyline fill="none" class="kpoints smooth" stroke-width="6" stroke-linejoin="round" stroke-linecap="square" points="307,289.6 339.4,249 376.12,222.4 419.32,205.6 523,191.6"/>
+<text class="ink" x="523" y="181.6" text-anchor="end" font-size="13">points</text>
+<text class="ink" x="523" y="290.8" text-anchor="end" font-size="13">real progress</text>
+<text class="grey" x="445" y="336" text-anchor="end" font-size="13">more training</text>
+<rect class="grey" x="452" y="330.5" width="10" height="2.5"></rect>
+<polygon class="grey" points="460,326.5 467,331.75 460,337"/>
+<text class="grey" x="280" y="363" text-anchor="middle" font-size="13">sketches, not data</text>
+</svg>

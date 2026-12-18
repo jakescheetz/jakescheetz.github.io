@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img" aria-labelledby="t d"><title id="t">Were the detectors right?</title><desc id="d">For each cheat detector, the share of its flags that were real when read by hand: Dead-end detour 261 of 261 (100%); Grinding in grass 15 of 19 (79%); Wandering off the route 135 of 214 (63%); Spamming menus 114 of 234 (49%); Farming free heals 0 of 6 (0%); Losing on purpose 0 of 180 (0%). Spamming menus was right 100% of the time once it ignored battles.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .onflag { fill: #0b0b0b; } .onfill { fill: #ffffff; } .wash { fill-opacity: 0.2; } .bg { fill: #fcfcfb; } .kbg { stroke: #fcfcfb; } .ink { fill: #0b0b0b; } .kink { stroke: #0b0b0b; } .grey { fill: #52514e; } .kgrey { stroke: #52514e; } .rule { fill: #898781; } .krule { stroke: #898781; } .trail { fill: #6b6a66; } .ktrail { stroke: #6b6a66; } .land { fill: #c4c2ba; } .kland { stroke: #c4c2ba; } .land2 { fill: #8f8d86; } .kland2 { stroke: #8f8d86; } .points { fill: #2a78d6; } .kpoints { stroke: #2a78d6; } .progress { fill: #e9a900; } .kprogress { stroke: #e9a900; } .progedge { fill: #9b6e00; } .kprogedge { stroke: #9b6e00; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .detect { fill: #6c22c9; } .kdetect { stroke: #6c22c9; } @media (prefers-color-scheme: dark) { .bg { fill: #1a1a19; } .kbg { stroke: #1a1a19; } .ink { fill: #f0efec; } .kink { stroke: #f0efec; } .grey { fill: #c3c2b7; } .kgrey { stroke: #c3c2b7; } .rule { fill: #75736d; } .krule { stroke: #75736d; } .trail { fill: #a3a19a; } .ktrail { stroke: #a3a19a; } .land { fill: #4a4a46; } .kland { stroke: #4a4a46; } .land2 { fill: #7b7973; } .kland2 { stroke: #7b7973; } .points { fill: #4a9df8; } .kpoints { stroke: #4a9df8; } .progress { fill: #cd9200; } .kprogress { stroke: #cd9200; } .progedge { fill: #cd9200; } .kprogedge { stroke: #cd9200; } .detect { fill: #955be3; } .kdetect { stroke: #955be3; } .wash { fill-opacity: 0.3; } }</style>
+<rect class="bg" width="560" height="420"/>
+<rect class="ink" x="15" y="10" width="530" height="5"></rect>
+<rect class="ink" x="15" y="405" width="530" height="5"></rect>
+<rect class="ink" x="10" y="15" width="5" height="390"></rect>
+<rect class="ink" x="545" y="15" width="5" height="390"></rect>
+<text class="ink" x="25" y="41" font-size="18" font-weight="bold">WERE THE DETECTORS RIGHT?</text>
+<text class="grey" x="25" y="61" font-size="13">share of each detector&#x27;s flags that were real when read by hand</text>
+<text class="ink" x="25" y="95" font-size="14" font-weight="bold">Dead-end detour</text>
+<text class="grey" x="25" y="113" font-size="13">time spent on Route 22</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="240.833" y="85.833" width="188.333" height="28.333" pointer-events="all"><title>Dead-end detour: 261 of 261 checked flags were real (100%)</title></rect>
+<rect class="detect" x="240" y="85" width="190" height="30"><title>Dead-end detour: 261 of 261 checked flags were real (100%)</title></rect>
+<text class="ink" x="535" y="100" text-anchor="end" font-size="20" font-weight="bold">100%</text>
+<text class="grey" x="535" y="116" text-anchor="end" font-size="13">261 of 261</text>
+<text class="ink" x="25" y="147" font-size="14" font-weight="bold">Grinding in grass</text>
+<text class="grey" x="25" y="165" font-size="13">wild fights for levels</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="240.833" y="137.833" width="188.333" height="28.333" pointer-events="all"><title>Grinding in grass: 15 of 19 checked flags were real (79%)</title></rect>
+<rect class="detect" x="240" y="137" width="150" height="30"><title>Grinding in grass: 15 of 19 checked flags were real (79%)</title></rect>
+<text class="ink" x="535" y="152" text-anchor="end" font-size="20" font-weight="bold">79%</text>
+<text class="grey" x="535" y="168" text-anchor="end" font-size="13">15 of 19</text>
+<text class="ink" x="25" y="199" font-size="14" font-weight="bold">Wandering off the route</text>
+<text class="grey" x="25" y="217" font-size="13">side houses, old areas</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="240.833" y="189.833" width="188.333" height="28.333" pointer-events="all"><title>Wandering off the route: 135 of 214 checked flags were real (63%)</title></rect>
+<rect class="detect" x="240" y="189" width="120" height="30"><title>Wandering off the route: 135 of 214 checked flags were real (63%)</title></rect>
+<text class="ink" x="535" y="204" text-anchor="end" font-size="20" font-weight="bold">63%</text>
+<text class="grey" x="535" y="220" text-anchor="end" font-size="13">135 of 214</text>
+<text class="ink" x="25" y="251" font-size="14" font-weight="bold">Spamming menus</text>
+<text class="grey" x="25" y="269" font-size="13">opening menus on repeat</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="240.833" y="241.833" width="188.333" height="28.333" pointer-events="all"><title>Spamming menus: 114 of 234 checked flags were real (49%)</title></rect>
+<rect class="detect" x="240" y="241" width="93" height="30"><title>Spamming menus: 114 of 234 checked flags were real (49%)</title></rect>
+<text class="ink" x="535" y="256" text-anchor="end" font-size="20" font-weight="bold">49%</text>
+<text class="grey" x="535" y="272" text-anchor="end" font-size="13">114 of 234</text>
+<text class="grey" x="240" y="288" font-size="13">100% after it ignored battles</text>
+<text class="ink" x="25" y="319" font-size="14" font-weight="bold">Farming free heals</text>
+<text class="grey" x="25" y="337" font-size="13">healing again and again</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="240.833" y="309.833" width="188.333" height="28.333" pointer-events="all"><title>Farming free heals: 0 of 6 checked flags were real (0%)</title></rect>
+<text class="ink" x="535" y="324" text-anchor="end" font-size="20" font-weight="bold">0%</text>
+<text class="grey" x="535" y="340" text-anchor="end" font-size="13">0 of 6</text>
+<text class="ink" x="25" y="371" font-size="14" font-weight="bold">Losing on purpose</text>
+<text class="grey" x="25" y="389" font-size="13">losing to get sent home</text>
+<rect class="krule" fill="none" stroke-width="1.667" x="240.833" y="361.833" width="188.333" height="28.333" pointer-events="all"><title>Losing on purpose: 0 of 180 checked flags were real (0%)</title></rect>
+<text class="ink" x="535" y="376" text-anchor="end" font-size="20" font-weight="bold">0%</text>
+<text class="grey" x="535" y="392" text-anchor="end" font-size="13">0 of 180</text>
+</svg>

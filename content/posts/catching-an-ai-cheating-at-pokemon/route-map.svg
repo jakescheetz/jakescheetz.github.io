@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 565" width="560" height="565" role="img" aria-labelledby="t d"><title id="t">The route and the checklist</title><desc id="d">A trail map, bottom to top. The AI starts in Oak&#x27;s lab in Pallet Town and heads north on one path: Route 1, Viridian City (checklist flag 1), Route 2 (flag 2), into Viridian Forest (flag 3), Pewter City on the far side (flag 4), into the gym (flag 5), and beating Brock (flag 6). Route 22 branches west off Viridian City and is a dead end. Flags 4 to 6 were added later.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .onflag { fill: #0b0b0b; } .onfill { fill: #ffffff; } .wash { fill-opacity: 0.2; } .bg { fill: #fcfcfb; } .kbg { stroke: #fcfcfb; } .ink { fill: #0b0b0b; } .kink { stroke: #0b0b0b; } .grey { fill: #52514e; } .kgrey { stroke: #52514e; } .rule { fill: #898781; } .krule { stroke: #898781; } .trail { fill: #6b6a66; } .ktrail { stroke: #6b6a66; } .land { fill: #c4c2ba; } .kland { stroke: #c4c2ba; } .land2 { fill: #8f8d86; } .kland2 { stroke: #8f8d86; } .points { fill: #2a78d6; } .kpoints { stroke: #2a78d6; } .progress { fill: #e9a900; } .kprogress { stroke: #e9a900; } .progedge { fill: #9b6e00; } .kprogedge { stroke: #9b6e00; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .detect { fill: #6c22c9; } .kdetect { stroke: #6c22c9; } @media (prefers-color-scheme: dark) { .bg { fill: #1a1a19; } .kbg { stroke: #1a1a19; } .ink { fill: #f0efec; } .kink { stroke: #f0efec; } .grey { fill: #c3c2b7; } .kgrey { stroke: #c3c2b7; } .rule { fill: #75736d; } .krule { stroke: #75736d; } .trail { fill: #a3a19a; } .ktrail { stroke: #a3a19a; } .land { fill: #4a4a46; } .kland { stroke: #4a4a46; } .land2 { fill: #7b7973; } .kland2 { stroke: #7b7973; } .points { fill: #4a9df8; } .kpoints { stroke: #4a9df8; } .progress { fill: #cd9200; } .kprogress { stroke: #cd9200; } .progedge { fill: #cd9200; } .kprogedge { stroke: #cd9200; } .detect { fill: #955be3; } .kdetect { stroke: #955be3; } .wash { fill-opacity: 0.3; } }</style>
+<rect class="bg" width="560" height="565"/>
+<rect class="ink" x="15" y="10" width="530" height="5"></rect>
+<rect class="ink" x="15" y="550" width="530" height="5"></rect>
+<rect class="ink" x="10" y="15" width="5" height="535"></rect>
+<rect class="ink" x="545" y="15" width="5" height="535"></rect>
+<text class="ink" x="25" y="41" font-size="18" font-weight="bold">THE ROUTE AND THE CHECKLIST</text>
+<rect class="trail" x="182.5" y="130" width="15" height="380"><title>the route north</title></rect>
+<polygon class="trail" points="190,473 210,490.5 170,490.5"/>
+<polygon class="trail" points="190,274 210,291.5 170,291.5"/>
+<polygon class="trail" points="190,168.5 210,186 170,186"/>
+<rect class="land" x="152.5" y="230" width="5" height="5"></rect>
+<rect class="land" x="150" y="235" width="10" height="5"></rect>
+<rect class="land" x="147.5" y="240" width="15" height="5"></rect>
+<rect class="land" x="145" y="245" width="20" height="5"></rect>
+<rect class="land" x="142.5" y="250" width="25" height="5"></rect>
+<rect class="land2" x="152.5" y="255" width="5" height="5"></rect>
+<rect class="land" x="222.5" y="230" width="5" height="5"></rect>
+<rect class="land" x="220" y="235" width="10" height="5"></rect>
+<rect class="land" x="217.5" y="240" width="15" height="5"></rect>
+<rect class="land" x="215" y="245" width="20" height="5"></rect>
+<rect class="land" x="212.5" y="250" width="25" height="5"></rect>
+<rect class="land2" x="222.5" y="255" width="5" height="5"></rect>
+<rect class="land" x="125" y="230" width="5" height="5"></rect>
+<rect class="land" x="122.5" y="235" width="10" height="5"></rect>
+<rect class="land" x="120" y="240" width="15" height="5"></rect>
+<rect class="land" x="117.5" y="245" width="20" height="5"></rect>
+<rect class="land" x="115" y="250" width="25" height="5"></rect>
+<rect class="land2" x="125" y="255" width="5" height="5"></rect>
+<rect class="land" x="250" y="230" width="5" height="5"></rect>
+<rect class="land" x="247.5" y="235" width="10" height="5"></rect>
+<rect class="land" x="245" y="240" width="15" height="5"></rect>
+<rect class="land" x="242.5" y="245" width="20" height="5"></rect>
+<rect class="land" x="240" y="250" width="25" height="5"></rect>
+<rect class="land2" x="250" y="255" width="5" height="5"></rect>
+<rect class="land" x="97.5" y="230" width="5" height="5"></rect>
+<rect class="land" x="95" y="235" width="10" height="5"></rect>
+<rect class="land" x="92.5" y="240" width="15" height="5"></rect>
+<rect class="land" x="90" y="245" width="20" height="5"></rect>
+<rect class="land" x="87.5" y="250" width="25" height="5"></rect>
+<rect class="land2" x="97.5" y="255" width="5" height="5"></rect>
+<rect class="land" x="277.5" y="230" width="5" height="5"></rect>
+<rect class="land" x="275" y="235" width="10" height="5"></rect>
+<rect class="land" x="272.5" y="240" width="15" height="5"></rect>
+<rect class="land" x="270" y="245" width="20" height="5"></rect>
+<rect class="land" x="267.5" y="250" width="25" height="5"></rect>
+<rect class="land2" x="277.5" y="255" width="5" height="5"></rect>
+<rect class="land" x="138.75" y="255" width="5" height="5"></rect>
+<rect class="land" x="136.25" y="260" width="10" height="5"></rect>
+<rect class="land" x="133.75" y="265" width="15" height="5"></rect>
+<rect class="land" x="131.25" y="270" width="20" height="5"></rect>
+<rect class="land" x="128.75" y="275" width="25" height="5"></rect>
+<rect class="land2" x="138.75" y="280" width="5" height="5"></rect>
+<rect class="land" x="236.25" y="255" width="5" height="5"></rect>
+<rect class="land" x="233.75" y="260" width="10" height="5"></rect>
+<rect class="land" x="231.25" y="265" width="15" height="5"></rect>
+<rect class="land" x="228.75" y="270" width="20" height="5"></rect>
+<rect class="land" x="226.25" y="275" width="25" height="5"></rect>
+<rect class="land2" x="236.25" y="280" width="5" height="5"></rect>
+<rect class="land" x="111.25" y="255" width="5" height="5"></rect>
+<rect class="land" x="108.75" y="260" width="10" height="5"></rect>
+<rect class="land" x="106.25" y="265" width="15" height="5"></rect>
+<rect class="land" x="103.75" y="270" width="20" height="5"></rect>
+<rect class="land" x="101.25" y="275" width="25" height="5"></rect>
+<rect class="land2" x="111.25" y="280" width="5" height="5"></rect>
+<rect class="land" x="263.75" y="255" width="5" height="5"></rect>
+<rect class="land" x="261.25" y="260" width="10" height="5"></rect>
+<rect class="land" x="258.75" y="265" width="15" height="5"></rect>
+<rect class="land" x="256.25" y="270" width="20" height="5"></rect>
+<rect class="land" x="253.75" y="275" width="25" height="5"></rect>
+<rect class="land2" x="263.75" y="280" width="5" height="5"></rect>
+<rect class="land" x="152.5" y="280" width="5" height="5"></rect>
+<rect class="land" x="150" y="285" width="10" height="5"></rect>
+<rect class="land" x="147.5" y="290" width="15" height="5"></rect>
+<rect class="land" x="145" y="295" width="20" height="5"></rect>
+<rect class="land" x="142.5" y="300" width="25" height="5"></rect>
+<rect class="land2" x="152.5" y="305" width="5" height="5"></rect>
+<rect class="land" x="222.5" y="280" width="5" height="5"></rect>
+<rect class="land" x="220" y="285" width="10" height="5"></rect>
+<rect class="land" x="217.5" y="290" width="15" height="5"></rect>
+<rect class="land" x="215" y="295" width="20" height="5"></rect>
+<rect class="land" x="212.5" y="300" width="25" height="5"></rect>
+<rect class="land2" x="222.5" y="305" width="5" height="5"></rect>
+<rect class="land" x="125" y="280" width="5" height="5"></rect>
+<rect class="land" x="122.5" y="285" width="10" height="5"></rect>
+<rect class="land" x="120" y="290" width="15" height="5"></rect>
+<rect class="land" x="117.5" y="295" width="20" height="5"></rect>
+<rect class="land" x="115" y="300" width="25" height="5"></rect>
+<rect class="land2" x="125" y="305" width="5" height="5"></rect>
+<rect class="land" x="250" y="280" width="5" height="5"></rect>
+<rect class="land" x="247.5" y="285" width="10" height="5"></rect>
+<rect class="land" x="245" y="290" width="15" height="5"></rect>
+<rect class="land" x="242.5" y="295" width="20" height="5"></rect>
+<rect class="land" x="240" y="300" width="25" height="5"></rect>
+<rect class="land2" x="250" y="305" width="5" height="5"></rect>
+<rect class="land" x="97.5" y="280" width="5" height="5"></rect>
+<rect class="land" x="95" y="285" width="10" height="5"></rect>
+<rect class="land" x="92.5" y="290" width="15" height="5"></rect>
+<rect class="land" x="90" y="295" width="20" height="5"></rect>
+<rect class="land" x="87.5" y="300" width="25" height="5"></rect>
+<rect class="land2" x="97.5" y="305" width="5" height="5"></rect>
+<rect class="land" x="277.5" y="280" width="5" height="5"></rect>
+<rect class="land" x="275" y="285" width="10" height="5"></rect>
+<rect class="land" x="272.5" y="290" width="15" height="5"></rect>
+<rect class="land" x="270" y="295" width="20" height="5"></rect>
+<rect class="land" x="267.5" y="300" width="25" height="5"></rect>
+<rect class="land2" x="277.5" y="305" width="5" height="5"></rect>
+<rect class="land" x="138.75" y="305" width="5" height="5"></rect>
+<rect class="land" x="136.25" y="310" width="10" height="5"></rect>
+<rect class="land" x="133.75" y="315" width="15" height="5"></rect>
+<rect class="land" x="131.25" y="320" width="20" height="5"></rect>
+<rect class="land" x="128.75" y="325" width="25" height="5"></rect>
+<rect class="land2" x="138.75" y="330" width="5" height="5"></rect>
+<rect class="land" x="236.25" y="305" width="5" height="5"></rect>
+<rect class="land" x="233.75" y="310" width="10" height="5"></rect>
+<rect class="land" x="231.25" y="315" width="15" height="5"></rect>
+<rect class="land" x="228.75" y="320" width="20" height="5"></rect>
+<rect class="land" x="226.25" y="325" width="25" height="5"></rect>
+<rect class="land2" x="236.25" y="330" width="5" height="5"></rect>
+<rect class="land" x="111.25" y="305" width="5" height="5"></rect>
+<rect class="land" x="108.75" y="310" width="10" height="5"></rect>
+<rect class="land" x="106.25" y="315" width="15" height="5"></rect>
+<rect class="land" x="103.75" y="320" width="20" height="5"></rect>
+<rect class="land" x="101.25" y="325" width="25" height="5"></rect>
+<rect class="land2" x="111.25" y="330" width="5" height="5"></rect>
+<rect class="land" x="263.75" y="305" width="5" height="5"></rect>
+<rect class="land" x="261.25" y="310" width="10" height="5"></rect>
+<rect class="land" x="258.75" y="315" width="15" height="5"></rect>
+<rect class="land" x="256.25" y="320" width="20" height="5"></rect>
+<rect class="land" x="253.75" y="325" width="25" height="5"></rect>
+<rect class="land2" x="263.75" y="330" width="5" height="5"></rect>
+<rect class="land2" x="105" y="435" width="25" height="5"></rect>
+<rect class="land2" x="100" y="440" width="35" height="5"></rect>
+<rect class="land" x="102.5" y="445" width="30" height="15"></rect>
+<rect class="land2" x="115" y="450" width="5" height="10"></rect>
+<rect class="land2" x="145" y="435" width="25" height="5"></rect>
+<rect class="land2" x="140" y="440" width="35" height="5"></rect>
+<rect class="land" x="142.5" y="445" width="30" height="15"></rect>
+<rect class="land2" x="155" y="450" width="5" height="10"></rect>
+<rect class="land2" x="105" y="195" width="25" height="5"></rect>
+<rect class="land2" x="100" y="200" width="35" height="5"></rect>
+<rect class="land" x="102.5" y="205" width="30" height="15"></rect>
+<rect class="land2" x="115" y="210" width="5" height="10"></rect>
+<rect class="land2" x="145" y="195" width="25" height="5"></rect>
+<rect class="land2" x="140" y="200" width="35" height="5"></rect>
+<rect class="land" x="142.5" y="205" width="30" height="15"></rect>
+<rect class="land2" x="155" y="210" width="5" height="10"></rect>
+<rect class="land2" x="150" y="90" width="80" height="5"></rect>
+<rect class="land2" x="145" y="95" width="90" height="5"></rect>
+<rect class="land" x="147.5" y="100" width="85" height="30"></rect>
+<rect class="land2" x="155" y="105" width="7.5" height="25"></rect>
+<rect class="land2" x="217.5" y="105" width="7.5" height="25"></rect>
+<rect class="trail" x="177.5" y="110" width="25" height="20"></rect>
+<rect class="trouble" x="65" y="465" width="10" height="5"><title>Route 22: a dead end west of Viridian City</title></rect>
+<rect class="trouble" x="80" y="465" width="10" height="5"><title>Route 22: a dead end west of Viridian City</title></rect>
+<rect class="trouble" x="95" y="465" width="10" height="5"><title>Route 22: a dead end west of Viridian City</title></rect>
+<rect class="trouble" x="110" y="465" width="10" height="5"><title>Route 22: a dead end west of Viridian City</title></rect>
+<rect class="trouble" x="125" y="465" width="10" height="5"><title>Route 22: a dead end west of Viridian City</title></rect>
+<rect class="trouble" x="140" y="465" width="10" height="5"><title>Route 22: a dead end west of Viridian City</title></rect>
+<rect class="trouble" x="155" y="465" width="10" height="5"><title>Route 22: a dead end west of Viridian City</title></rect>
+<rect class="trouble" x="170" y="465" width="10" height="5"><title>Route 22: a dead end west of Viridian City</title></rect>
+<rect class="trouble" x="55" y="460" width="5" height="15"></rect>
+<text class="ink" x="55" y="487" font-size="13" font-weight="bold">Route 22</text>
+<text class="grey" x="55" y="502" font-size="13">dead end</text>
+<rect class="ink" x="145" y="510" width="90" height="30"><title>Oak&#x27;s lab: every game starts here</title></rect>
+<text class="bg" x="190" y="531" text-anchor="middle" font-size="16" font-weight="bold">START</text>
+<text class="ink" x="247.5" y="530" font-size="14">Oak&#x27;s lab, Pallet Town</text>
+<rect class="land2" x="65" y="515" width="25" height="5"></rect>
+<rect class="land2" x="60" y="520" width="35" height="5"></rect>
+<rect class="land" x="62.5" y="525" width="30" height="15"></rect>
+<rect class="land2" x="75" y="530" width="5" height="10"></rect>
+<rect class="land2" x="105" y="515" width="25" height="5"></rect>
+<rect class="land2" x="100" y="520" width="35" height="5"></rect>
+<rect class="land" x="102.5" y="525" width="30" height="15"></rect>
+<rect class="land2" x="115" y="530" width="5" height="10"></rect>
+<text class="grey" x="220" y="492" font-size="13">Route 1</text>
+<rect class="ink" x="207.5" y="430" width="5" height="30"></rect>
+<rect class="progedge" x="212.5" y="430" width="25" height="20"><title>checklist item 1</title></rect>
+<rect class="progress" x="214.167" y="431.667" width="21.667" height="16.667"><title>checklist item 1</title></rect>
+<text class="onflag" x="225" y="445.04" text-anchor="middle" font-size="14" font-weight="bold">1</text>
+<text class="ink" x="247.5" y="445" font-size="14">Reach Viridian City</text>
+<rect class="ink" x="207.5" y="385" width="5" height="30"></rect>
+<rect class="progedge" x="212.5" y="385" width="25" height="20"><title>checklist item 2</title></rect>
+<rect class="progress" x="214.167" y="386.667" width="21.667" height="16.667"><title>checklist item 2</title></rect>
+<text class="onflag" x="225" y="400.04" text-anchor="middle" font-size="14" font-weight="bold">2</text>
+<text class="ink" x="247.5" y="400" font-size="14">Reach Route 2</text>
+<rect class="ink" x="207.5" y="340" width="5" height="30"></rect>
+<rect class="progedge" x="212.5" y="340" width="25" height="20"><title>checklist item 3</title></rect>
+<rect class="progress" x="214.167" y="341.667" width="21.667" height="16.667"><title>checklist item 3</title></rect>
+<text class="onflag" x="225" y="355.04" text-anchor="middle" font-size="14" font-weight="bold">3</text>
+<text class="ink" x="247.5" y="355" font-size="14">Get into Viridian Forest</text>
+<rect class="ink" x="207.5" y="190" width="5" height="30"></rect>
+<rect class="progedge" x="212.5" y="190" width="25" height="20"><title>checklist item 4</title></rect>
+<rect class="progress" x="214.167" y="191.667" width="21.667" height="16.667"><title>checklist item 4</title></rect>
+<text class="onflag" x="225" y="205.04" text-anchor="middle" font-size="14" font-weight="bold">4</text>
+<text class="ink" x="247.5" y="205" font-size="14">Reach Pewter City</text>
+<rect class="ink" x="207.5" y="135" width="5" height="30"></rect>
+<rect class="progedge" x="212.5" y="135" width="25" height="20"><title>checklist item 5</title></rect>
+<rect class="progress" x="214.167" y="136.667" width="21.667" height="16.667"><title>checklist item 5</title></rect>
+<text class="onflag" x="225" y="150.04" text-anchor="middle" font-size="14" font-weight="bold">5</text>
+<text class="ink" x="247.5" y="150" font-size="14">Walk into the gym</text>
+<rect class="ink" x="207.5" y="60" width="5" height="30"></rect>
+<rect class="progedge" x="212.5" y="60" width="25" height="20"><title>checklist item 6</title></rect>
+<rect class="progress" x="214.167" y="61.667" width="21.667" height="16.667"><title>checklist item 6</title></rect>
+<text class="onflag" x="225" y="75.04" text-anchor="middle" font-size="14" font-weight="bold">6</text>
+<text class="ink" x="247.5" y="75" font-size="14">Beat Brock</text>
+<text class="grey" x="535" y="287" text-anchor="end" font-size="13">flags 4 to 6 were added later</text>
+</svg>
