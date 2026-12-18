@@ -14,6 +14,11 @@ function adjustMediaPadding() {
   const cell = gridCellDimensions();
 
   function setHeightFromRatio(media, ratio) {
+      // The real ratio is known now: drop a fallback height set before the media had loaded.
+      if (media.dataset.fallbackHeight) {
+        media.style.removeProperty("height");
+        delete media.dataset.fallbackHeight;
+      }
       const rect = media.getBoundingClientRect();
       const realHeight = rect.width / ratio;
       const diff = cell.height - (realHeight % cell.height);
@@ -24,6 +29,7 @@ function adjustMediaPadding() {
       const rect = media.getBoundingClientRect();
       const height = Math.round((rect.width / 2) / cell.height) * cell.height;
       media.style.setProperty("height", `${height}px`);
+      media.dataset.fallbackHeight = "1";
   }
 
   function onMediaLoaded(media) {
@@ -46,7 +52,7 @@ function adjustMediaPadding() {
   }
 
   const medias = document.querySelectorAll("img, video");
-  for (media of medias) {
+  for (const media of medias) {
     switch (media.tagName) {
       case "IMG":
         if (media.complete) {
