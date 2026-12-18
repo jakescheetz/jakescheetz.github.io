@@ -16,6 +16,8 @@ Markdown is rendered by [pandoc](https://pandoc.org/) through `build.py` (Python
 ```
 
 Put figures and a `references.bib` next to the post's `index.md` and reference them relatively.
+An SVG figure can carry its own dark palette (a `prefers-color-scheme` media query inside the file); `filters/lazy-svg.lua` gives every Markdown image ending in `.svg` `loading="lazy"`, on every page, because Safari draws an SVG that loads before the stylesheets in its light palette even on a dark page.
+An image that sets `loading` itself keeps it, and images written as raw HTML are not touched.
 Citations (`@key`, `[@key, sec. 2]`) link straight to the paper's `url` (or `doi`) from the `.bib` entry.
 To color an ASCII chart, write it as a raw `<pre>` and wrap series markers in `<span class="chart-proxy">` / `<span class="chart-true">` (see the reward-model post).
 An ASCII diagram inside a `<figure>` shrinks to fit a narrow screen (`assets/site.js`), down to an 8px font; keep diagrams to about 65 columns so they stay readable on a phone.
@@ -75,7 +77,7 @@ What the figures have in common:
 | `content/ml-basics/`  | ML basics course: intro page plus one directory per unit       |
 | `site.yaml`           | Site-wide metadata (author, site title, language)              |
 | `templates/page.html` | Pandoc HTML template for every page; holds the pixel-cloud avatar |
-| `filters/`            | `cite-links.lua` points citations at the paper; `math.lua` keeps punctuation with inline math and lets wide equations scroll |
+| `filters/`            | `cite-links.lua` points citations at the paper; `math.lua` keeps punctuation with inline math and lets wide equations scroll; `lazy-svg.lua` lazy-loads SVG images |
 | `assets/`             | Upstream theme (`reset.css`, `index.css`, `index.js`), `site.*` and `learn.*` additions, favicons |
 
 `./build.py` writes the production site to `_site/`.

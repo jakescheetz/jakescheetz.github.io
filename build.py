@@ -117,7 +117,7 @@ def load_page(src):
     label = src.relative_to(ROOT).as_posix()
     raw = pandoc(
         [src.name, "--to=html5", "--math-method=mathml", f"--lua-filter={FILTERS / 'math.lua'}",
-         f"--template={TEMPLATES / 'meta.json'}"],
+         f"--lua-filter={FILTERS / 'lazy-svg.lua'}", f"--template={TEMPLATES / 'meta.json'}"],
         src.parent, label,
     )
     page = Page(src, json.loads(raw))
@@ -251,6 +251,7 @@ def render(page, out, site, today, dev):
         "--standalone",
         "--math-method=mathml",
         f"--lua-filter={FILTERS / 'math.lua'}",
+        f"--lua-filter={FILTERS / 'lazy-svg.lua'}",
         f"--template={TEMPLATES / 'page.html'}",
         f"--metadata-file={SITE_META}",
         f"--output={out / page.rel_out}",
