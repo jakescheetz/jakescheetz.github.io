@@ -4,7 +4,6 @@ subtitle: How much the output moves when you nudge an input, and which way is up
 tags: ["calculus"]
 unit: 2
 section: Math
-minutes: 50
 scripts: [widgets.js]
 quiz:
   - kind: term

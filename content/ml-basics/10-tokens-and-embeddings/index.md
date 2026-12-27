@@ -4,7 +4,6 @@ subtitle: How text turns into integers, and each integer into a vector.
 tags: ["tokenization"]
 unit: 10
 section: Language models
-minutes: 60
 scripts: [widgets.js]
 quiz:
   - kind: term

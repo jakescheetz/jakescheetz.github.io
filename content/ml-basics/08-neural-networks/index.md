@@ -4,7 +4,6 @@ subtitle: Weighted sums with a bend between them, and the chain rule run backwar
 tags: ["backprop", "chain rule"]
 unit: 8
 section: Deep learning
-minutes: 75
 scripts: [widgets.js]
 quiz:
   - kind: term

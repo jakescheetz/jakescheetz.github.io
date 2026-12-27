@@ -4,7 +4,6 @@ subtitle: Attention and a small network, added onto every token's vector, stacke
 tags: ["residual stream"]
 unit: 13
 section: Language models
-minutes: 70
 scripts: [widgets.js]
 quiz:
   - kind: term

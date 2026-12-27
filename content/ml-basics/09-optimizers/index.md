@@ -4,7 +4,6 @@ subtitle: Momentum, Adam, weight decay and learning-rate schedules, each a small
 tags: ["Adam", "schedules"]
 unit: 9
 section: Deep learning
-minutes: 50
 scripts: [widgets.js]
 quiz:
   - kind: term

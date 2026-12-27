@@ -4,7 +4,6 @@ subtitle: Why pushing a reward model's score up eventually makes the answers wor
 tags: ["Goodhart"]
 unit: 17
 section: Alignment
-minutes: 50
 scripts: [widgets.js]
 quiz:
   - kind: term

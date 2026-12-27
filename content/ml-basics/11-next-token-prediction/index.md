@@ -4,7 +4,6 @@ subtitle: How a model turns scores into probabilities, and how training grades t
 tags: ["softmax", "cross-entropy"]
 unit: 11
 section: Language models
-minutes: 50
 scripts: [widgets.js]
 quiz:
   - kind: term

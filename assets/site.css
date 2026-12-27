@@ -267,6 +267,11 @@ sup.cite-num a:hover {
 .header tr td.post-tags {
   text-align: left;
 }
+/* A header fact that spans the three right-hand columns (course Author, unit "Part of")
+   reads from the left like the Tags row, not right-aligned as the theme's last cell. */
+.header tr td.span-left {
+  text-align: left;
+}
 
 /* "Posts" heading on the home page, with the RSS feed link at the right. */
 h2.with-feed {

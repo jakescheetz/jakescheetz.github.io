@@ -4,7 +4,6 @@ subtitle: Count what the model gets right and wrong, then decide which mistakes 
 tags: ["evals", "metrics"]
 unit: 7
 section: Classical ML
-minutes: 55
 scripts: [widgets.js]
 quiz:
   - kind: term

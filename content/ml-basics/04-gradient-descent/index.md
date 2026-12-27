@@ -4,7 +4,6 @@ subtitle: Score how wrong the model is with one number, then walk downhill.
 tags: ["loss", "optimization"]
 unit: 4
 section: Classical ML
-minutes: 60
 scripts: [widgets.js]
 quiz:
   - kind: term

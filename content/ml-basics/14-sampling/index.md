@@ -4,7 +4,6 @@ subtitle: How a list of next-token probabilities becomes text, and the settings 
 tags: ["temperature"]
 unit: 14
 section: Language models
-minutes: 45
 scripts: [widgets.js]
 quiz:
   - kind: term

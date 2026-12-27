@@ -4,7 +4,6 @@ subtitle: Distributions, averages, conditional probability, and why models work 
 tags: ["distributions", "log-probs"]
 unit: 3
 section: Math
-minutes: 55
 scripts: [widgets.js]
 quiz:
   - kind: term

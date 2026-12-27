@@ -61,7 +61,7 @@ $if(post-tags)$
 $endif$
 $elseif(unit)$
   <tr>
-    <td colspan="2" rowspan="2" class="width-auto">
+    <td colspan="2" class="width-auto">
       <h1 class="title">$title$</h1>
       <span class="subtitle">$subtitle$</span>
     </td>
@@ -69,12 +69,8 @@ $elseif(unit)$
     <td class="width-min">$unit-number$ / $unit-count$</td>
   </tr>
   <tr>
-    <th>Time</th>
-    <td class="width-min">$unit-minutes$</td>
-  </tr>
-  <tr>
-    <th class="width-min">Part of</th>
-    <td class="width-auto" colspan="3"><a href="$route-url$">$route-title$</a> · $section-name$</td>
+    <th class="width-min nowrap">Part of</th>
+    <td class="width-auto span-left" colspan="3"><a href="$route-url$">$route-title$</a> · $section-name$</td>
   </tr>
 $elseif(learn-index)$
   <tr>
@@ -86,14 +82,12 @@ $elseif(learn-index)$
     <td class="width-min">$unit-count$</td>
   </tr>
   <tr>
-    <th>Time</th>
-    <td class="width-min">$route-time$</td>
+    <th>Sections</th>
+    <td class="width-min">$section-count$</td>
   </tr>
   <tr>
     <th class="width-min">Author</th>
-    <td class="width-auto"><a href="$root$"><cite>$author$</cite></a></td>
-    <th class="width-min">Sections</th>
-    <td>$section-count$</td>
+    <td class="width-auto span-left" colspan="3"><a href="$root$"><cite>$author$</cite></a></td>
   </tr>
 $else$
   <tr>

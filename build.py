@@ -78,9 +78,6 @@ class Page:
     def unit_number(self):
         return int(self.meta["unit"])
 
-    @property
-    def minutes(self):
-        return int(self.meta["minutes"])
 
 
 def pandoc(args, cwd, label):
@@ -139,7 +136,6 @@ def load_page(src):
             if not page.meta.get(field):
                 raise BuildError(f"{label}: unit front matter needs `{field}`")
         require_int(page.meta, "unit", label)
-        require_int(page.meta, "minutes", label)
         check_quiz(page.meta, label)
     return page
 
@@ -213,11 +209,6 @@ def reading_time(src):
     return f"{minutes} min"
 
 
-def total_time(units):
-    hours = sum(u.minutes for u in units) / 60
-    return f"about {max(1, round(hours))} h"
-
-
 def plain_text(rendered):
     return html.unescape(re.sub(r"<[^>]+>", "", rendered)).strip()
 
@@ -279,7 +270,7 @@ def unit_index(sections):
 
 
 def learn_summary(route, sections, units):
-    """Home page block: the course's `home-title` as a linked heading, then its subtitle and size."""
+    """Home page block: the course's `home-title` as a linked heading, then its subtitle and unit count."""
     if route is None or not units:
         return ""
     title = route.meta.get("home-title") or route.meta.get("title", "Learn")
@@ -288,7 +279,7 @@ def learn_summary(route, sections, units):
     anchor = re.sub(r"[^a-z0-9]+", "-", plain_text(title).lower()).strip("-")
     return (
         f'<h2 id="{anchor}"><a href="{html.escape(route.url)}">{title} →</a></h2>\n'
-        f"<p>{lead}{len(units)} units in {len(sections)} sections, {total_time(units)}.</p>"
+        f"<p>{lead}{len(units)} units in {len(sections)} sections.</p>"
     )
 
 
@@ -371,7 +362,6 @@ def render(page, out, site, today, dev):
             "unit-index": unit_index(site["sections"]),
             "unit-count": str(len(units)),
             "section-count": str(len(site["sections"])),
-            "route-time": total_time(units) if units else "-",
             "review-bank": quiz_bank(units),
         })
     if page.is_unit:
@@ -383,7 +373,6 @@ def render(page, out, site, today, dev):
             "unit-number": f"{page.unit_number:02d}",
             "unit-count": f"{len(units):02d}",
             "unit-slug": page.slug,
-            "unit-minutes": f"{page.minutes} min",
             "section-name": page.meta["section"],
             "route-url": "../",
             "route-title": route.meta.get("title", "Learn") if route else "Learn",

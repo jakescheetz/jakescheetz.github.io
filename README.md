@@ -37,7 +37,7 @@ In the feed copy, scripts are dropped, relative links point at the live site, th
 
 `content/ml-basics/` is the "ML basics" course at `/ml-basics/`.
 `content/ml-basics/index.md` is its intro page and declares the `sections` (name and color); the build appends the grouped unit list and a review quiz.
-Each unit is `content/ml-basics/NN-slug/index.md` with `unit: N` (order, unique), `section:` (one of the declared names; a section's units must be consecutive), `minutes: M` (shown on the unit's page), `tags: [...]` (one or two concepts, shown in the course list in the section's color), optionally `scripts: [widgets.js]` for its interactive figures, and a `quiz:` bank.
+Each unit is `content/ml-basics/NN-slug/index.md` with `unit: N` (order, unique), `section:` (one of the declared names; a section's units must be consecutive), `tags: [...]` (one or two concepts, shown in the course list in the section's color), optionally `scripts: [widgets.js]` for its interactive figures, and a `quiz:` bank.
 Units get previous/next links.
 
 A quiz bank is a list of questions, each with `kind` (`term` or `apply`), `q`, `answer`, a list of `wrong` options and a `why`; use single-quoted YAML strings and `$…$` for math.

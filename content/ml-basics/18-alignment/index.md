@@ -4,7 +4,6 @@ subtitle: Getting a model to pursue what people meant, and how people check whet
 tags: ["oversight"]
 unit: 18
 section: Alignment
-minutes: 65
 scripts: [widgets.js]
 quiz:
   - kind: term

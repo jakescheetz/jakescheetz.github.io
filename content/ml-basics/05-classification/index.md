@@ -4,7 +4,6 @@ subtitle: Turn a score into a probability, then train it with log loss.
 tags: ["log loss"]
 unit: 5
 section: Classical ML
-minutes: 60
 scripts: [widgets.js]
 quiz:
   - kind: term
