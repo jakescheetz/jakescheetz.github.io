@@ -78,15 +78,13 @@ Every model in the rest of this course is built this way.
 
 ## The residual stream
 
-Start with the input.
-Each token $x_i$ becomes a vector $h$ with $d$ numbers in it.
+Start with the input: each token $x_i$ becomes a vector $h$ with $d$ numbers in it.
 That vector is the token's row of the embedding table $E$ from unit 10, plus a vector for its position (more on that below).
 For GPT-2 small, $d = 768$.
 
 Now picture each token's vector as a lane running straight up through the model.
 Each block reads the vector in a lane, computes something, and adds the result back into the same lane.
-A block never replaces the vector.
-It only adds to it.
+A block never replaces the vector but only adds to it.
 This lane is called the *residual stream*, and each addition is called a *residual connection*.
 
 Here it is as a formula, where $f$ stands for whatever one part of a block computes:
@@ -99,8 +97,7 @@ $$
 Read the arrow as "replace with": the new $h$ is the old $h$ plus $f(h)$, the sublayer's output computed from the old $h$.
 :::
 
-A block has two parts, called *sublayers*.
-The attention sublayer adds a vector $a$, and the MLP sublayer adds a vector $m$.
+A block has two parts, called *sublayers*: the attention sublayer adds a vector $a$, and the MLP sublayer adds a vector $m$.
 So after $N$ blocks, the vector at the top is a plain sum:
 
 $$
@@ -115,8 +112,7 @@ $h_0$ is the embedding the lane started with, $a_j$ is what block $j$'s attentio
 > The stream works like a shared notepad.
 > Every sublayer reads the whole notepad and writes a note at the bottom, and nobody erases anything.
 
-Follow one token's lane through two blocks.
-The vector here has only 4 numbers, and I made the numbers up so the sums are easy to check.
+Follow one token's lane through two blocks, using a vector with only 4 numbers that I made up so the sums are easy to check.
 
 <figure class="widget demo" id="demo-residual"></figure>
 
@@ -127,17 +123,13 @@ The widget below does the same thing with a real (tiny) transformer, for four to
 </figure>
 
 Look for two things in the widget.
-First, only the attention rows draw lines between columns.
-Attention is the only part that moves information from one position to another.
-The MLP rows work on each column alone.
-Second, every row is the row below plus a colored piece.
-So the bottom row's numbers are still in there at the top.
+First, only the attention rows draw lines between columns, because attention is the only part that moves information from one position to another, and the MLP rows work on each column alone.
+Second, every row is the row below plus a colored piece, so the bottom row's numbers are still in there at the top.
 
 The additions also help training.
 In unit 8, [backprop](../08-neural-networks/#backpropagation) multiplied gradients through every layer on the way down.
 With $h + f(h)$, the derivative of the output with respect to $h$ is the identity (the derivative of $h$ itself) plus the derivative of $f$.
-The identity part gives the gradient a direct path back to the embeddings, however many blocks sit on top.
-It's a big part of why stacks as deep as GPT-3's 96 blocks still train.
+The identity part gives the gradient a direct path back to the embeddings, however many blocks sit on top, and it's a big part of why stacks as deep as GPT-3's 96 blocks still train.
 
 ::: eli5
 Each token's vector runs straight up through the model, and every part of the model adds to it instead of replacing it.
@@ -148,8 +140,7 @@ Because nothing that came in is thrown away, training has a direct path back dow
 ## Inside one block
 
 A block runs its two sublayers one after the other.
-First comes attention, which mixes information across positions.
-Then comes an *MLP*, the small network from [unit 8](../08-neural-networks/#layers-and-why-the-bend-matters), which works on each position by itself.
+First comes attention, which mixes information across positions, and then an *MLP*, the small network from [unit 8](../08-neural-networks/#layers-and-why-the-bend-matters), which works on each position by itself.
 Each sublayer reads a normalized copy of the stream and adds its output back:
 
 $$
@@ -172,59 +163,45 @@ In the first, $f$ is attention applied to $\mathrm{LN}(h)$; in the second, $f$ i
 <figcaption>One pre-norm block. The straight line along the top is the residual stream. Each sublayer branches off it, and its result is added back in.</figcaption>
 </figure>
 
-$\mathrm{LN}$ is *layer norm*.
-It works on one token's vector at a time, in three moves.
-Subtract the [mean](../03-probability/#expectation-spread-and-sampling) of the vector's $d$ entries.
-Divide by their standard deviation.
-Then multiply entry by entry by a learned vector $\gamma$ (gamma) and add a learned vector $\beta$ (beta).
+$\mathrm{LN}$ is *layer norm*, which works on one token's vector at a time in three moves.
+Subtract the [mean](../03-probability/#expectation-spread-and-sampling) of the vector's $d$ entries, divide by their standard deviation, then multiply entry by entry by a learned vector $\gamma$ (gamma) and add a learned vector $\beta$ (beta).
 
-Take the vector $(2, 4, 4, 10)$.
-Its mean is 5 and its standard deviation is 3, so the first two moves give $(-1, -0.33, -0.33, 1.67)$.
+Take the vector $(2, 4, 4, 10)$: its mean is 5 and its standard deviation is 3, so the first two moves give $(-1, -0.33, -0.33, 1.67)$.
 
-The reason is scale.
-The stream tends to get longer as blocks keep adding to it.
+The reason is scale: the stream tends to get longer as blocks keep adding to it.
 Layer norm hands each sublayer an input at the same scale, no matter how long the stream has gotten.
 
 <figure class="widget demo" id="demo-layernorm"></figure>
 
 Putting layer norm at the input of each sublayer is called *pre-norm*.
-The original 2017 transformer normalized after the addition instead, $\mathrm{LN}(h + f(h))$.
-That puts a normalization on the main path.
-GPT-2 moved it to the sublayer inputs, and most models since do the same.
-So the stream itself only ever gets additions.
+The original 2017 transformer normalized after the addition instead, $\mathrm{LN}(h + f(h))$, which puts a normalization on the main path.
+GPT-2 moved it to the sublayer inputs, and most models since do the same, so the stream itself only ever gets additions.
 
 $\mathrm{Attn}$ is unit 12's [attention](../12-attention/#queries-keys-and-values), with one more matrix at the end.
-Each head produces a vector of size $d_k$.
-The heads' outputs are placed side by side, and an output matrix $W_O$ ($d \times d$) maps the result back to width $d$.
-Now it can be added to the stream.
+Each head produces a vector of size $d_k$, and the heads' outputs are placed side by side.
+An output matrix $W_O$ ($d \times d$) then maps the result back to width $d$, so it can be added to the stream.
 
-$\mathrm{MLP}$ has two layers.
-A matrix widens the vector from $d$ to $4d$, a nonlinearity bends it, and a second matrix brings it back to $d$.
+$\mathrm{MLP}$ has two layers: a matrix widens the vector from $d$ to $4d$, a nonlinearity bends it, and a second matrix brings it back to $d$.
 GPT-2 uses GELU, a smoothed version of ReLU, as the nonlinearity.
 
-Per block, attention has about $4d^2$ weights and the MLP about $8d^2$.
-So two thirds of a block's weights sit in its MLP.
+Per block, attention has about $4d^2$ weights and the MLP about $8d^2$, so two thirds of a block's weights sit in its MLP.
 
 ::: eli5
-Each block does two things in order.
-Attention lets each token pull in information from earlier ones, then a small network called an MLP works on each token alone.
+Each block does two things in order: attention lets each token pull in information from earlier ones, then a small network called an MLP works on each token alone.
 Before each step, layer norm rescales the vector to a steady size, so neither step gets thrown off as the stream grows.
 :::
 
 ## Telling positions apart
 
 Attention by itself has no idea what order the tokens are in.
-The scores are dot products between vectors, and the output is a weighted sum.
-Neither one looks at where a vector sits in the sequence.
+The scores are dot products between vectors and the output is a weighted sum, and neither one looks at where a vector sits in the sequence.
 
-Take "dog bites man ." and "man bites dog .".
-At the final ".", the first attention layer sees the same four vectors in both sentences, just in a different order.
+In "dog bites man ." and "man bites dog .", the first attention layer sees the same four vectors at the final "." in both sentences, only in a different order.
 Without position information its output there is identical, even though the two sentences mean different things.
-(The causal mask does let later layers recover some order, because each position sees a different number of tokens. Models don't leave it to that.)
+(The causal mask does let later layers recover some order, because each position sees a different number of tokens, but models don't leave it to that.)
 
 GPT-2's fix is a second learned table $P$ with one row per position: 1024 rows of width $d$.
-The input to the first block is $h_0 = E_{x_i} + P_i$.
-That's row $x_i$ of $E$ (the token's embedding, as in unit 10) plus row $i$ of $P$ (the *position embedding*).
+The input to the first block is $h_0 = E_{x_i} + P_i$, which is row $x_i$ of $E$ (the token's embedding, as in unit 10) plus row $i$ of $P$ (the *position embedding*).
 Training shapes $P$ the same way it shapes $E$.
 
 The demo runs one attention step at the "." for both sentences, first without $P$ and then with it.
@@ -232,8 +209,7 @@ Every vector has 2 made-up numbers, and the attention is the plainest kind: each
 
 <figure class="widget demo" id="demo-position"></figure>
 
-Many newer models, Llama among them, skip the position table.
-They rotate each query and key vector by an angle that depends on its position, inside every attention layer.
+Many newer models, Llama among them, skip the position table and instead rotate each query and key vector by an angle that depends on its position, inside every attention layer.
 The rotation is set up so that $q \cdot k$ depends on how far apart the two tokens are, and their absolute positions drop out.
 Either way, someone has to put position in on purpose.
 
@@ -244,8 +220,7 @@ GPT-2 fixes this by adding a learned vector for each position to each token's ve
 
 ## From the top of the stream to a prediction
 
-After the last block comes one more layer norm.
-Then the *unembedding matrix* $W_U$ ($V \times d$) from unit 11 turns each position's vector into $V$ logits, one per vocabulary token:
+After the last block comes one more layer norm, and then the *unembedding matrix* $W_U$ ($V \times d$) from unit 11 turns each position's vector into $V$ logits, one per vocabulary token:
 
 $$
 z = W_U \, \mathrm{LN}(h_{\text{top}})
@@ -258,8 +233,7 @@ $h_{\text{top}}$ is one position's vector after the last block, $\mathrm{LN}$ is
 GPT-2 reuses the embedding table here, $W_U = E$, so this step adds no new parameters.
 A [softmax](../11-next-token-prediction/#softmax-turns-scores-into-probabilities) turns the logits into probabilities for the next token, as in unit 11.
 
-Every position gets its own logits.
-Position $i$ predicts token $x_{i+1}$.
+Every position gets its own logits, and position $i$ predicts token $x_{i+1}$.
 Because of the causal mask in every attention layer, nothing at position $i$ has seen $x_{i+1}$ or anything after it.
 So one forward pass over $n$ tokens gives $n$ predictions, and none of them saw its answer.
 The training loss averages the [cross-entropy](../11-next-token-prediction/#the-loss-log-of-the-right-answers-probability) over all of them.
@@ -344,16 +318,13 @@ GPT-2 small, one block: 7087872
 GPT-2 small, total: 124439808
 ```
 
-Every step keeps the shape at (4, 8), one row per token.
-That's what lets blocks stack.
+Every step keeps the shape at (4, 8), one row per token, which is what lets blocks stack.
 
 The count $12d^2 + 13d$ has three pieces.
-The four $d \times d$ attention matrices give $4d^2$.
-The two MLP matrices give $8d^2$ together.
+The four $d \times d$ attention matrices give $4d^2$, and the two MLP matrices give $8d^2$ together.
 The last $13d$ covers the biases and layer norm vectors: four attention biases of size $d$, the MLP's biases of size $4d$ and $d$, and two layer norms with a $\gamma$ and a $\beta$ each.
 
-At GPT-2 small's sizes the total is 124,439,808 parameters, the commonly quoted "124M".
-Only about 39 million of those are the embedding table.
+At GPT-2 small's sizes the total is 124,439,808 parameters, the commonly quoted "124M", and only about 39 million of those are the embedding table.
 
 ::: real-world
 - **Chat models.** The GPT models, Claude, Gemini and Llama are all stacks of transformer blocks. They differ in size, in training data, and in details such as how they encode position.
@@ -363,8 +334,7 @@ Only about 39 million of those are the embedding table.
 
 ## Recap
 
-Each token's vector is a lane called the residual stream.
-A block reads the lane twice, once with attention and once with an MLP, and adds each result back in.
+Each token's vector is a lane called the residual stream, and a block reads the lane twice, once with attention and once with an MLP, and adds each result back in.
 Layer norm gives each sublayer an input at a steady scale.
 Attention can't see order, so the model adds a position vector to each token at the start.
 At the top, the unembedding matrix turns each position's vector into logits for the next token.

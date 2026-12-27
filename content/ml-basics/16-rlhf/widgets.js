@@ -1,5 +1,5 @@
-// Unit 16: the Bradley–Terry curve, and a reward model fitting four answers from comparisons.
-// One color per thing. In the three Bradley–Terry figures blue is the answer people picked and
+// Unit 16: the Bradley-Terry curve, and a reward model fitting four answers from comparisons.
+// One color per thing. In the three Bradley-Terry figures blue is the answer people picked and
 // the probability the model gave that pick; orange is the other answer and what's left, the push.
 // In the two pipeline figures π0 is blue, the policy being trained is orange, rewards are green
 // and β is purple.
@@ -264,7 +264,7 @@
   });
 })();
 
-// Step-through: Bradley–Terry on the four example answers. The gap between two rewards is read
+// Step-through: Bradley-Terry on the four example answers. The gap between two rewards is read
 // off the sigmoid curve, the same picture as the bt-curve widget below it.
 (function () {
   const R = [["A", 1.5, "correct, with code"], ["B", 0.6, "correct, no example"], ["C", -0.4, "long, hedges, half right"], ["D", -1.7, "wrong"]];
@@ -276,7 +276,7 @@
     label: "Four answers on a reward axis, and the sigmoid curve that turns the gap between two of them into a probability",
     steps: [
       { s: { cmp: 0, other: 0.6, sh: 0, pick: 0, dir: 1 }, cap: "A reward model gives each answer one number. Here A (correct, with code) gets 1.5, B gets 0.6, C gets −0.4 and D (wrong) gets −1.7." },
-      { s: { cmp: 1 }, cap: "Compare A and B. The gap is 1.5 − 0.6 = 0.9. Bradley–Terry puts the gap through the sigmoid, the curve on the right. At 0.9 the curve is 0.71 high, so σ(0.9) = 0.71. The model says people pick A 71% of the time and B the other 29%." },
+      { s: { cmp: 1 }, cap: "Compare A and B. The gap is 1.5 − 0.6 = 0.9. Bradley-Terry puts the gap through the sigmoid, the curve on the right. At 0.9 the curve is 0.71 high, so σ(0.9) = 0.71. The model says people pick A 71% of the time and B the other 29%." },
       { s: { other: -1.7 }, cap: "Compare A and D. The gap is 1.5 − (−1.7) = 3.2, and σ(3.2) = 0.96. A bigger gap means the model is surer of the pick." },
       { s: { sh: 10 }, cap: "Add 10 to every reward. The gap is still 3.2, so the probability is still 0.96. Only the gap matters, so a reward of 0 means nothing on its own." },
       { s: { sh: 0, other: 0.6, pick: 1 }, cap: "Back to A and B. People pick A. The model gave that pick 0.71, so the loss is −log 0.71 = 0.34. The push is what's left, 0.29. It raises A's reward and lowers B's." },

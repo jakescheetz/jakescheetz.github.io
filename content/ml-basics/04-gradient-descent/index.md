@@ -69,8 +69,7 @@ quiz:
 ---
 
 ::: why
-Think about tuning a guitar string.
-You pluck it, hear how far off the note is, turn the peg a little in the direction that helps, and repeat.
+Think about tuning a guitar string: you pluck it, hear how far off the note is, turn the peg a little in the direction that helps, and repeat.
 Training a model works the same way.
 The *loss* is one number for how far off the model is, and *gradient descent* is the rule for which way to turn every knob.
 Every model in the rest of this course, from the network in unit 8 to the reward model in unit 16, is trained by some version of this loop.
@@ -81,14 +80,11 @@ Every model in the rest of this course, from the network in unit 8 to the reward
 Take four points: $(0, 1)$, $(1, 3)$, $(2, 4)$ and $(3, 7)$.
 The job is to draw one straight line that comes close to all of them.
 
-A line is $\hat y = wx + b$.
-Here $w$ is the slope and $b$ is where the line crosses the y-axis.
+A line is $\hat y = wx + b$, where $w$ is the slope and $b$ is where the line crosses the y-axis.
 The symbol $\hat y$ ("y hat") is the line's prediction at $x$.
-The numbers $w$ and $b$ are the model's *parameters*, the knobs that training gets to turn.
-I'll write them together as $\theta = (w, b)$.
+The numbers $w$ and $b$ are the model's *parameters*, the knobs that training gets to turn, and I'll write them together as $\theta = (w, b)$.
 
-No line goes through all four points.
-So the real question is which line misses by the least.
+No line goes through all four points, so the real question is which line misses by the least.
 For each point $(x_i, y_i)$, the *miss* is $\hat y_i - y_i$, the prediction minus the target.
 Square each miss, then average over the $N$ points:
 
@@ -98,25 +94,20 @@ $$
 
 ::: formula
 $\hat y_i$ is the line's prediction at $x_i$, and the sum runs over the points $i = 1$ to $N$.
-The second form just writes the prediction out as $w x_i + b$.
+The second form writes the prediction out as $w x_i + b$.
 :::
 
-This average is called the *mean squared error*.
-The result $L$ is the *loss*: one number for the whole line, and lower is better.
+This average is called the *mean squared error*, and the result $L$ is the *loss*: one number for the line, and lower is better.
 
-Try $w = 2$, $b = 0$.
-The predictions are $0, 2, 4, 6$ and the misses are $-1, -1, 0, -1$.
-The loss is $(1 + 1 + 0 + 1) / 4 = 0.75$.
+Try $w = 2$, $b = 0$: the predictions are $0, 2, 4, 6$, the misses are $-1, -1, 0, -1$, and the loss is $(1 + 1 + 0 + 1) / 4 = 0.75$.
 The best possible line for these points is $w = 1.9$, $b = 0.9$, with loss $0.175$.
-A bad guess like $w = -1$, $b = 3$ slopes the wrong way.
-It misses by $2, -1, -3, -7$ and scores $63 / 4 = 15.75$.
+A bad guess like $w = -1$, $b = 3$ slopes the wrong way, missing by $2, -1, -3, -7$ and scoring $63 / 4 = 15.75$.
 
 <figure class="widget demo" id="demo-loss"></figure>
 
 Squaring does two jobs.
 First, it makes every miss count as positive, so a miss above the line can't cancel one below it.
-Second, it makes big misses cost much more than small ones.
-Missing by 7 costs 49, while missing by 1 costs 1.
+Second, it makes big misses cost much more than small ones: missing by 7 costs 49, while missing by 1 costs 1.
 
 ::: eli5
 The loss is one number for how wrong the model is, and lower is better.
@@ -128,15 +119,12 @@ Training is the search for the parameters that make this number as low as it wil
 
 The loss depends on $w$ and $b$.
 Picture it as a landscape: $w$ runs east to west, $b$ runs north to south, and the height at each spot is $L$.
-Every spot on that landscape is one line through the data.
-Fitting the line means finding the lowest spot.
+Every spot on that landscape is one line through the data, and fitting the line means finding the lowest spot.
 
-With two parameters you could solve for the bottom with algebra.
-A language model has billions of parameters, and no formula gives its lowest spot.
+With two parameters you could solve for the bottom with algebra, but a language model has billions of parameters, and no formula gives its lowest spot.
 So training does what a hiker in fog would do: feel which way the ground slopes and take a small step downhill, over and over.
 
-[Unit 2](../02-gradients/#the-gradient-points-uphill) showed that the gradient $\nabla L$ points in the steepest uphill direction.
-The step goes the opposite way:
+[Unit 2](../02-gradients/#the-gradient-points-uphill) showed that the gradient $\nabla L$ points in the steepest uphill direction, so the step goes the opposite way:
 
 $$
 \theta \leftarrow \theta - \eta \nabla L(\theta)
@@ -147,8 +135,7 @@ $\eta$ (eta) is a small positive number.
 In words: from the current parameters $\theta$, compute the gradient of the loss there, scale it by $\eta$, and subtract it.
 :::
 
-The number $\eta$ is the *learning rate*.
-It sets how far each step goes.
+The number $\eta$ is the *learning rate*, and it sets how far each step goes.
 Repeating this update until the loss stops falling is called *gradient descent*.
 
 For the line fit, write $e_i = w x_i + b - y_i$ for the miss at point $i$.
@@ -163,14 +150,11 @@ The chain rule step: $e_i$ changes by $x_i$ when $w$ moves by 1 and by $1$ when 
 Each partial averages the misses over the $N$ points and doubles them, the 2 coming from the square.
 :::
 
-For $w$, each miss is multiplied by its $x_i$, so points far to the right count for more.
-For $b$, every miss counts the same.
+For $w$, each miss is multiplied by its $x_i$, so points far to the right count for more, while for $b$ every miss counts the same.
 
 Start from the bad guess $w = -1$, $b = 3$, where the misses are $2, -1, -3, -7$.
-Then $\partial L / \partial w = \frac{2}{4}(0 - 1 - 6 - 21) = -14$ and $\partial L / \partial b = \frac{2}{4}(2 - 1 - 3 - 7) = -4.5$.
-Both are negative, so raising either parameter lowers the loss.
-With $\eta = 0.1$ the step gives $w = -1 + 1.4 = 0.4$ and $b = 3 + 0.45 = 3.45$.
-The loss drops from 15.75 to about 3.08.
+Then $\partial L / \partial w = \frac{2}{4}(0 - 1 - 6 - 21) = -14$ and $\partial L / \partial b = \frac{2}{4}(2 - 1 - 3 - 7) = -4.5$, both negative, so raising either parameter lowers the loss.
+With $\eta = 0.1$ the step gives $w = -1 + 1.4 = 0.4$ and $b = 3 + 0.45 = 3.45$, and the loss drops from 15.75 to about 3.08.
 
 <figure class="widget demo" id="demo-step"></figure>
 
@@ -181,24 +165,21 @@ That's how a model with billions of parameters gets trained, since no formula ca
 
 ## The learning rate
 
-You choose $\eta$, and the choice matters a lot.
-A bowl with one parameter shows why.
+You choose $\eta$, and a bowl with one parameter shows why the choice matters a lot.
 Take $L(\theta) = \frac{1}{2}\lambda\theta^2$, a parabola with its bottom at $\theta = 0$.
-The number $\lambda$ is the *curvature*: how quickly the slope grows as you move away from the bottom.
-A big $\lambda$ means steep walls.
+The number $\lambda$ is the *curvature*: how quickly the slope grows as you move away from the bottom, and a big $\lambda$ means steep walls.
 The gradient is $\lambda\theta$, so one step of gradient descent gives
 
 $$
 \theta \leftarrow \theta - \eta\lambda\theta = (1 - \eta\lambda)\,\theta
 $$
 
-Every step multiplies the distance from the bottom by the same factor, $1 - \eta\lambda$.
-That one factor decides everything:
+Every step multiplies the distance from the bottom by the same factor, $1 - \eta\lambda$, and that one factor decides everything:
 
 - If $\eta\lambda$ is small, the factor is just under 1 and progress is slow.
 - At $\eta\lambda = 1$ the factor is 0, and the first step lands exactly on the bottom.
-- Between 1 and 2 the factor is negative. Each step overshoots to the other side, but by less each time.
-- Above 2 the factor is below −1. Every step overshoots by more than the last, and $\theta$ runs off to infinity. People say the training *diverges*.
+- Between 1 and 2 the factor is negative, and each step overshoots to the other side, but by less each time.
+- Above 2 the factor is below −1, so every step overshoots by more than the last and $\theta$ runs off to infinity. People say the training *diverges*.
 
 <figure class="widget demo" id="demo-rate"></figure>
 
@@ -215,36 +196,28 @@ The same four cases as a table:
 
 The line-fit loss is a bowl too, but a stretched one.
 Seen from above, its contour lines are long, thin ellipses, like a valley between two ridges.
-Across the valley the walls are steep, with curvature 8.41.
-Along the valley floor the ground is nearly flat, with curvature 0.59.
+Across the valley the walls are steep, with curvature 8.41, and along the valley floor the ground is nearly flat, with curvature 0.59.
 (These are the eigenvalues of the matrix of second derivatives of $L$.)
-The steep direction is mostly $w$.
-That's because changing the slope moves the prediction at $x = 3$ three times as far as changing $b$ does.
+The steep direction is mostly $w$, because changing the slope moves the prediction at $x = 3$ three times as far as changing $b$ does.
 
 One $\eta$ has to serve both directions at once.
-The steep direction sets the speed limit.
-Above $\eta = 2 / 8.41 \approx 0.238$ it diverges, and above $1 / 8.41 \approx 0.119$ it zig-zags.
-The flat direction sets how long the trip takes.
-At $\eta = 0.1$ each step only multiplies its distance by $1 - 0.1 \cdot 0.59 = 0.94$.
-So the first step or two remove most of the error along the steep direction.
-The rest of the run crawls along the valley floor, with $w$ rising and $b$ falling together.
+The steep direction sets the speed limit: above $\eta = 2 / 8.41 \approx 0.238$ it diverges, and above $1 / 8.41 \approx 0.119$ it zig-zags.
+The flat direction sets how long the trip takes: at $\eta = 0.1$ each step only multiplies its distance by $1 - 0.1 \cdot 0.59 = 0.94$.
+So the first step or two remove most of the error along the steep direction, and the rest of the run crawls along the valley floor, with $w$ rising and $b$ falling together.
 
-Now try it yourself.
-Pick a preset or drag $\eta$, and watch the path in the bowl and the line on the data move together.
+Now try it yourself: pick a preset or drag $\eta$, and watch the path in the bowl and the line on the data move together.
 
 <figure class="widget" id="descent">
 <figcaption>The blue dot in the bowl and the blue line on the data are the same (w, b). The bowl is seen from above, and the green cross is its bottom. Try the four presets, drag the learning rate, or click in the bowl to start somewhere else. The last line of numbers is what each step multiplies the distance to the bottom by, across the valley (steep) and along it (flat).</figcaption>
 </figure>
 
-The zig-zag preset ($\eta = 0.2$) overshoots on its first step.
-Its loss after one step is 8.31, against 3.08 at $\eta = 0.1$.
+The zig-zag preset ($\eta = 0.2$) overshoots on its first step, and its loss after one step is 8.31, against 3.08 at $\eta = 0.1$.
 But its flat-direction factor is $0.88$ instead of $0.94$, and after 10 steps its loss is 0.41 against 1.03.
 It gets within 0.0001 of the lowest loss in 41 steps, where $\eta = 0.1$ needs 84.
 For a bowl like this the fastest fixed rate is $2 / (8.41 + 0.59) \approx 0.22$, which zig-zags.
 
 The ratio between the two curvatures, here about 14, decides how slow this gets.
-The steep direction caps $\eta$ below 0.238.
-Even right at that cap, the flat direction only shrinks by a factor of about 0.86 per step.
+The steep direction caps $\eta$ below 0.238, and even at that cap the flat direction only shrinks by a factor of about 0.86 per step.
 
 ::: eli5
 The learning rate sets how big each step is.
@@ -254,30 +227,24 @@ In a stretched bowl the steep direction caps the step size, which leaves the fla
 
 ## Mini-batches
 
-The gradient above is an average over all $N$ points.
-With four points that costs nothing.
-A language model trains on billions of tokens.
-Computing the exact gradient over all of them for every single step would be far too slow.
+The gradient above is an average over all $N$ points, and with four points that costs nothing.
+But a language model trains on billions of tokens, and computing the exact gradient over all of them for every single step would be far too slow.
 
-*Stochastic gradient descent* uses a random sample instead.
-("Stochastic" just means random.)
-Each step picks a *mini-batch* of $B$ examples, computes the loss and its gradient on just those, and takes the step.
+*Stochastic gradient descent* uses a random sample instead ("stochastic" means random).
+Each step picks a *mini-batch* of $B$ examples, computes the loss and its gradient on those, and takes the step.
 It works like a poll: you ask a few hundred people instead of the whole country.
 
-The batch gradient is noisy.
-But averaged over all the batches you could have drawn, it equals the full gradient, so the steps still point downhill on average.
-The path wobbles where full gradient descent would be smooth.
-In exchange, each step costs $B$ examples instead of $N$.
-One pass through the whole dataset in batches is called an *epoch*.
+The batch gradient is noisy, but averaged over all the batches you could have drawn, it equals the full gradient, so the steps still point downhill on average.
+The path wobbles where full gradient descent would be smooth, and in exchange each step costs $B$ examples instead of $N$.
+One pass through the dataset in batches is called an *epoch*.
 
 Large models are trained this way, usually with an optimizer called Adam (or its variant AdamW) instead of the plain update.
 Adam steps along a running average of recent gradients.
-It also divides each parameter's step by a running estimate of that parameter's typical gradient size.
-That helps with the steep-versus-flat problem from the last section.
+It also divides each parameter's step by a running estimate of that parameter's typical gradient size, which helps with the steep-versus-flat problem from the last section.
 Unit 9 works through both, with the formulas.
 
 ::: eli5
-Stochastic gradient descent estimates each step's gradient from a small random batch, like polling a few hundred people instead of the whole country.
+Stochastic gradient descent estimates each step's gradient from a small random batch, like polling a few hundred people instead of everyone.
 The steps wobble but point downhill on average, and that's what makes training on billions of tokens fast enough.
 :::
 
@@ -317,10 +284,8 @@ step 200  w =  1.9000  b =  0.9000  loss = 0.1750
 [1.9 0.9]
 ```
 
-The first step takes the loss from 15.75 to 3.08.
-The next 49 steps only get it down to 0.1813.
-The first step fixes most of the steep direction.
-The rest is the walk along the flat one, with $b$ sliding from 3.45 down to 0.9.
+The first step takes the loss from 15.75 to 3.08, but the next 49 steps only get it down to 0.1813.
+The first step fixes most of the steep direction, and the rest is the walk along the flat one, with $b$ sliding from 3.45 down to 0.9.
 `np.polyfit` solves the same problem exactly and agrees: slope 1.9, intercept 0.9.
 
 ::: real-world
@@ -331,8 +296,7 @@ The rest is the walk along the flat one, with $b$ sliding from 3.45 down to 0.9.
 
 ## Recap
 
-A loss turns all of a model's mistakes into one number.
-Gradient descent lowers that number by taking small steps against the gradient.
+A loss turns all of a model's mistakes into one number, and gradient descent lowers that number by taking small steps against the gradient.
 The learning rate sets the step size: too small crawls, and too large overshoots or diverges.
 When the loss is a stretched bowl, the steep direction limits the learning rate and the flat direction makes the trip long.
 Real training estimates the gradient from a random mini-batch, because using all the data for every step costs too much.
@@ -363,7 +327,7 @@ Mini-batch
 :   A random sample of $B$ examples used to estimate the gradient for one step.
 
 Stochastic gradient descent
-:   Gradient descent where every step uses a mini-batch instead of the whole dataset.
+:   Gradient descent where every step uses a mini-batch instead of all the data.
 
 Epoch
 :   One pass through the whole dataset in mini-batches.

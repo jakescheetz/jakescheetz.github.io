@@ -69,11 +69,8 @@ quiz:
 ---
 
 ::: why
-A computer can't read a word or look at a house.
-It can only work with numbers.
-So the first step in machine learning is always the same: turn each thing into a list of numbers.
-Then the model needs a way to compare two lists.
-That tool is the dot product, and it shows up in every unit after this one.
+A computer only works with numbers and can't read a word or look at a house, so the first step in machine learning is always the same: turn each thing into a list of numbers.
+Then the model needs a way to compare two lists, and that tool is the dot product, which shows up in every unit after this one.
 :::
 
 ## A vector is a list of numbers
@@ -81,24 +78,20 @@ That tool is the dot product, and it shows up in every unit after this one.
 A *vector* is an ordered list of numbers, like $a = (3, 1)$.
 "Ordered" means each position has a job, so $(3, 1)$ and $(1, 3)$ are different vectors.
 
-There are two ways to picture a vector.
-Both describe the same thing.
+There are two ways to picture a vector, and both describe the same thing.
 
 - **As an arrow.** The vector $(3, 1)$ means: start at the origin, go 3 steps right, then 1 step up.
 - **As a list of measurements.** A house could be (2,000 square feet, 3 bedrooms, 15 years old).
 
-The arrow picture only works for 2 or 3 numbers.
-Real models use vectors with hundreds or thousands of numbers.
+The arrow picture only works for 2 or 3 numbers, and real models use vectors with hundreds or thousands of numbers.
 You can't draw those, but the math works the same way.
-In unit 10 every word gets a vector, and nobody decides what each position means.
-Training works that out.
+In unit 10 every word gets a vector, and nobody decides what each position means: training works that out.
 
 You can do simple math with vectors.
 To add two vectors, add the matching parts: $(3, 1) + (1, 2) = (4, 3)$.
 To scale a vector, multiply every part by the same number: $2 \cdot (3, 1) = (6, 2)$.
 
-The *length* of a vector is how long its arrow is.
-It's written $\|a\|$, and people also call it the *norm*.
+The *length* of a vector is how long its arrow is, written $\|a\|$ and also called the *norm*.
 To find it, use the Pythagorean theorem from geometry class:
 
 $$
@@ -114,8 +107,7 @@ Square each part, add the squares, and take the square root.
 So $\|(3, 4)\| = \sqrt{9 + 16} = 5$, and $\|(3, 1)\| = \sqrt{9 + 1} = \sqrt{10} \approx 3.16$.
 
 Why does the same recipe work past two entries?
-Take $(3, 4, 12)$ in 3D.
-The floor part, $(3, 4)$, has length 5 by the 2D rule.
+Take $(3, 4, 12)$ in 3D, where the floor part, $(3, 4)$, has length 5 by the 2D rule.
 That length and the height 12 make another right triangle, so the full length is $\sqrt{5^2 + 12^2} = \sqrt{9 + 16 + 144} = 13$.
 Each new entry adds one more right triangle, which is one more square under the root.
 
@@ -127,8 +119,7 @@ Real models describe words and data with vectors thousands of numbers long, and 
 ## The dot product
 
 The *dot product* answers one question: how much do two vectors point the same way?
-The recipe is short.
-Multiply the matching parts, then add everything up:
+The recipe is to multiply the matching parts and add everything up:
 
 $$
 a \cdot b = a_1 b_1 + a_2 b_2 + \cdots + a_n b_n
@@ -138,18 +129,12 @@ $$
 Each term $a_i b_i$ is the $i$-th entry of $a$ times the $i$-th entry of $b$, and the sum runs over all $n$ positions.
 :::
 
-Both vectors need the same number of entries.
-For $a = (3, 1)$ and $b = (1, 2)$ that's $3 \cdot 1 + 1 \cdot 2 = 5$.
-The answer is a single number, not a list.
+Both vectors need the same number of entries, and for $a = (3, 1)$ and $b = (1, 2)$ that's $3 \cdot 1 + 1 \cdot 2 = 5$, a single number and not a list.
 
-The formula is easy.
-What it means took me longer.
+The formula is easy, but what it means took me longer.
 The picture that helped is a shadow.
-Shine a light straight down onto the line that $a$ sits on.
-Vector $b$ casts a shadow on that line.
-A long shadow in $a$'s direction means a big positive dot product.
-No shadow means zero.
-A shadow that falls backward means a negative number.
+Shine a light straight down onto the line that $a$ sits on, and vector $b$ casts a shadow on that line.
+A long shadow in $a$'s direction means a big positive dot product, no shadow means zero, and a shadow that falls backward means a negative number.
 
 <figure class="widget demo" id="demo-dot"></figure>
 
@@ -162,11 +147,9 @@ The cosine of $\theta$, written $\cos\theta$, is the length of that arrow's shad
 - At 180° the arrow lies flat but points backward: $\cos 180° = -1$.
 - In between, the shadow shrinks smoothly. For example, $\cos 60° = 0.5$.
 
-A longer arrow casts a proportionally longer shadow.
-So if $b$ has length $\|b\|$ and sits at angle $\theta$ from $a$, its shadow on $a$'s line has length $\|b\|\cos\theta$.
+A longer arrow casts a proportionally longer shadow, so if $b$ has length $\|b\|$ and sits at angle $\theta$ from $a$, its shadow on $a$'s line has length $\|b\|\cos\theta$.
 
-Here is the fact that ties the two pictures together.
-The dot product equals the length of $a$ times the length of $b$'s shadow on it:
+The fact that ties the two pictures together is that the dot product equals the length of $a$ times the length of $b$'s shadow on it:
 
 $$
 a \cdot b = \|a\|\,\|b\|\cos\theta
@@ -178,17 +161,14 @@ Lengths are never negative, so the sign of the dot product comes entirely from $
 :::
 
 Proving that this matches the multiply-and-add recipe takes a page of algebra (the law of cosines), so here's a check instead.
-Let $a = (1, 0)$, which lies on the horizontal line with length 1.
-Let $b = (0.5, 0.87)$, which is an arrow of length 1 at 60°.
-The recipe gives $1 \cdot 0.5 + 0 \cdot 0.87 = 0.5$.
-The shadow formula gives $1 \cdot 1 \cdot \cos 60° = 0.5$.
+Let $a = (1, 0)$, which lies on the horizontal line with length 1, and let $b = (0.5, 0.87)$, which is an arrow of length 1 at 60°.
+The recipe gives $1 \cdot 0.5 + 0 \cdot 0.87 = 0.5$, and the shadow formula gives $1 \cdot 1 \cdot \cos 60° = 0.5$.
 They agree, and they agree for any pair you try.
 
 This is why the sign of the dot product tells you the direction.
 It's positive when the vectors point the same way, zero at a right angle, and negative when they point apart.
 
-Now try it yourself.
-Turn $b$ and change its length, and watch the shadow and the number move together.
+Now try it yourself: turn $b$ and change its length, and watch the shadow and the number move together.
 
 <figure class="widget" id="dot-product">
 <figcaption>The orange segment is b's shadow on the line through a. Its signed length times |a| is the dot product. Drag the sliders, or let b rotate and watch the sign flip as b passes 90° from a.</figcaption>
@@ -202,8 +182,7 @@ It's the tool a model uses to compare two lists of numbers.
 
 ## Cosine similarity
 
-The dot product has one problem.
-It grows when the vectors get longer, so a very long vector gets a big dot product with almost anything.
+The dot product has one problem: it grows when the vectors get longer, so a very long vector gets a big dot product with almost anything.
 To compare direction only, divide by both lengths:
 
 $$
@@ -215,8 +194,7 @@ This is the second formula for $a \cdot b$ above, solved for $\cos\theta$.
 The numerator is the dot product, and the denominator is the product of the two lengths, which cancels out how long the arrows are.
 :::
 
-This ratio is called *cosine similarity*.
-It always sits between −1 and 1.
+This ratio is called *cosine similarity*, and it always sits between −1 and 1.
 
 - **1** means same direction (very similar).
 - **0** means a right angle (unrelated).
@@ -235,20 +213,17 @@ That's how word vectors get compared in unit 10.
 A *matrix* is a grid of numbers.
 One with $m$ rows and $n$ columns is called $m \times n$, so a $3 \times 2$ matrix has 3 rows and 2 columns.
 
-To multiply a matrix $W$ by a vector $a$, take each row of $W$ and dot it with $a$.
-Each answer becomes one number in the output.
+To multiply a matrix $W$ by a vector $a$, take each row of $W$ and dot it with $a$, and each answer becomes one number in the output.
 Watch it happen one row at a time.
 
 <figure class="widget demo" id="demo-matrix"></figure>
 
 So you can read $Wa$ as "score $a$ against every row of $W$."
-Each row works like a detector.
-It has its own direction, and its output says how much $a$ points that way.
-A layer of a neural network (unit 8) is exactly this, followed by a simple function applied to each output.
+Each row works like a detector with its own direction, and its output says how much $a$ points that way.
+A layer of a neural network (unit 8) is this, followed by a simple function applied to each output.
 
 There is one shape rule: the number of columns in $W$ has to equal the number of entries in $a$.
-A $3 \times 2$ matrix takes 2 numbers in and gives 3 numbers out.
-A $3 \times 2$ matrix times a 3-entry vector doesn't work at all.
+A $3 \times 2$ matrix takes 2 numbers in and gives 3 numbers out, so a $3 \times 2$ matrix times a 3-entry vector doesn't work at all.
 Most of the shape errors you'll hit in NumPy or PyTorch come from breaking this rule.
 
 ::: eli5
@@ -295,8 +270,7 @@ In NumPy, `@` is the dot product for two vectors and matrix multiplication when 
 
 ## Recap
 
-Models represent words and data as vectors.
-The dot product measures how much two vectors point the same way.
+Models represent words and data as vectors, and the dot product measures how much two vectors point the same way.
 Cosine similarity divides out the lengths, so it compares direction only.
 A neural network layer is a matrix times a vector, which is one dot product per row.
 

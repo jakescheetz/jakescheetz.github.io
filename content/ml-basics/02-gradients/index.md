@@ -71,23 +71,18 @@ quiz:
 ::: why
 Training asks one question over and over: "If I turn this knob a tiny bit, does the loss go up or down, and by how much?"
 The knobs are the model's parameters, and the *loss* is one number that says how wrong the model is.
-A derivative answers the question for one knob.
-A gradient answers it for every knob at the same time.
+A derivative answers the question for one knob, and a gradient answers it for every knob at the same time.
 Without gradients there is no training.
 :::
 
 ## The slope at a point
 
-A *derivative* tells you how much the output changes when you nudge the input.
-On a graph it is the *slope* of the curve.
+A *derivative* tells you how much the output changes when you nudge the input, and on a graph it is the *slope* of the curve.
 
-There's a catch.
-A straight line has the same slope everywhere, but a curve doesn't.
-Its slope changes from point to point.
-And you need two points to measure a slope, so how do you measure it at just one?
+There's a catch: a straight line has the same slope everywhere, but a curve's slope changes from point to point.
+And you need two points to measure a slope, so how do you measure it at one?
 
-Here is the trick.
-Take $f(x) = x^2$ and stand at $x = 3$, where $f(3) = 9$.
+Here is the trick: take $f(x) = x^2$ and stand at $x = 3$, where $f(3) = 9$.
 Pick a second point a small gap $h$ to the right, and measure how much $f$ changed per unit of step:
 
 $$
@@ -99,8 +94,7 @@ The top is how much $f$ changed, and the bottom is the size of the step, so the 
 :::
 
 With $h = 1$ that's $(16 - 9)/1 = 7$.
-With $h = 0.1$ it's $(9.61 - 9)/0.1 = 6.1$, and with $h = 0.01$ it's $6.01$.
-As the gap shrinks, the answer settles on 6.
+With $h = 0.1$ it's $(9.61 - 9)/0.1 = 6.1$ and with $h = 0.01$ it's $6.01$, so as the gap shrinks, the answer settles on 6.
 
 Each of those numbers is the slope of a line through two points on the curve, called a *secant line*.
 Shrink the gap and the secant turns into the *tangent*: the line that just touches the curve at $x = 3$.
@@ -118,16 +112,12 @@ This is the same ratio as before at a general point $x$.
 The $\lim_{h \to 0}$ in front reads "the value the ratio settles on as $h$ shrinks toward 0," which is what the 7, 6.1, 6.01 sequence was doing.
 :::
 
-For $x^2$ you can do the shrinking exactly, with algebra instead of a calculator.
-Multiply out the square: $(x + h)^2 = x^2 + 2xh + h^2$.
-Subtract $f(x) = x^2$ and the top of the ratio is $2xh + h^2$.
-Divide by $h$ and the ratio is exactly $2x + h$.
-That matches the numbers above: at $x = 3$ it gave $6 + 1$, $6 + 0.1$ and $6 + 0.01$.
-Let $h$ go to zero and you're left with $f'(x) = 2x$.
-At $x = 3$ that's 6, which matches the animation.
+For $x^2$ you can do the shrinking with algebra instead of a calculator.
+Multiply out the square: $(x + h)^2 = x^2 + 2xh + h^2$, then subtract $f(x) = x^2$ and the top of the ratio is $2xh + h^2$.
+Divide by $h$ and the ratio is $2x + h$, which matches the numbers above: at $x = 3$ it gave $6 + 1$, $6 + 0.1$ and $6 + 0.01$.
+Let $h$ go to zero and you're left with $f'(x) = 2x$, which at $x = 3$ is 6 and matches the animation.
 
-In practice I use a derivative as an exchange rate.
-Nudge the input by a small $h$, and the output moves by about $f'(x)$ times the nudge.
+In practice I use a derivative as an exchange rate: nudge the input by a small $h$, and the output moves by about $f'(x)$ times the nudge.
 
 $$
 f(x + h) \approx f(x) + f'(x)\,h
@@ -139,15 +129,12 @@ On the right, $f(x)$ is where you started and $f'(x)\,h$ is the exchange rate ti
 The $\approx$ is there because the tangent line only matches the curve near $x$, so the approximation gets better as $h$ gets smaller.
 :::
 
-At $x = 3$, a nudge of 0.01 should move $x^2$ by about $6 \times 0.01 = 0.06$.
-The exact change is 0.0601.
+At $x = 3$, a nudge of 0.01 should move $x^2$ by about $6 \times 0.01 = 0.06$, and the exact change is 0.0601.
 
 The sign matters most.
-A positive slope means "raise the input and the output goes up."
-A negative slope means "raise the input and the output goes down."
-At $x = -2$ the slope is $-4$, so increasing $x$ makes $f$ go down.
-At $x = 0$ the slope is 0, which is what the bottom of a valley looks like.
-Training uses exactly this: find the slope of the loss, then move the knob in the direction that goes down.
+A positive slope means "raise the input and the output goes up," and a negative slope means "raise the input and the output goes down."
+At $x = -2$ the slope is $-4$, so increasing $x$ makes $f$ go down, and at $x = 0$ the slope is 0, which is what the bottom of a valley looks like.
+Training uses this: find the slope of the loss, then move the knob in the direction that goes down.
 
 <figure class="widget" id="tangent">
 <figcaption>The blue line is the tangent at x, and the orange line is the secant through the points at x and x + h. Shrink the gap h and the orange slope, the dashed rise divided by the dashed run, closes in on the blue one. Slide x, or let it run, and watch the blue slope change sign at the bottom of the curve.</figcaption>
@@ -160,28 +147,20 @@ Its sign is what training needs, because it says which way to turn a knob to mak
 
 ## The rules you need
 
-Doing the limit every time is slow.
-A few shortcut rules cover nearly everything in this course.
+Doing the limit every time is slow, and a few shortcut rules cover nearly everything in this course.
 
-The *power rule*: the derivative of $x^n$ is $n x^{n-1}$.
-Bring the power down in front, then lower the power by 1.
+The *power rule* says the derivative of $x^n$ is $n x^{n-1}$: bring the power down in front, then lower the power by 1.
 So $x^2$ gives $2x$, which is what the limit gave us above, $x^3$ gives $3x^2$, and $x$ (which is $x^1$) gives $1 \cdot x^0 = 1$.
-Each one comes from the same multiply-out-and-shrink algebra; I'll take the rule as given from here on.
+Each one comes from the same multiply-out-and-shrink algebra, and I'll take the rule as given from here on.
 
-Three small rules go with it.
-A plain number (a constant) has derivative 0, because it never changes.
-A number multiplied in front stays in front.
-A sum is handled one piece at a time.
+Three small rules go with it: a plain number (a constant) has derivative 0 because it never changes, a number multiplied in front stays in front, and a sum is handled one piece at a time.
 So $x^3 + 5x$ has derivative $3x^2 + 5$.
 
 The *chain rule* handles one function fed into another.
-Think of gears.
-Gear A turns gear B 2 times per turn, and gear B turns gear C 3 times per turn.
-So gear A turns gear C $2 \times 3 = 6$ times per turn.
+Think of gears: gear A turns gear B 2 times per turn and gear B turns gear C 3 times per turn, so gear A turns gear C $2 \times 3 = 6$ times per turn.
 Rates along a chain multiply.
 
-Here is a real example.
-Take a model with a single weight $w$ that predicts $2w$ for an input of 2.
+For a real example, take a model with a single weight $w$ that predicts $2w$ for an input of 2.
 The right answer is 3, and the loss is the squared error
 
 $$
@@ -214,12 +193,9 @@ The first factor is the rate of the second step and the second factor is the rat
 At $w = 1$ the miss is $u = 2 \cdot 1 - 3 = -1$, so $\frac{dL}{dw} = 2 \cdot (-1) \cdot 2 = -4$.
 The sign is negative because $w = 1$ is below the best weight, 1.5, so increasing $w$ lowers the loss.
 
-Notice the direction in the animation.
-The values flowed forward, from $w$ to $L$.
-The rates were combined backward, from $L$ to $w$.
+Notice the direction in the animation: the values flowed forward, from $w$ to $L$, but the rates were combined backward, from $L$ to $w$.
 
-A neural network is the same thing with many more steps.
-Each layer's output feeds the next, and the loss sits at the end.
+A neural network is the same thing with many more steps, where each layer's output feeds the next and the loss sits at the end.
 The effect of one weight on the loss is the rates along the way, multiplied together.
 When a value feeds into several later steps, you multiply along each route and add the routes up.
 Unit 8 computes these products efficiently by starting at the loss and working backward, which is what *backpropagation* means.
@@ -239,15 +215,12 @@ f(x, y) = x^2 + 3y^2
 $$
 
 Its graph is a bowl.
-Squares are never negative, so $f$ is never below 0, and it's exactly 0 only when $x = 0$ and $y = 0$.
-So the lowest point is $(0, 0)$.
+Squares are never negative, so $f$ is never below 0, and it's 0 only when $x = 0$ and $y = 0$, which makes $(0, 0)$ the lowest point.
 The 3 in front of $y^2$ stretches the bowl: moving in $y$ raises $f$ three times as much as the same move in $x$, so the sides are steeper in the $y$ direction.
 
 A *partial derivative* nudges one input and freezes all the others.
-For $\frac{\partial f}{\partial x}$, treat $y$ as a constant.
-Then $3y^2$ is just a fixed number, so it contributes 0, and the power rule on $x^2$ gives $\frac{\partial f}{\partial x} = 2x$.
-For $\frac{\partial f}{\partial y}$, freeze $x$ instead.
-Now $x^2$ contributes 0, and $3y^2$ gives $3 \cdot 2y = 6y$ (the 3 stays in front).
+For $\frac{\partial f}{\partial x}$, treat $y$ as a constant, so $3y^2$ is a fixed number that contributes 0, and the power rule on $x^2$ gives $\frac{\partial f}{\partial x} = 2x$.
+For $\frac{\partial f}{\partial y}$, freeze $x$ instead, so $x^2$ contributes 0 and $3y^2$ gives $3 \cdot 2y = 6y$ (the 3 stays in front).
 The curly $\partial$ is a reminder that there are other inputs and they're being held still.
 
 The *gradient*, written $\nabla f$, collects all the partial derivatives into one vector:
@@ -260,10 +233,8 @@ $$
 The $\nabla$ is read "nabla" or "del", and each entry is one partial derivative from the paragraph above, in the same order as the inputs.
 :::
 
-So the gradient is a vector, in the [unit 1 sense](../01-vectors/#a-vector-is-a-list-of-numbers), with one entry per input.
-At the point $(1, 1)$ that's $(2, 6)$.
-For a model, the gradient of the loss has one entry per parameter.
-A model with a billion parameters has a gradient with a billion entries.
+So the gradient is a vector, in the [unit 1 sense](../01-vectors/#a-vector-is-a-list-of-numbers), with one entry per input, and at the point $(1, 1)$ that's $(2, 6)$.
+For a model, the gradient of the loss has one entry per parameter, so a model with a billion parameters has a gradient with a billion entries.
 
 ::: eli5
 With many inputs, you nudge one at a time and hold the rest still, which is called a partial derivative.
@@ -282,13 +253,11 @@ The gradient has three key facts.
 
 Why is the gradient the steepest direction?
 This ties back to unit 1.
-Start at a point $v$ and take a small step $s = (s_1, s_2)$.
-Do the step in two moves: first $s_1$ along $x$, then $s_2$ along $y$.
-The first move changes $f$ by about $\frac{\partial f}{\partial x} s_1$, from the one-input exchange rate.
-The second move changes it by about $\frac{\partial f}{\partial y} s_2$.
+Start at a point $v$ and take a small step $s = (s_1, s_2)$ in two moves: first $s_1$ along $x$, then $s_2$ along $y$.
+The first move changes $f$ by about $\frac{\partial f}{\partial x} s_1$, from the one-input exchange rate, and the second move changes it by about $\frac{\partial f}{\partial y} s_2$.
 Strictly, that second rate should be measured at the spot where the first move landed, not at $v$.
 But the move was tiny, so the slope there is almost the same, and the error shrinks faster than the step does.
-So for small steps the two changes just add:
+So for small steps the two changes add:
 
 $$
 f(v + s) \approx f(v) + \nabla f \cdot s
@@ -300,18 +269,15 @@ On the right, $f(v)$ is the starting value, and $\nabla f \cdot s$ is the [dot p
 It's the one-input approximation $f(x + h) \approx f(x) + f'(x)\,h$ again, with the gradient in place of $f'(x)$ and the step vector in place of $h$.
 :::
 
-So the change in height is a dot product of the gradient with the step.
-A dot product is biggest when the two vectors point the same way.
+So the change in height is a dot product of the gradient with the step, and a dot product is biggest when the two vectors point the same way.
 Fix the step's length at 1 and only choose its direction.
 The [angle form of the dot product](../01-vectors/#the-dot-product) says $\nabla f \cdot s = \|\nabla f\|\,\|s\|\cos\varphi$, where $\|\cdot\|$ is the [length of a vector](../01-vectors/#a-vector-is-a-list-of-numbers) and $\varphi$ (phi) is the angle between the step and the gradient.
 With $\|s\| = 1$ this is $\|\nabla f\|\cos\varphi$, and it is largest when $\varphi = 0$.
 
 So stepping along the gradient raises $f$ faster than any other direction, at a rate of $\|\nabla f\|$.
-Stepping the opposite way, along $-\nabla f$, lowers $f$ the fastest.
-That's the direction unit 4 steps in.
+Stepping the opposite way, along $-\nabla f$, lowers $f$ the fastest, and that's the direction unit 4 steps in.
 
-At $\varphi = 90°$ the change is zero.
-Walking along a contour line doesn't change your height, so the contour runs in exactly that zero-change direction.
+At $\varphi = 90°$ the change is zero, and walking along a contour line doesn't change your height, so the contour runs in that zero-change direction.
 That's why the gradient always crosses the contour at a right angle.
 
 <figure class="widget" id="gradient">
@@ -324,7 +290,7 @@ Unit 4 shows what this does to gradient descent in a stretched bowl.
 
 ::: eli5
 The gradient points in the direction where the function climbs fastest, and its length says how steep that climb is.
-Step the opposite way and you go downhill fastest, which is exactly what gradient descent in unit 4 does.
+Step the opposite way and you go downhill fastest, which is what gradient descent in unit 4 does.
 :::
 
 ## Checking a gradient with nudges
@@ -341,20 +307,15 @@ $$
 The top is the change in $f$ from $x - h$ to $x + h$ with $y$ held fixed, and the bottom, $2h$, is the distance between those two points, so it's the same change-per-step ratio, centered on $x$.
 :::
 
-This is called a *central difference*.
-Checking both sides is more accurate than checking one.
+This is called a *central difference*, and checking both sides is more accurate than checking one.
 The one-sided version is off by an amount proportional to $h$ (for $x^2$ it's off by exactly $h$, which is the 6.1 from earlier).
-The central version is off by an amount proportional to $h^2$, which is much smaller.
-You can see why with $x^2$.
+The central version is off by an amount proportional to $h^2$, which is much smaller, and $x^2$ shows why.
 Multiply out both squares: $(x + h)^2 - (x - h)^2 = 4xh$, because the $x^2$ and $h^2$ terms cancel.
-Divide by $2h$ and you get exactly $2x$.
-The errors on the two sides lean opposite ways and cancel, which a one-sided check can't do.
+Divide by $2h$ and you get exactly $2x$: the errors on the two sides lean opposite ways and cancel, which a one-sided check can't do.
 In the worked example below, with $h = 10^{-5}$, the estimate for $L$ lands within about $4 \times 10^{-12}$ of the exact $-4$, and that leftover is floating-point rounding.
 
 So why not train this way?
-Cost.
-Each knob needs 2 extra runs of the model.
-A model with a million parameters would need two million runs for a single gradient.
+Cost: each knob needs 2 extra runs of the model, so a model with a million parameters would need two million runs for a single gradient.
 Backpropagation gets every partial derivative for about the cost of one extra run.
 So the nudge test is only used to spot-check a few entries, and the real gradient comes from the chain rule.
 
@@ -420,8 +381,7 @@ The hand-derived gradient $(2, 6)$ and the central-difference estimate agree to 
 
 ## Recap
 
-The gradient is the vector of partial derivatives of the loss.
-It points uphill, so training steps the opposite way.
+The gradient is the vector of partial derivatives of the loss, and it points uphill, so training steps the opposite way.
 Models are chains of functions, so the chain rule multiplies local rates along each path, and backpropagation applies that backward from the loss.
 We use it instead of nudging each parameter because nudging costs two runs of the model per parameter.
 

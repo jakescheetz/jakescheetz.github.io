@@ -80,8 +80,7 @@ It's the only place in a transformer (unit 13) where information moves from one 
 ## Mixing in earlier tokens
 
 Take a sequence of $n$ tokens $x_1, \dots, x_n$, where token $x_i$ has a vector $h_i$ with $d$ entries.
-In the first layer these are the embedding rows from unit 10.
-In later layers they're whatever the layers below produced.
+In the first layer these are the embedding rows from unit 10, and in later layers they're whatever the layers below produced.
 
 For each position $i$ I want a new vector that carries information from positions 1 to $i$.
 The simplest way to get one is a weighted average.
@@ -103,8 +102,7 @@ Equal weights would give every earlier word the same say.
 In "the cat sat on the mat because it was tired", the new vector for "it" should take most of its weight from "cat", and "mat" should get almost none.
 So the weights have to depend on the tokens themselves.
 
-Softmax ([unit 11](../11-next-token-prediction/#softmax-turns-scores-into-probabilities)) turns any list of scores into weights that are positive and add up to 1.
-What's left is where the scores come from.
+Softmax ([unit 11](../11-next-token-prediction/#softmax-turns-scores-into-probabilities)) turns any list of scores into weights that are positive and add up to 1, so what's left is where the scores come from.
 
 ::: eli5
 Attention gives each word a new vector that blends in the vectors of the words before it.
@@ -135,8 +133,7 @@ The three vectors have three jobs.
 
 > **An analogy.** It's a soft version of a search. The query is what you type, each key is what a document is filed under, and the value is the document's contents. A normal search hands back the best match; attention hands back a blend of every value, weighted by how well its key matched the query.
 
-The *score* of position $j$ for the query at position $i$ is a scaled dot product.
-It's large when $i$'s query and $j$'s key point the same way:
+The *score* of position $j$ for the query at position $i$ is a scaled dot product, which is large when $i$'s query and $j$'s key point the same way:
 
 $$
 s_{ij} = \frac{q_i \cdot k_j}{\sqrt{d_k}}
@@ -164,11 +161,10 @@ The second is the weighted average from the first section, with the values $v_j$
 
 Why not score with $h_i \cdot h_j$ directly?
 That would make one vector play all three roles.
-What "it" is looking for (a noun that could be the subject) is different from what "it" offers to the words after it.
-Both are different from the information it should pass along.
+What "it" is looking for (a noun that could be the subject) is different from what "it" offers to the words after it, and both are different from the information it should pass along.
 With three matrices, training can tune each role on its own.
 
-Here is the whole recipe for one query, with small numbers.
+Here is the recipe for one query, with small numbers.
 I set $d_k$ to 4 and gave the four entries rough meanings: animal noun, thing noun, verb, pronoun.
 "it" has the query $q = (3, -1, 0, 0)$, which reads as "looking for an animal, not a thing."
 "cat" has the key $k = (2, 0, 0, 0)$, so its score is $6 / \sqrt{4} = 3$.
@@ -184,14 +180,11 @@ The widget below uses the same vectors and lets you pick any word as the query.
 <figcaption>Orange bars are the weights from the purple query token to every token up to and including it, and the blue numbers are the scores behind them. Tokens after the query are hidden from it. Click a token or use the slider to change the query, and drag the score scale to make every score bigger or smaller. The query and key vectors are four numbers I picked by hand, not taken from a trained model.</figcaption>
 </figure>
 
-In a trained model nobody picks these numbers.
-$W_Q$ and $W_K$ are learned by gradient descent ([unit 4](../04-gradient-descent/#walk-downhill)), and their entries don't come with names.
+In a trained model nobody picks these numbers: $W_Q$ and $W_K$ are learned by gradient descent ([unit 4](../04-gradient-descent/#walk-downhill)), and their entries don't come with names.
 
 The score scale slider multiplies every score by the same number.
-At 0 every score is 0, so the weights are all equal.
-At 2, "it" puts 0.99 on "cat".
-Bigger scores push more of the weight onto the top score.
-The $\sqrt{d_k}$ in the score formula is there to keep scores from getting that big.
+At 0 every score is 0, so the weights are all equal, and at 2, "it" puts 0.99 on "cat".
+Bigger scores push more of the weight onto the top score, and the $\sqrt{d_k}$ in the score formula is there to keep scores from getting that big.
 
 ::: eli5
 Each word makes three things: a query (what it's looking for), a key (what it offers) and a value (what it passes on).
@@ -202,18 +195,15 @@ That's how "it" ends up taking most of its new vector from "cat".
 ## Why divide by the square root of the key size
 
 Suppose the entries of $q$ and $k$ are independent ([unit 3](../03-probability/#conditional-probability-and-bayes-rule)) random numbers with mean 0 and variance 1 ([unit 3](../03-probability/#expectation-spread-and-sampling)).
-Each product $q_m k_m$ of matching entries then has variance 1.
-The dot product $q \cdot k$ adds up $d_k$ of them.
+Each product $q_m k_m$ of matching entries then has variance 1, and the dot product $q \cdot k$ adds up $d_k$ of them.
 Variances of independent terms add, so the variance of $q \cdot k$ is $d_k$.
 Its typical size is the standard deviation, the square root of the variance: $\sqrt{d_k}$.
 At $d_k = 64$, the head size in GPT-2 and in the original paper, raw dot products are typically around 8 in size.
 
 Softmax reacts to differences between scores, and differences of 8 are huge for it.
-Scores $(1, 0)$ give weights $(0.73, 0.27)$.
-Scores $(8, 0)$ give $(0.9997, 0.0003)$.
+Scores $(1, 0)$ give weights $(0.73, 0.27)$, and scores $(8, 0)$ give $(0.9997, 0.0003)$.
 
-When one weight is almost 1, nudging the scores barely changes the weights.
-So the gradient that reaches $W_Q$ and $W_K$ is tiny, and they learn slowly.
+When one weight is almost 1, nudging the scores barely changes the weights, so the gradient that reaches $W_Q$ and $W_K$ is tiny and they learn slowly.
 That's the explanation Vaswani et al. offer in the paper.
 Dividing by $\sqrt{d_k}$ brings the typical score back to about 1 for any key size.
 
@@ -236,8 +226,7 @@ Dividing by the square root of the vector size keeps scores small enough to stay
 During training, every position predicts its next token in parallel (unit 11).
 If position $i$ could attend to position $i + 1$, it could read the answer it's supposed to predict.
 That's like taking a test with the answer key open.
-So position $i$ only gets to see positions $1$ to $i$.
-This rule is called the *causal mask*.
+So position $i$ only gets to see positions $1$ to $i$, and this rule is called the *causal mask*.
 
 In practice you compute all $n \times n$ scores at once and overwrite the ones where $j > i$ with $-\infty$.
 Since $e^{-\infty} = 0$, those positions get zero weight, and the softmax spreads all the weight over the rest.
@@ -271,8 +260,7 @@ $A$ is the $n \times n$ weight matrix.
 The mask leaves nothing above the diagonal, so it's lower-triangular, and every row adds up to 1.
 
 The mask also helps when generating text.
-The keys and values of earlier positions never depend on later tokens, so they can be computed once and stored.
-Each new token only needs its own query, key and value.
+The keys and values of earlier positions never depend on later tokens, so they can be computed once and stored, and each new token only needs its own query, key and value.
 Inference servers keep the stored ones in what's called a *KV cache*.
 
 ::: eli5
@@ -283,8 +271,7 @@ It also means earlier words' work never changes, so it can be saved and reused w
 
 ## Several heads
 
-One set of $W_Q, W_K, W_V$ gives each position one set of weights.
-A sentence usually needs more than one way of looking back.
+One set of $W_Q, W_K, W_V$ gives each position one set of weights, but a sentence usually needs more than one way of looking back.
 For example, one way finds the noun "it" refers to, and another follows the previous word.
 
 *Multi-head attention* runs several of these in parallel.
@@ -296,7 +283,7 @@ Because each head is smaller, 12 heads cost about the same as one head with $d_k
 
 ::: eli5
 A sentence usually needs more than one way of looking back, so the model runs several smaller attentions, called heads.
-One head can find the noun "it" refers to while another just follows the previous word.
+One head can find the noun "it" refers to while another follows the previous word.
 :::
 
 ## Worked example
@@ -359,8 +346,7 @@ If you delete those three divisions, rows 2 and 4 put 1.0 and 0.998 of their wei
 
 Attention lets each token pull in information from the tokens before it.
 Every token makes a query, a key and a value.
-The dot product of one token's query with another token's key gives a score, and softmax turns the scores into weights.
-The output is the weighted sum of the values.
+The dot product of one token's query with another token's key gives a score, softmax turns the scores into weights, and the output is the weighted sum of the values.
 The causal mask hides later tokens, so the model can't read the answer it is trained to predict.
 
 ::: terms

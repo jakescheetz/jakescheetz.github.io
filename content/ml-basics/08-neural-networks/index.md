@@ -69,9 +69,7 @@ quiz:
 ---
 
 ::: why
-You already know the two pieces of a neural network.
-One is the matrix-vector product from [unit 1](../01-vectors/#a-matrix-is-a-stack-of-dot-products).
-The other is [gradient descent](../04-gradient-descent/#walk-downhill) from unit 4.
+You already know the two pieces of a neural network: the matrix-vector product from [unit 1](../01-vectors/#a-matrix-is-a-stack-of-dot-products) and [gradient descent](../04-gradient-descent/#walk-downhill) from unit 4.
 A neural network stacks several matrix-vector products, with a simple function applied between them.
 To train it, gradient descent needs the gradient of the loss for every weight, and the procedure that computes it is called *backpropagation*.
 Every model in the rest of this route is trained with it.
@@ -80,8 +78,7 @@ Every model in the rest of this route is trained with it.
 ## One neuron
 
 A *neuron* takes an input vector $x$ and does three small things.
-It computes a weighted sum of the entries of $x$, using a weight vector $w$.
-It adds a number $b$ called the *bias*.
+It computes a weighted sum of the entries of $x$ using a weight vector $w$ and adds a number $b$ called the *bias*.
 Then it passes the result through a *nonlinearity*, a simple function whose graph is not one straight line:
 
 $$
@@ -93,23 +90,18 @@ $w$ and $b$ are the neuron's parameters, and training is what sets them.
 The first part, $z$, is the same score $w \cdot x + b$ that logistic regression computes in [unit 5](../05-classification/#from-a-score-to-a-probability), where it went through the sigmoid to become a probability.
 :::
 
-The nonlinearity here is *ReLU* (short for rectified linear unit).
-It keeps positive numbers as they are and turns negative ones into zero.
+The nonlinearity here is *ReLU* (short for rectified linear unit), which keeps positive numbers as they are and turns negative ones into zero.
 
 Take $w = (0.5, -0.5)$ and $b = 0$.
-For $x = (1, 0)$ the weighted sum is $z = 0.5$, so $h = 0.5$.
-For $x = (0, 1)$ it's $z = -0.5$, so $h = 0$.
+For $x = (1, 0)$ the weighted sum is $z = 0.5$, so $h = 0.5$, and for $x = (0, 1)$ it's $z = -0.5$, so $h = 0$.
 
 <figure class="widget demo" id="demo-neuron"></figure>
 
 The weighted sum is a dot product, so the reading from [unit 1](../01-vectors/#the-dot-product) applies: $z$ is large when $x$ points along $w$.
-So a neuron works like a detector.
-It stays at zero until $w \cdot x$ gets past a threshold, which the bias sets.
-Past the threshold, its output grows in a straight line.
+So a neuron works like a detector: it stays at zero until $w \cdot x$ gets past a threshold, which the bias sets, and past the threshold its output grows in a straight line.
 
 With two inputs, the points where $z = 0$ form a line across the plane.
-On one side the neuron outputs zero.
-On the other side its output rises with distance from the line.
+On one side the neuron outputs zero, and on the other its output rises with distance from the line.
 I picture ReLU as folding the plane along that line.
 
 ::: eli5
@@ -121,7 +113,7 @@ Training sets the weights and bias, and so decides what each neuron detects.
 ## Layers, and why the bend matters
 
 A *layer* is many neurons reading the same input.
-Stack their weight vectors as the rows of a matrix $W$ and their biases into a vector $b$, and the whole layer is one line:
+Stack their weight vectors as the rows of a matrix $W$ and their biases into a vector $b$, and you can write the layer in one line:
 
 $$
 h = \mathrm{ReLU}(W x + b)
@@ -149,12 +141,10 @@ W_2 (W_1 x + b_1) + b_2 = (W_2 W_1)\, x + (W_2 b_1 + b_2)
 $$
 
 That's one matrix times $x$ plus one bias, which is a single linear layer.
-The same expansion works for any number of layers.
-So a stack of linear layers can never compute anything that one linear layer can't.
+The same expansion works for any number of layers, so a stack of linear layers can never compute anything that one linear layer can't.
 
 XOR is the standard example of something a linear function can't do.
-It takes two inputs that are each 0 or 1.
-It outputs 1 when exactly one of them is 1.
+It takes two inputs that are each 0 or 1 and outputs 1 when exactly one of them is 1.
 
 Suppose a linear function $f(x) = a \cdot x + c$ fit it, with outputs above 0.5 meaning 1 and below meaning 0.
 Add up its values at the two corners where XOR is 1: $f(0, 1) + f(1, 0) = a_1 + a_2 + 2c$.
@@ -175,12 +165,11 @@ Set $h_1 = \mathrm{ReLU}(x_1 + x_2)$, $h_2 = \mathrm{ReLU}(x_1 + x_2 - 1)$ and $
 <figcaption>A hand-built XOR network. h2 stays at zero until both inputs are on, then cancels h1.</figcaption>
 </figure>
 
-Both hidden units read the same sum $x_1 + x_2$, so you can draw the whole network along that one axis.
+Both hidden units read the same sum $x_1 + x_2$, so you can draw the network along that one axis.
 
 <figure class="widget demo" id="demo-xor"></figure>
 
-Nobody builds networks by hand like this.
-In practice you start from random weights and let gradient descent find good ones, and that needs the gradient.
+Nobody builds networks by hand like this: in practice you start from random weights and let gradient descent find good ones, and that needs the gradient.
 
 ::: eli5
 Without the ReLU bend, any number of layers multiplies out to one straight-line layer, so stacking them gains nothing.
@@ -191,13 +180,10 @@ With it, even two hidden units can compute XOR, which no straight-line function 
 
 Gradient descent needs $\partial L / \partial \theta$ for every parameter $\theta$ (every entry of $W_1$, $b_1$, $W_2$ and $b_2$).
 
-The loss $L$ here is the squared error $(\hat y - y)^2$ between the output $\hat y$ and the target $y$ for a single input.
-It's the squared miss that the [mean squared error](../04-gradient-descent/#a-loss-is-one-number-for-how-wrong) in unit 4 averages over points.
-Unit 5 trained its classifier with [log loss](../05-classification/#log-loss) because its output was a probability.
-This network's output can be any number, so squared error is the simpler fit.
+The loss $L$ here is the squared error $(\hat y - y)^2$ between the output $\hat y$ and the target $y$ for a single input, the squared miss that the [mean squared error](../04-gradient-descent/#a-loss-is-one-number-for-how-wrong) in unit 4 averages over points.
+Unit 5 trained its classifier with [log loss](../05-classification/#log-loss) because its output was a probability, but this network's output can be any number, so squared error is the simpler fit.
 
-The [chain rule](../02-gradients/#the-rules-you-need) says how to get the gradient.
-A nudge to a weight travels forward through the network, and the rates of change along the way multiply.
+The [chain rule](../02-gradients/#the-rules-you-need) says how to get the gradient: a nudge to a weight travels forward through the network, and the rates of change along the way multiply.
 
 To use the chain rule step by step, break the network into a *computational graph*.
 Each node in the graph computes one simple thing from the nodes feeding into it: a weighted sum, a ReLU, the loss.
@@ -221,7 +207,7 @@ Read it right to left through the network: $\partial L / \partial \hat y$ is the
 There are only three local derivatives to know.
 
 - For the loss, it's $2(\hat y - y)$.
-- For a weighted sum, the derivative with respect to an input is that input's weight. With respect to a weight, it's the input that weight multiplies.
+- For a weighted sum, the derivative with respect to an input is that input's weight, and with respect to a weight it's the input that weight multiplies.
 - For ReLU, it's 1 if $z > 0$ and 0 otherwise.
 
 <figure class="widget" id="backprop-steps">
@@ -229,17 +215,13 @@ There are only three local derivatives to know.
 </figure>
 
 Two things make this cheap.
-First, every local derivative uses a value the forward pass already computed.
-The ReLU step reads $z$, the gradient for $W_2$ reads $h$, and the gradient for $W_1$ reads $x$.
-Second, each node's gradient is computed once and then shared by everything to its left.
-So one backward pass gets every weight's gradient for a small multiple of the cost of one forward pass.
+First, every local derivative uses a value the forward pass already computed: the ReLU step reads $z$, the gradient for $W_2$ reads $h$, and the gradient for $W_1$ reads $x$.
+Second, each node's gradient is computed once and then shared by everything to its left, so one backward pass gets every weight's gradient for a small multiple of the cost of one forward pass.
 
-At step 13 in the widget, the gradient into $z_2$ is 0, because $z_2$ was negative and ReLU passed nothing on.
-So neither weight into $z_2$ learns anything from this example.
-A hidden unit whose $z$ is negative for every training input gets no gradient at all and can never recover.
-That's called a *dead unit*.
+At step 13 in the widget, the gradient into $z_2$ is 0 because $z_2$ was negative and ReLU passed nothing on, so neither weight into $z_2$ learns anything from this example.
+A hidden unit whose $z$ is negative for every training input gets no gradient at all and can never recover, which is called a *dead unit*.
 
-Written for a whole layer at once, the backward pass is four lines:
+Written in matrix form for a layer, the backward pass is four lines:
 
 $$
 \frac{\partial L}{\partial W_2} = \frac{\partial L}{\partial \hat y}\, h^\top, \qquad
@@ -259,13 +241,12 @@ The third is the ReLU step: $[z > 0]$ is the vector with a 1 where $z$ is positi
 The fourth gives each weight in $W_1$ the gradient at its $z$ times the input it multiplied.
 :::
 
-They're the local-derivative rules above, applied to every unit of a layer at once.
-The bias gradients are $\partial L / \partial \hat y$ and $\partial L / \partial z$ themselves.
+They're the local-derivative rules above, applied to every unit of a layer at once, and the bias gradients are $\partial L / \partial \hat y$ and $\partial L / \partial z$ themselves.
 The worked example below is these four lines in NumPy.
 
 ::: eli5
 Backpropagation finds how each weight affects the loss, for every weight at once, in one pass backward from the output.
-Each step reuses numbers saved on the way forward, so the whole job costs only a small multiple of running the network once.
+Each step reuses numbers saved on the way forward, so it costs only a small multiple of running the network once.
 :::
 
 ## Checking the gradient, then training
@@ -278,39 +259,30 @@ $$
 \frac{\partial L}{\partial \theta_i} \approx \frac{L(\theta_i + \varepsilon) - L(\theta_i - \varepsilon)}{2\varepsilon}
 $$
 
-It nudges one parameter $\theta_i$ up and down by a tiny $\varepsilon$ and leaves the rest alone.
-Then it divides the change in the loss by $2\varepsilon$, the distance between the two nudges.
-That costs two forward passes per parameter.
-It's fine for spot-checking a few weights and far too slow for training.
+It nudges one parameter $\theta_i$ up and down by a tiny $\varepsilon$, leaving the rest alone, and divides the change in the loss by $2\varepsilon$, the distance between the two nudges.
+That costs two forward passes per parameter, which is fine for spot-checking a few weights and far too slow for training.
 
-The demo runs the check on one weight of the backprop network above: the first entry of $W_1$, which starts at 0.5.
-Backprop said its gradient is −1.
+The demo runs the check on one weight of the backprop network above: the first entry of $W_1$, which starts at 0.5 and has a backprop gradient of −1.
 
 <figure class="widget demo" id="demo-gradcheck"></figure>
 
-Training then repeats three steps.
-Run the forward pass on all four XOR inputs.
-Run the backward pass.
-Apply the [update rule](../04-gradient-descent/#walk-downhill) $\theta \leftarrow \theta - \eta \nabla L$, which moves every parameter a step of size $\eta$ (the learning rate) against its gradient.
+Training then repeats three steps: run the forward pass on all four XOR inputs, run the backward pass, and apply the [update rule](../04-gradient-descent/#walk-downhill) $\theta \leftarrow \theta - \eta \nabla L$, which moves every parameter a step of size $\eta$ (the learning rate) against its gradient.
 
 <figure class="widget" id="xor-training">
 <figcaption>The worked example's network learning XOR live, with η = 0.1. Blue shading is where the output ŷ is above 0.5 and orange is where it is below, so XOR is learned when every dot sits on its own color. Dashed lines are the hidden units' folds (where z = 0). Try 1 and 2 hidden units, pressing New start a few times at each.</figcaption>
 </figure>
 
-The output is a sum of folded planes.
-So the blue region always has straight edges that only bend where a dashed line crosses.
+The output is a sum of folded planes, so the blue region always has straight edges that only bend where a dashed line crosses.
 
 With one hidden unit it never fits.
-The output only changes as you move along one direction in the plane, so the 0.5 boundary is a single straight line.
-The XOR argument above showed no line works.
+The output only changes as you move along one direction in the plane, so the 0.5 boundary is a single straight line, and the XOR argument above showed no line works.
 
-Two units are enough in principle (the hand-built network uses two).
-But from a random start, gradient descent often gets stuck with a dead unit or a bad fold.
+Two units are enough in principle (the hand-built network uses two), but from a random start gradient descent often gets stuck with a dead unit or a bad fold.
 When I pressed New start 20 times at each size and ran 1,000 steps, the network solved it 4 times with two hidden units, 12 times with three, and all 20 times with eight.
 
 ::: eli5
 A slightly wrong gradient often still makes the loss go down, so a falling loss doesn't prove backprop is right.
-The check is to nudge one weight a tiny bit, see how the loss actually moves, and compare that with backprop's answer.
+The check is to nudge one weight a tiny bit, see how the loss moves, and compare that with backprop's answer.
 It's far too slow to train with, but fine for spot-checking a few weights.
 :::
 
@@ -378,8 +350,7 @@ backprop: 0.062015460943072497  finite difference: 0.06201546093320687
 ```
 
 The two gradients agree to ten decimal places, so the backward pass is right before any training happens.
-The loss falls from 0.374618 to below 0.0001 by step 300.
-The four outputs round to 0, 1, 1, 0, which is XOR.
+The loss falls from 0.374618 to below 0.0001 by step 300, and the four outputs round to 0, 1, 1, 0, which is XOR.
 
 ::: real-world
 - **One line in PyTorch.** When training code calls `loss.backward()`, the library runs backpropagation over the computational graph it recorded during the forward pass. Nobody writes the backward pass by hand anymore.

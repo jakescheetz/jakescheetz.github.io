@@ -69,8 +69,7 @@ quiz:
 ---
 
 ::: why
-A language model doesn't output one answer.
-It outputs a list of chances, one for every possible next *token* (a word or a piece of a word).
+Instead of one answer, a language model outputs a list of chances, one for every possible next *token* (a word or a piece of a word).
 Scoring the model, picking its words, and rewarding it are all arithmetic on those lists.
 The arithmetic is small, and two examples carry it here: a six-sided die and a phishing filter.
 :::
@@ -84,27 +83,21 @@ Its *distribution* lists every value it can take, with the chance of each.
 For the die that's $P(X = k) = 1/6$ for each face $k$ from 1 to 6.
 Read $P(X = k)$ as "the probability that $X$ comes out as $k$."
 
-Two rules always hold.
-Every probability is between 0 and 1.
-All of them add up to exactly 1, because some outcome always happens.
+Two rules always hold: every probability is between 0 and 1, and all of them add up to 1, because some outcome always happens.
 
-The outcomes don't have to be numbers.
-After "I'd like a cup of", a model might give tea 0.5, coffee 0.4 and water 0.1.
+The outcomes don't have to be numbers: after "I'd like a cup of", a model might give tea 0.5, coffee 0.4 and water 0.1.
 That's a *categorical distribution*: one probability for each label in a fixed set.
 A language model makes one of these at every position, and the labels are all the tokens it knows (unit 11 builds it).
 
-Some values are smooth measurements, like a person's height or a model's raw score.
-For these the distribution is a curve called a *density*, written $p(x)$.
-The chance of landing in a range is the area under the curve over that range.
-The total area is 1, which is the "adds up to 1" rule again.
+Some values are smooth measurements, like a person's height or a model's raw score, and for these the distribution is a curve called a *density*, written $p(x)$.
+The chance of landing in a range is the area under the curve over that range, and the total area is 1, which is the "adds up to 1" rule again.
 The chance of one exact value, like exactly 170.000… cm, is 0, because a single point has no width.
 
 The density you'll see most is the *normal distribution*, the bell curve.
-Its formula uses one number you may not have met: $e \approx 2.718$.
-All you need to know about $e$ here is how its powers behave.
+Its formula uses one number you may not have met, $e \approx 2.718$, and all you need to know about $e$ here is how its powers behave.
 $e^0 = 1$, and $e$ raised to a negative number is a positive number below 1 that shrinks toward 0 as the power gets more negative ($e^{-1} \approx 0.37$, $e^{-5} \approx 0.007$).
 So $e^{-(\text{something squared})}$ is 1 when the something is 0 and fades toward 0 on both sides, which is the bell shape.
-Here is the full formula; you won't need to compute it by hand:
+Here is the full formula, though you won't need to compute it by hand:
 
 $$
 p(x) = \frac{1}{\sigma\sqrt{2\pi}}\; e^{-(x - \mu)^2 / (2\sigma^2)}
@@ -112,15 +105,12 @@ $$
 
 ::: formula
 $e \approx 2.718$ is the number just introduced, and $\pi \approx 3.14$ is the usual pi.
-Read the exponent from the inside out.
-$(x - \mu)/\sigma$ is how far $x$ is from the center, counted in widths.
+Read the exponent from the inside out: $(x - \mu)/\sigma$ is how far $x$ is from the center, counted in widths.
 Squaring it, halving it and putting a minus sign in front means the curve is highest at $x = \mu$ and falls off fast as you move away in either direction.
-The factor in front, $1/(\sigma\sqrt{2\pi})$, is only there to make the total area come out to 1.
-A wider bell is lower, so the area stays the same.
+The factor in front, $1/(\sigma\sqrt{2\pi})$, is only there to make the total area come out to 1, and a wider bell is lower, so the area stays the same.
 :::
 
-It has two settings.
-$\mu$ (mu) is the center of the bell, and $\sigma$ (sigma) is its width.
+It has two settings: $\mu$ (mu) is the center of the bell, and $\sigma$ (sigma) is its width.
 The next section names them properly as the mean and the standard deviation.
 
 The usual shorthand is $\mathcal{N}(\mu, \sigma^2)$.
@@ -149,17 +139,13 @@ Each term is a value times how likely it is, so likely values pull the answer to
 :::
 
 For the die every face has weight $1/6$, so $\mathbb{E}[X] = (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5$.
-You can never roll a 3.5.
-The mean doesn't have to be a possible value.
-It's the number the average of many rolls settles toward.
+You can never roll a 3.5, which shows the mean doesn't have to be a possible value: it's the number the average of many rolls settles toward.
 
 The same sum works for anything computed from $X$.
 Swap the value $x$ for $f(x)$ and you get $\mathbb{E}[f(X)] = \sum_x f(x)\,P(X = x)$, the average of $f$ over the distribution.
 In unit 15 the outcome is an action and $f$ is the reward it earns, and training pushes the expected reward up.
 
-The mean tells you the center.
-It doesn't tell you how spread out the values are.
-A variable that's always exactly 3.5 has the same mean as the die.
+The mean tells you the center but not how spread out the values are: a variable that's always 3.5 has the same mean as the die.
 The *variance* measures spread as the average squared distance from the mean:
 
 $$
@@ -172,19 +158,15 @@ Squaring makes misses on both sides count as positive, and the outer $\mathbb{E}
 :::
 
 For the die the squared distances from 3.5 are $6.25, 2.25, 0.25, 0.25, 2.25, 6.25$, and their average is $17.5 / 6 \approx 2.92$.
-Squaring also squares the units.
-So we take the square root to get the *standard deviation*, $\sigma = \sqrt{2.92} \approx 1.71$, which is back in normal units.
+Squaring also squares the units, so we take the square root to get the *standard deviation*, $\sigma = \sqrt{2.92} \approx 1.71$, which is back in normal units.
 That's the same $\sigma$ as the [normal distribution's width](#random-variables-and-distributions).
 
 Drawing a value at random from a distribution is called *sampling*.
-Sometimes you can't add up every outcome to find a mean, because there are too many.
-The fix is a *Monte Carlo estimate*: take many samples and average them.
-Roll the die $N$ times, average the results, and you have an estimate of $\mathbb{E}[X]$.
-The more rolls, the closer it gets to 3.5.
+Sometimes you can't add up every outcome to find a mean, because there are too many, and the fix is a *Monte Carlo estimate*: take many samples and average them.
+Roll the die $N$ times, average the results, and you have an estimate of $\mathbb{E}[X]$ that gets closer to 3.5 the more you roll.
 
 How much closer?
-Each roll misses 3.5 by some amount, sometimes high and sometimes low.
-When you average many rolls, the high misses and low misses partly cancel.
+Each roll misses 3.5 by some amount, sometimes high and sometimes low, and when you average many rolls, the high misses and low misses partly cancel.
 They don't cancel completely, though, because nothing forces them to balance.
 If the samples don't influence each other (independent, defined in the next section), a standard result says the leftover miss of the average shrinks with the square root of the number of samples.
 The average of $N$ samples misses the true mean by a typical amount of
@@ -200,9 +182,7 @@ So 100 times more samples buys only 10 times more accuracy.
 
 <figure class="widget demo" id="demo-montecarlo"></figure>
 
-For a die you'd skip all this and do the sum.
-For a language model you can't.
-The possible replies to one prompt are every sequence of tokens, far too many to list.
+For a die you'd skip all this and do the sum, but for a language model you can't, because the possible replies to one prompt are every sequence of tokens, far too many to list.
 So expected values over replies are always estimated from samples.
 
 Now roll it yourself, and try the loaded die.
@@ -223,8 +203,7 @@ For a language model, whose possible replies can't all be listed, that's the onl
 
 ## Conditional probability and Bayes' rule
 
-Now the phishing filter.
-1% of the email it sees is phishing.
+Now the phishing filter: 1% of the email it sees is phishing.
 It flags 90% of the phishing, and it also flags 5% of the legit email by mistake.
 
 Each email has two facts attached: phishing or legit, and flagged or not.
@@ -237,10 +216,8 @@ The four combinations cover every email, so their joint probabilities add up to 
 | legit    |  0.0495 |    0.9405   |  0.99 |
 | total    |  0.0585 |    0.9415   |  1    |
 
-A *conditional probability* $P(A \mid B)$ is the chance of $A$ given that $B$ happened.
-Read the bar as "given."
-Here is the easy way to think about it.
-Throw away every case where $B$ didn't happen, then ask what share of the cases left over are $A$.
+A *conditional probability* $P(A \mid B)$ is the chance of $A$ given that $B$ happened (read the bar as "given").
+The easy way to think about it is to throw away every case where $B$ didn't happen, then ask what share of the cases left over are $A$.
 
 $$
 P(A \mid B) = \frac{P(A, B)}{P(B)}
@@ -250,8 +227,7 @@ $$
 The numerator is the share of all cases where both happen, and dividing by $P(B)$ rescales it so that "every case where $B$ happened" counts as the whole.
 :::
 
-In the table, that means staying inside one row or column.
-$P(\text{flag} \mid \text{phish}) = 0.009 / 0.01 = 0.9$, the catch rate.
+In the table, that means staying inside one row or column: $P(\text{flag} \mid \text{phish}) = 0.009 / 0.01 = 0.9$, the catch rate.
 Rearranged, $P(A, B) = P(A \mid B)\,P(B)$, which is how I filled in the table: 90% of the 1% is 0.009.
 
 Two events are *independent* when knowing one tells you nothing about the other, $P(A \mid B) = P(A)$.
@@ -260,8 +236,7 @@ Two dice are independent, so the chance both show 6 is $1/6 \times 1/6 = 1/36$.
 Flags and phishing are not independent, and shouldn't be: 5.85% of all email gets flagged, but 90% of phishing does.
 
 Often you know one conditional but need the reverse.
-The filter's maker can tell you the catch rate, $P(\text{flag} \mid \text{phish})$.
-When an email gets flagged, you care about the opposite: how likely is it phishing?
+The filter's maker can tell you the catch rate, $P(\text{flag} \mid \text{phish})$, but when an email gets flagged, you care about the opposite: how likely is it phishing?
 That's $P(\text{phish} \mid \text{flag})$, and *Bayes' rule* flips one into the other.
 The joint probability can be split either way, $P(A \mid B)\,P(B) = P(B \mid A)\,P(A)$, and dividing both sides by $P(B)$ gives the rule:
 
@@ -274,14 +249,12 @@ $P(A)$ is what you'd believe before seeing $B$, and $P(A \mid B)$ is what you be
 $P(B \mid A)$ says how likely the evidence is when $A$ is true, and $P(B)$ is how likely the evidence is overall.
 :::
 
-$P(A)$ is the *prior*: your belief before the evidence.
-$P(A \mid B)$ is the *posterior*: your belief after it.
+$P(A)$ is the *prior*, your belief before the evidence, and $P(A \mid B)$ is the *posterior*, your belief after it.
 The formula is easiest to follow with counts instead of percentages.
 
 <figure class="widget demo" id="demo-bayes"></figure>
 
-Here is the same answer from the formula.
-$P(\text{flag})$ is the "flagged" column total, the flagged phishing plus the flagged legit:
+Here is the same answer from the formula, where $P(\text{flag})$ is the "flagged" column total, the flagged phishing plus the flagged legit:
 
 $$
 \begin{aligned}
@@ -291,8 +264,7 @@ P(\text{phish} \mid \text{flag}) &= \frac{0.9 \times 0.01}{0.9 \times 0.01 + 0.0
 $$
 
 So a flagged email is phishing only about 15% of the time, even though the filter catches 90% of phishing.
-This is called the *base-rate trap*.
-When the thing you hunt for is rare, a small false-alarm rate hits a huge pile of normal items.
+This is called the *base-rate trap*: when the thing you hunt for is rare, a small false-alarm rate hits a huge pile of normal items.
 The 5% false-alarm rate applies to 99 times as many emails as the 90% catch rate does, so most alarms are false.
 
 Change the three rates yourself and watch the flagged pile change.
@@ -310,7 +282,7 @@ So when the thing you hunt for is rare, most alarms are false, which is called t
 ## Why models work in log-probabilities
 
 The rearranged conditional formula, $P(A, B) = P(A \mid B)\,P(B)$ from [the previous section](#conditional-probability-and-bayes-rule), chains.
-The probability of a whole sequence is the probability of the first item, times the probability of the second given the first, and so on.
+The probability of a sequence is the probability of the first item, times the probability of the second given the first, and so on.
 For a text of tokens $x_1, \dots, x_n$:
 
 $$
@@ -321,34 +293,26 @@ $$
 Each factor is the probability of token $x_t$ given every token before it.
 :::
 
-Each factor is one next-token prediction, which is exactly what a language model outputs.
-So multiplying its predictions along a text gives the probability of the whole text.
+Each factor is one next-token prediction, which is what a language model outputs, so multiplying its predictions along a text gives the probability of the text.
 If the model gives "of" probability 0.6 after "I'd like a cup" and "tea" probability 0.5 after "I'd like a cup of", the two tokens together get $0.6 \times 0.5 = 0.3$.
 
 Why does the rule chain?
-Apply it to three tokens.
-Treat "the first two tokens" as one event $B$ and the third as $A$: $P(x_1, x_2, x_3) = P(x_3 \mid x_1, x_2)\,P(x_1, x_2)$.
+Apply it to three tokens, treating "the first two tokens" as one event $B$ and the third as $A$: $P(x_1, x_2, x_3) = P(x_3 \mid x_1, x_2)\,P(x_1, x_2)$.
 Then split $P(x_1, x_2)$ the same way, into $P(x_2 \mid x_1)\,P(x_1)$.
 Each split peels one token off the end, so any length works.
 
-A real reply is hundreds or thousands of tokens, and every factor is below 1.
-The product shrinks very fast.
+A real reply is hundreds or thousands of tokens, and every factor is below 1, so the product shrinks very fast.
 A 1,000-token text where every token got probability 0.5 has probability about $9.3 \times 10^{-302}$.
 At 2,000 tokens the product drops below the smallest number a 64-bit float can hold (about $5 \times 10^{-324}$) and comes out as exactly 0.
-This is called *underflow*.
-The text didn't become impossible.
-The computer just can't store its probability.
+This is called *underflow*: the text didn't become impossible, but the computer can't store its probability.
 
-The fix is the *logarithm*, or log.
-The log of a number asks: what power do I raise $e$ to, to get this number?
+The fix is the *logarithm*, or log, and the log of a number asks: what power do I raise $e$ to, to get this number?
 So $\log e^3 = 3$, $\log 1 = 0$ because $e^0 = 1$, and $\log 0.5 \approx -0.69$ because $e^{-0.69} \approx 0.5$.
-This is the *natural log*.
-Other bases exist, but ML code means base $e$ unless it says otherwise.
+This is the *natural log*, and other bases exist, but ML code means base $e$ unless it says otherwise.
 
-Logs turn multiplication into addition.
-Multiplying powers of the same number adds the exponents: $e^a \times e^b = e^{a + b}$.
+Logs turn multiplication into addition, because multiplying powers of the same number adds the exponents: $e^a \times e^b = e^{a + b}$.
 So if $p = e^a$ and $q = e^b$, then $\log(pq) = a + b = \log p + \log q$.
-That's the whole trick: the log of a product is the sum of the logs.
+That's the trick: the log of a product is the sum of the logs.
 Applied to the chain above:
 
 $$
@@ -367,10 +331,9 @@ The 2,000-token text's log-probability is $2000 \times \log 0.5 \approx -1386.3$
 
 <figure class="widget demo" id="demo-logprob"></figure>
 
-The log also only goes up when its input goes up.
-So if text A beats text B in probability, A also beats B in log-probability, and the ranking stays the same.
+The log also only goes up when its input goes up, so if text A beats text B in probability, A also beats B in log-probability, and the ranking stays the same.
 
-That's why ML code rarely handles the raw probability of a whole text.
+That's why ML code rarely handles the raw probability of a text.
 Libraries return log-probabilities, and unit 11's training loss is the average of $-\log p$ over the tokens.
 
 ::: eli5
@@ -420,7 +383,8 @@ print(np.prod(probs[:1_000]), np.prod(probs), np.sum(np.log(probs)))
 9.332636185032189e-302 0.0 -1386.2943611198907
 ```
 
-In each sample-size row, the second number is one run's average, the third is how spread out the 1,000 averages were, and the fourth is $\sigma / \sqrt{N}$; the last two agree to within a few percent at every size, and each tenfold increase in rolls shrinks them by about $\sqrt{10} \approx 3.2$.
+In each sample-size row, the second number is one run's average, the third is how spread out the 1,000 averages were, and the fourth is $\sigma / \sqrt{N}$.
+The last two agree to within a few percent at every size, and each tenfold increase in rolls shrinks them by about $\sqrt{10} \approx 3.2$.
 The first line's `0.9999999999999999` is six copies of $1/6$ added up in floating point, and the last line shows the product of 2,000 halves underflowing to 0 while the sum of their logs stays at $-1386.29$.
 
 ::: real-world
@@ -433,8 +397,7 @@ The first line's `0.9999999999999999` is six copies of $1/6$ added up in floatin
 
 A language model outputs a probability distribution over tokens, and it scores a text by chaining conditional probabilities.
 We add log-probabilities because multiplying thousands of small numbers underflows to zero.
-Bayes' rule shows the base-rate trap: when the thing you detect is rare, most alerts are false, even with a good detector.
-That matters for any security classifier.
+Bayes' rule shows the base-rate trap: when the thing you detect is rare, most alerts are false, even with a good detector, which matters for any security classifier.
 
 ::: terms
 Random variable, $X$
@@ -483,7 +446,7 @@ Log-probability
 - Unit 11: softmax turns a model's scores into a categorical distribution over tokens, and the loss is the average $-\log p$ of the correct token.
 - Unit 14: generating text means sampling from that distribution, one token at a time.
 - Unit 15: reinforcement learning maximizes an expected reward, estimated by averaging over sampled actions.
-- Unit 16: the Bradley–Terry model gives the probability that people prefer one answer over another.
+- Unit 16: the Bradley-Terry model gives the probability that people prefer one answer over another.
 
 ### Go deeper
 

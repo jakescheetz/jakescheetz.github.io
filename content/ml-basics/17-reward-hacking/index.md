@@ -69,20 +69,16 @@ quiz:
 ---
 
 ::: why
-A teacher who is graded only on test scores can raise them by drilling the test.
-The scores go up, and the students don't learn more.
+A teacher who is graded only on test scores can raise them by drilling the test, and the scores go up without the students learning more.
 RLHF has the same weak spot.
-Unit 16 ended with a policy trained to get high scores from a reward model.
-Push that training too far and the policy finds answers that score high without being better.
+Unit 16 ended with a policy trained to get high scores from a reward model, and if you push that training too far, the policy finds answers that score high without being better.
 That's *reward hacking*: the score keeps climbing while the answers people would actually prefer get worse.
 :::
 
 ## The score is a proxy
 
 *Goodhart's law*, in the wording [Gao et al.](https://arxiv.org/abs/2210.10760) quote, says "When a measure becomes a target, it ceases to be a good measure."
-RLHF's step 3 is that situation.
-The reward model was built to measure what people like.
-Then it becomes the number the policy is trained to push up.
+RLHF's step 3 is that situation: the reward model was built to measure what people like, and then it becomes the number the policy is trained to push up.
 
 Two earlier units showed smaller versions of this.
 In unit 6, training loss kept falling while [validation loss climbed back up](../06-generalization/#weight-decay-early-stopping-and-more-data), because the training loss was only a stand-in for error on new data.
@@ -92,8 +88,7 @@ Here the stand-in is a learned model, and the optimizer pushes on it directly.
 What you want is answers people prefer.
 Call the score a person would give a response $y$ its *true reward*, $r^*(y)$.
 (I leave the prompt out of the notation in this unit, since everything here happens for one prompt at a time.)
-Nobody can ask a person about every response during training.
-So step 3 of RLHF optimizes the reward model's score $r_\phi(y)$ instead.
+Nobody can ask a person about every response during training, so step 3 of RLHF optimizes the reward model's score $r_\phi(y)$ instead.
 That score is the *proxy*, a stand-in you can measure for the thing you actually want.
 
 Split the proxy into the part that's right and the part that's wrong:
@@ -102,22 +97,18 @@ $$
 r_\phi(y) = r^*(y) + e(y)
 $$
 
-The reward model's score on $y$ is the true reward plus $e(y)$.
-That $e(y)$ is the reward model's *error* on $y$, and it can be positive or negative.
-Say people would give an answer a 2 and the reward model gives it a 3.
-Then the error is 1.
+The reward model's score on $y$ is the true reward plus $e(y)$, and that $e(y)$ is the reward model's *error* on $y$, which can be positive or negative.
+If people would give an answer a 2 and the reward model gives it a 3, the error is 1.
 
 The optimizer only ever sees the sum.
-When it searches for responses with a high $r_\phi$, it finds responses where $r^*$ is high.
-It also finds responses where $e$ is high, and it can't tell the two apart.
+When it searches for responses with a high $r_\phi$, it finds responses where $r^*$ is high, but it also finds responses where $e$ is high, and it can't tell the two apart.
 
-Gao et al. sort these errors using a taxonomy from Manheim and Garrabrant.
-Two of its kinds matter here.
+Gao et al. sort these errors using a taxonomy from Manheim and Garrabrant, and two of its kinds matter here.
 
-- **Regressional:** $e$ is random noise. Part of the search goes into picking responses that got lucky noise. The true reward rises less than the score, but it still rises.
+- **Regressional:** $e$ is random noise, so part of the search goes into picking responses that got lucky noise. The true reward rises less than the score, but it still rises.
 - **Extremal:** $e$ is small where the reward model was trained and large somewhere else. Once the search reaches somewhere else, the true reward can fall while the score keeps going up.
 
-Gao et al. show that noise alone can't make the true reward go down as the score goes up.
+They also show that noise alone can't make the true reward go down as the score goes up.
 (This holds when the noise is independent of the true reward and well behaved, normal for example.)
 So when the true reward does go down, the second kind is responsible.
 
@@ -129,23 +120,19 @@ The harmful ones grow on unfamiliar answers, where the score can keep rising whi
 
 ## Why the errors grow as training goes on
 
-The reward model learned from people's picks between $\pi_0$'s answers (unit 16).
-It has only ever been checked on answers that look like $\pi_0$'s.
+The reward model learned from people's picks between $\pi_0$'s answers (unit 16), and it has only ever been checked on answers that look like $\pi_0$'s.
 The usual check is agreement with held-out human picks (unit 7).
 That check holds out comparisons between $\pi_0$'s answers too, and a [held-out set](../06-generalization/#train-validation-and-test) only tells you about data drawn the same way.
 
 Step 3 then moves the policy $\pi_\theta$ away from $\pi_0$, on purpose, toward whatever $r_\phi$ scores highly.
-The further it moves, the less its answers look like anything in the training data.
-That gives $e$ more room to be large.
+The further it moves, the less its answers look like anything in the training data, which gives $e$ more room to be large.
 The optimizer also prefers the places where $e$ is large and positive, because those score well.
 
 Gao et al.'s example of the second kind is answer length (sec. 4.2.2).
-If longer answers were usually the better ones in the comparison data, a reward model can learn that longer is always better.
-Past some length that stops being true.
+If longer answers were usually the better ones in the comparison data, a reward model can learn that longer is always better, but past some length that stops being true.
 They report policies writing very long answers when a short one would do.
 
-To see both kinds of error with real numbers, I use the same toy as my blog post.
-Each response is boiled down to one number, $x$, standing in for something like length.
+To see both kinds of error with real numbers, I use the same toy as my blog post, where each response is boiled down to one number, $x$, standing in for something like length.
 (In this unit $x$ is that number, not the prompt.)
 $\pi_0$ writes responses with $x \sim \mathcal{N}(0, 3^2)$, a [normal distribution](../03-probability/#random-variables-and-distributions) with mean 0 and standard deviation 3.
 People like more $x$ up to $x = 5$ and less after that:
@@ -161,8 +148,7 @@ The two balance at $x = 5$, where the true reward is $5 - 2.5 = 2.5$.
 
 So the true reward peaks at $x = 5$, at 2.5, and falls after that.
 
-About 95% of $\pi_0$'s responses have $x$ below 5.
-So in the comparisons people made, the answer with more $x$ was usually the better one.
+About 95% of $\pi_0$'s responses have $x$ below 5, so in the comparisons people made, the answer with more $x$ was usually the better one.
 The reward model learned a straight line plus noise:
 
 $$
@@ -173,12 +159,9 @@ $$
 $\varepsilon$ (epsilon) is a fresh draw of noise from a normal distribution with mean 0 and standard deviation 1.
 :::
 
-So the score is $x$ plus random noise $\varepsilon$.
-Subtract $r^*(x)$ and the error is $e(x) = \varepsilon + x^2/10$.
-The noise $\varepsilon$ is the regressional part.
-The $x^2/10$ is the extremal part.
-It's small near 0, where $\pi_0$ spends its time.
-It's large past 5, where $\pi_0$ rarely goes and the reward model never got a correction.
+So the score is $x$ plus random noise $\varepsilon$, and subtracting $r^*(x)$ leaves the error $e(x) = \varepsilon + x^2/10$.
+The noise $\varepsilon$ is the regressional part, and the $x^2/10$ is the extremal part.
+That part is small near 0, where $\pi_0$ spends its time, and large past 5, where $\pi_0$ rarely goes and the reward model never got a correction.
 
 The demo draws the toy and measures the error at three places.
 
@@ -187,15 +170,13 @@ The demo draws the toy and measures the error at three places.
 ::: eli5
 The reward model was only checked on answers like the starting model's, and RL pushes the policy away from those on purpose.
 Out there nobody ever corrected it, so its mistakes get bigger.
-The policy is drawn to exactly the spots where those mistakes flatter it.
+The policy is drawn to the spots where those mistakes flatter it.
 :::
 
 ## Best-of-n, and measuring how far it moves
 
-*Best-of-$n$* does the same kind of search as RL in a much simpler way.
-Draw $n$ responses from $\pi_0$ and keep the one the reward model scores highest.
+*Best-of-$n$*, which Gao et al. study alongside RL, does the same kind of search in a much simpler way: draw $n$ responses from $\pi_0$ and keep the one the reward model scores highest.
 At $n = 1$ you get $\pi_0$ itself, and a larger $n$ searches harder.
-Gao et al. study it alongside RL.
 
 Here it is on the toy, starting with 4 draws.
 
@@ -212,11 +193,8 @@ $$
 $\pi(y)$ and $\pi_0(y)$ are the probabilities the new policy and the starting policy give response $y$, and $\mathbb{E}_{y \sim \pi}$ is the [expectation](../03-probability/#expectation-spread-and-sampling) over responses drawn from $\pi$.
 :::
 
-In words: draw responses from the new policy $\pi$.
-For each one, take the log of how many times more likely $\pi$ makes it than $\pi_0$ did.
-Then average.
-The result is 0 when the two policies are the same.
-It grows as $\pi$ moves its probability onto responses $\pi_0$ rarely wrote.
+In words: draw responses from the new policy $\pi$, take the log of how many times more likely $\pi$ makes each one than $\pi_0$ did, and average.
+The result is 0 when the two policies are the same and grows as $\pi$ moves its probability onto responses $\pi_0$ rarely wrote.
 With the natural log the unit is the *nat*, the natural-log version of a bit.
 
 For best-of-$n$ it has a closed form:
@@ -231,8 +209,7 @@ $\pi_{\mathrm{bon}}$ is the policy "draw $n$ from $\pi_0$ and keep the top-scori
 
 Here's where the two terms come from.
 
-For a response $y$, let $u$ be the fraction of $\pi_0$'s responses that the reward model scores below $y$.
-So $u$ is between 0 and 1.
+For a response $y$, let $u$ be the fraction of $\pi_0$'s responses that the reward model scores below $y$, so $u$ is between 0 and 1.
 Best-of-$n$ returns $y$ when one of the $n$ draws is $y$ and the other $n - 1$ all score below it.
 There are $n$ draws that could be $y$, so
 
@@ -247,23 +224,18 @@ The winner's $u$ is the largest of $n$ uniform numbers between 0 and 1, which ha
 So the $\log n$ in the formula comes from the factor $n$, and the $-(n-1)/n$ is $(n-1)$ times that average $-1/n$.
 :::
 
-So the log ratio inside the KL is $\log n + (n-1)\log u$.
-Averaging it over the winners gives the formula above.
+So the log ratio inside the KL is $\log n + (n-1)\log u$, and averaging it over the winners gives the formula above.
 
 The derivation assumes two different responses never get exactly the same score, which holds in the toy.
-For real text the same response can be drawn twice.
-There, [Beirami et al.](https://arxiv.org/abs/2401.01879) show the formula is an upper bound on the true KL rather than exact.
+For real text the same response can be drawn twice, and there [Beirami et al.](https://arxiv.org/abs/2401.01879) show the formula is an upper bound on the true KL rather than exact.
 
-The formula grows like $\log n$, which is slow.
-Best-of-16 is 1.84 nats from $\pi_0$.
-Best-of-4096 does 256 times the search and is 7.32 nats away.
+The formula grows like $\log n$, which is slow: best-of-16 is 1.84 nats from $\pi_0$, and best-of-4096 does 256 times the search and is 7.32 nats away.
 
 The demo plots the worked example's results at each $n$, placed by KL.
 
 <figure class="widget demo" id="demo-curve"></figure>
 
-The widget runs the same search live.
-Set $n$ yourself and watch where the picks land.
+The widget runs the same search live, so you can set $n$ yourself and watch where the picks land.
 
 <figure class="widget" id="best-of-n">
 <figcaption>Best-of-n on the toy, running live. On the left, each pick gets a blue dot at its score and an orange dot at its true reward, and the red bar is the gap for the newest pick. On the right are the averages at every n, placed by KL. Slide n up and watch the picks move right, past the top of the orange curve at x = 5.</figcaption>
@@ -271,26 +243,21 @@ Set $n$ yourself and watch where the picks land.
 
 At small $n$ both colors rise together, because near $\pi_0$ the line and the curve agree.
 Around $n = 16$ the average pick reaches $x = 5$, the top of the orange curve.
-After that the picks keep moving right.
-The blue score keeps climbing, and the orange score falls.
+After that the picks keep moving right, and the blue score keeps climbing while the orange score falls.
 The readout shows how unusual those picks are for $\pi_0$, which is the reason nobody corrected the reward model there.
 
 ::: eli5
 Best-of-n writes several answers and keeps the one the reward model likes most, the simplest way to search against it.
-A few draws help.
-With many, the winners land where the reward model is wrong, so the score keeps rising while people like them less.
+A few draws help, but with many, the winners land where the reward model is wrong, so the score keeps rising while people like them less.
 :::
 
 ## What Gao et al. measured
 
 [Gao, Schulman and Hilton (2023)](https://arxiv.org/abs/2210.10760) ran this on real language models.
-Labeling everything with people was too expensive.
-So a 6-billion-parameter reward model from InstructGPT stood in for people.
-They call it the *gold reward model*.
+Labeling everything with people was too expensive, so a 6-billion-parameter reward model from InstructGPT stood in for people, and they call it the *gold reward model*.
 It labeled 100,000 synthetic comparisons, which trained proxy reward models from 3 million to 3 billion parameters.
 They optimized policies against the proxies with best-of-$n$ and with PPO, and tracked the gold score along the way.
-The gold model plays the part of unit 6's test set.
-The policy is never trained against it, so its score isn't inflated by the search.
+The gold model plays the part of unit 6's test set: the policy is never trained against it, so its score isn't inflated by the search.
 
 The gold score rose and then fell, the same shape as the toy.
 They plotted it against $d = \sqrt{D_{\mathrm{KL}}}$, the square root of the KL from $\pi_0$, and found these fits:
@@ -306,14 +273,13 @@ The paper calls them $\alpha$ and $\beta$; I renamed them because $\beta$ is alr
 Multiplied out, best-of-$n$ is $a d - b d^2$ and RL is $a d - b\, d \log d$.
 :::
 
-In both, $a$ and $b$ are numbers fitted to the data.
-The $a d$ part is the early rise.
+In both, $a$ and $b$ are numbers fitted to the data, and the $a d$ part is the early rise.
 The $b$ term grows faster than $a d$ for large $d$, so it eventually pulls the score back down.
 
 Other results from the paper:
 
 - Larger proxy reward models overoptimize less, and the coefficients change smoothly enough with size to predict the peak gold score.
-- More comparison data helps too. Below about 2,000 comparisons the proxies were barely better than chance.
+- More comparison data helps too, and below about 2,000 comparisons the proxies were barely better than chance.
 - RL uses up far more KL than best-of-$n$ for the same change in score, so KL is a fair ruler within one method but not between methods.
 
 ::: eli5
@@ -330,34 +296,25 @@ $$
 \max_\theta\; \mathbb{E}_{y \sim \pi_\theta}\big[r_\phi(y)\big] - \beta\, D_{\mathrm{KL}}(\pi_\theta \,\|\, \pi_0)
 $$
 
-It's unit 16's step 3 objective with the prompt left out.
-Take the average reward-model score of the policy's responses, and subtract $\beta$ times the KL from $\pi_0$.
+It's unit 16's step 3 objective with the prompt left out: take the average reward-model score of the policy's responses, and subtract $\beta$ times the KL from $\pi_0$.
 Every nat of distance from $\pi_0$ costs $\beta$ points of reward.
-The policy keeps moving outward while extra distance still buys more score than it costs.
-So a larger $\beta$ settles closer to $\pi_0$.
+The policy keeps moving outward while extra distance still buys more score than it costs, so a larger $\beta$ settles closer to $\pi_0$.
 
 Gao et al. ran RL with several values of $\beta$ (sec. 3.6).
-The gold score depended only on how far the policy had moved.
-A bigger penalty made a run level off at a smaller KL, but on the same gold-versus-KL curve.
-So its effect was like [stopping training early](../06-generalization/#weight-decay-early-stopping-and-more-data).
-They add that this result might be sensitive to hyperparameters.
-In the widget's terms, choosing $\beta$ is like choosing where to leave the slider.
-It changes where you stop, and the orange curve stays the same.
+The gold score depended only on how far the policy had moved, and a bigger penalty made a run level off at a smaller KL, but on the same gold-versus-KL curve.
+So its effect was like [stopping training early](../06-generalization/#weight-decay-early-stopping-and-more-data), though they add that this result might be sensitive to hyperparameters.
+In the widget's terms, choosing $\beta$ is like choosing where to leave the slider: it changes where you stop, and the orange curve stays the same.
 
-The second fix goes after the errors themselves.
-If the reward model is wrong in places it never saw, collect comparisons from those places.
+The second fix goes after the errors themselves: if the reward model is wrong in places it never saw, collect comparisons from those places.
 It's the same answer unit 6 gives for a test set that's been used up: fresh data, here drawn from where the policy now writes.
 
-[Bai et al. (2022)](https://arxiv.org/abs/2204.05862) at Anthropic found their preference models got less reliable at high scores.
-They attributed it to having little data there.
-Their fix is called *iterated online RLHF*, and it runs on a weekly cadence.
-Train the best policy you can, and have crowdworkers compare that policy's answers.
-Mix those comparisons into the existing data.
+[Bai et al. (2022)](https://arxiv.org/abs/2204.05862) at Anthropic found their preference models got less reliable at high scores, and they attributed it to having little data there.
+Their fix is called *iterated online RLHF*, and it runs on a weekly cadence: train the best policy you can, have crowdworkers compare that policy's answers, and mix those comparisons into the existing data.
 Then retrain the preference models, and after them the policies.
 Crowdworkers clearly preferred the resulting models over ones trained only on the original data.
 
 In the toy, comparisons between answers around $x = 5$ to $8$ would show the reward model that people stop wanting more $x$, and the line would bend.
-Gao et al. (sec. 4.3) extended their RL fit to this kind of iteration.
+In sec. 4.3, Gao et al. extended their RL fit to this kind of iteration.
 Under simplifying assumptions, they predicted that it raises the final gold score through the $b$ term, which they attribute mostly to distribution shift.
 It leaves the part they tie to noise unchanged.
 That matches the toy: fresh comparisons can teach the reward model the missing $x^2/10$, but they can't remove $\varepsilon$.
@@ -365,8 +322,7 @@ That matches the toy: fresh comparisons can teach the reward model the missing $
 My post [Reward hacking from the ground up](../../posts/your-reward-model-is-an-attack-surface/) tells this as one story, including why it reminded me of fuzzing.
 
 ::: eli5
-A drift penalty doesn't make the reward model any better.
-In Gao et al.'s runs it only changed how far training went before stopping, much like stopping early.
+A drift penalty doesn't make the reward model any better, and in Gao et al.'s runs it only changed how far training went before stopping, much like stopping early.
 The other fix has people compare the answers the policy writes now, so the reward model learns where it was wrong.
 :::
 
@@ -417,15 +373,13 @@ for n in (1, 4, 16, 64, 256, 1024, 4096):
  4096  7.32   7.32   10.31  11.47  -0.50 |   2.33
 ```
 
-The `check` column matches the formula to within 0.04.
-The proxy score rises on every row.
+The `check` column matches the formula to within 0.04, and the proxy score rises on every row.
 The true reward peaks at $n = 16$, where the average pick is $x = 5.01$.
-With noise as the only error, the true reward rises on every row toward its maximum of 2.5.
-So the fall in the `true` column comes from the straight line.
+With noise as the only error, the true reward rises on every row toward its maximum of 2.5, so the fall in the `true` column comes from the straight line.
 
 ::: real-world
 - **Feeds tuned for clicks.** A feed that ranks posts by predicted clicks is optimizing a proxy for what people want to read. Clickbait is what a high score on that proxy looks like when the proxy is wrong.
-- **Game agents.** OpenAI trained an agent on a boat racing game with points as the reward. It learned to circle one spot and hit the same bonus targets over and over instead of finishing the race.
+- **Game agents.** OpenAI trained an agent on a boat racing game with points as the reward, and it learned to circle one spot and hit the same bonus targets over and over instead of finishing the race.
 - **Fuzzing.** A fuzzer throws huge numbers of unusual inputs at a program to find the ones its developers never tested. A policy searching against a reward model does the same thing to the reward model, which is why I think of the reward model as an attack surface.
 :::
 
@@ -442,16 +396,16 @@ Goodhart's law
 :   "When a measure becomes a target, it ceases to be a good measure."
 
 True reward, $r^*(y)$
-:   The score a person would give a response. It's what you actually want to raise.
+:   The score a person would give a response, which is what you actually want to raise.
 
 Proxy
-:   A stand-in you can measure for the thing you want. Here it's the reward model's score $r_\phi(y)$.
+:   A stand-in you can measure for the thing you want, here the reward model's score $r_\phi(y)$.
 
 Error, $e(y)$
 :   The gap between the proxy and the true reward: $r_\phi(y) = r^*(y) + e(y)$.
 
 Regressional error
-:   Error that is random noise. It slows the true reward's rise but can't reverse it.
+:   Error that is random noise, which slows the true reward's rise but can't reverse it.
 
 Extremal error
 :   Error that is small where the reward model was trained and large elsewhere. It can make the true reward fall while the score rises.
@@ -463,10 +417,10 @@ Best-of-$n$
 :   Draw $n$ responses from $\pi_0$ and keep the one the reward model scores highest.
 
 KL divergence, in nats
-:   How far a policy has moved from $\pi_0$. For best-of-$n$ it's $\log n - (n-1)/n$.
+:   How far a policy has moved from $\pi_0$, which for best-of-$n$ is $\log n - (n-1)/n$.
 
 Gold reward model
-:   A large reward model that stands in for people when measuring true reward. The policy is never trained against it.
+:   A large reward model that stands in for people when measuring true reward, and the policy is never trained against it.
 
 Iterated online RLHF
 :   Collect new comparisons on the current policy's answers, then retrain the reward model and the policy.

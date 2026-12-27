@@ -70,17 +70,15 @@ quiz:
 
 ::: why
 Your phone keyboard guesses your next word as you type.
-A language model does the same job, and it is the only job it is trained on.
-Given the tokens so far, it puts a probability on every token that could come next.
-Training then grades those probabilities against the token that really came next.
+A language model does the same job, and it is the only job it is trained on: given the tokens so far, it puts a probability on every token that could come next.
+Training then grades those probabilities against the token that came next.
 Sampling in unit 14 and the RL units after it all work with these same probabilities.
 :::
 
 ## One score per token
 
 At the end of the network, each position in the sequence has a vector $h$ with $d$ entries (unit 13 covers how it gets built).
-To make a prediction, the model multiplies $h$ by an *unembedding matrix* $W_U$.
-This matrix has one row per vocabulary token, so $V$ rows and $d$ columns:
+To make a prediction, the model multiplies $h$ by an *unembedding matrix* $W_U$, which has one row per vocabulary token, so $V$ rows and $d$ columns:
 
 $$
 z = W_U\, h
@@ -90,18 +88,14 @@ $$
 From [unit 1](../01-vectors/#a-matrix-is-a-stack-of-dot-products), $W_U h$ is "score $h$ against every row of $W_U$", so entry $i$ of $z$ is the dot product of $h$ with token $i$'s row.
 :::
 
-The result $z$ has $V$ entries, one score per token.
-These scores are called *logits*.
+The result $z$ has $V$ entries, one score per token, and these scores are called *logits*.
 GPT-2 reuses its embedding table $E$ from unit 10 as $W_U$, so a token's logit there is its own embedding dotted with $h$.
 With GPT-2's vocabulary that's 50,257 logits at every position.
 
-A logit can be any real number.
-Higher means "more likely next".
+A logit can be any real number, and higher means "more likely next".
 But logits aren't probabilities yet: they can be negative, and they don't add up to 1.
 
-Here is the running example for this unit.
-The text so far is "the cat sat on the".
-The vocabulary is shrunk to five tokens: mat, floor, sofa, dog and ran.
+In the running example for this unit, the text so far is "the cat sat on the" and the vocabulary is shrunk to five tokens: mat, floor, sofa, dog and ran.
 The model outputs
 
 $$
@@ -120,8 +114,7 @@ Scores can be negative and don't add up to anything in particular, so they aren'
 
 *Softmax* is the function that turns the $V$ logits into probabilities.
 The result is a categorical distribution ([unit 3](../03-probability/#random-variables-and-distributions)): one probability per token, each between 0 and 1, adding up to 1.
-The recipe has two moves.
-Raise $e$ to each logit, then divide by the total:
+The recipe is to raise $e$ to each logit and then divide by the total:
 
 $$
 p_i = \frac{e^{z_i}}{\sum_{j=1}^{V} e^{z_j}}
@@ -130,11 +123,10 @@ $$
 ::: formula
 The top is $e \approx 2.718$ raised to token $i$'s logit $z_i$.
 The bottom adds up the same exponential for every token $j$ in the vocabulary, so it's one number shared by all $V$ probabilities.
-We write the whole vector as $p = \mathrm{softmax}(z)$.
+We write the vector as $p = \mathrm{softmax}(z)$.
 :::
 
-The exponential makes every entry positive.
-It also keeps the order, so a bigger logit always gets a bigger probability.
+The exponential makes every entry positive and keeps the order, so a bigger logit always gets a bigger probability.
 Dividing by the sum makes the entries add up to 1.
 
 For the example, $e^{2.0} = 7.39$ and the five exponentials add up to 12.26, so $p_{\text{mat}} = 7.39 / 12.26 = 0.60$.
@@ -143,12 +135,10 @@ All five come out to $p = (0.60,\ 0.22,\ 0.13,\ 0.03,\ 0.01)$.
 <figure class="widget demo" id="demo-softmax"></figure>
 
 Only the differences between logits matter.
-Adding the same number $c$ to every logit multiplies every $e^{z_i}$ by $e^c$.
-That factor sits on the top and the bottom of the fraction, so it cancels.
+Adding the same number $c$ to every logit multiplies every $e^{z_i}$ by $e^c$, and that factor sits on the top and the bottom of the fraction, so it cancels.
 Code uses this to subtract the largest logit before exponentiating, which keeps $e^{z}$ from overflowing and leaves $p$ unchanged.
 
-It also gives logits a concrete meaning.
-Two tokens whose logits differ by 1 have probabilities in the ratio $e \approx 2.72$.
+It also gives logits a concrete meaning: two tokens whose logits differ by 1 have probabilities in the ratio $e \approx 2.72$.
 Mat and floor differ by 1 in the example, and $0.603 / 0.222 \approx 2.72$.
 
 Softmax is the many-class version of the sigmoid from [unit 5](../05-classification/#from-a-score-to-a-probability).
@@ -162,23 +152,19 @@ Only the gaps between scores matter, so adding the same amount to every score ch
 
 ## The loss: −log of the right answer's probability
 
-During training we know which token actually came next.
-Call its index $c$ (here, mat).
-The loss for this one prediction is
+During training we know which token came next.
+If we call its index $c$ (here, mat), the loss for this one prediction is
 
 $$
 L = -\log p_c
 $$
 
-the negative log of the probability the model gave the right answer, with $\log$ the natural log.
-For the example that's $-\log 0.60 = 0.51$.
+the negative log of the probability the model gave the right answer, with $\log$ the natural log, which for the example is $-\log 0.60 = 0.51$.
 It's the same rule as log loss in [unit 5](../05-classification/#log-loss), with $V$ possible answers instead of two.
 
-This loss is called *cross-entropy*.
-The general formula compares the model's distribution $p$ with a target distribution $y$ as $-\sum_i y_i \log p_i$.
+This loss is called *cross-entropy*, and its general formula compares the model's distribution $p$ with a target distribution $y$ as $-\sum_i y_i \log p_i$.
 In words: for every token $i$, multiply the target's probability $y_i$ by the log of the model's probability $p_i$, add them all up and flip the sign.
-Here $y$ is *one-hot*: 1 for the correct token and 0 for the rest.
-So every term but one drops out, and you're left with $-\log p_c$.
+Here $y$ is *one-hot* (1 for the correct token and 0 for the rest), so every term but one drops out and you're left with $-\log p_c$.
 Unit 5's binary cross-entropy is the same sum with two classes, where $y$ and $1 - y$ play the part of the one-hot target.
 
 The log is what makes confident mistakes expensive.
@@ -188,15 +174,13 @@ Here is the loss for a few values of $p_c$:
 |---|---|---|---|---|---|
 | $-\log p_c$ | 0.11 | 0.69 | 2.30 | 4.61 | 6.91 |
 
-Being sure and right costs almost nothing.
-Every time the probability on the right answer drops by a factor of 10, the loss goes up by another 2.30, with no ceiling.
+Being sure and right costs almost nothing, but every time the probability on the right answer drops by a factor of 10, the loss goes up by another 2.30, with no ceiling.
 Think of a weather forecaster who says "0.1% chance of rain" on a day it pours.
-A model that puts 0.001 on the token that really came next pays far more than one that spread its bets.
+A model that puts 0.001 on the token that came next pays far more than one that spread its bets.
 
 There's a second reason for the log, covered in [unit 3](../03-probability/#why-models-work-in-log-probabilities).
-The probability of a whole text is the product of its next-token probabilities, and the log turns that product into a sum.
-So adding up $-\log p_c$ over every token is the same as maximizing the probability the model assigns to the training text.
-It also avoids a product that underflows to zero.
+The probability of a text is the product of its next-token probabilities, and the log turns that product into a sum.
+So adding up $-\log p_c$ over every token is the same as maximizing the probability the model assigns to the training text, and it also avoids a product that underflows to zero.
 
 <figure class="widget demo" id="demo-loss"></figure>
 
@@ -207,15 +191,13 @@ Now move the logits yourself and watch the probabilities and the loss change tog
 </figure>
 
 ::: eli5
-Training looks at how much probability the model gave the token that really came next.
-This loss, called cross-entropy, is tiny when that probability is high and keeps growing without limit as it shrinks toward zero.
-That makes a confident wrong guess far more costly than a hedged one.
+Training looks at how much probability the model gave the token that came next.
+This loss, called cross-entropy, is tiny when that probability is high and keeps growing without limit as it shrinks toward zero, which makes a confident wrong guess far more costly than a hedged one.
 :::
 
 ## The gradient is p − y
 
-To train, we need the gradient of $L$ with respect to the logits ([unit 2](../02-gradients/#the-gradient-points-uphill)).
-It tells us how the loss changes when each logit goes up a little.
+To train, we need the gradient of $L$ with respect to the logits ([unit 2](../02-gradients/#the-gradient-points-uphill)), which tells us how the loss changes when each logit goes up a little.
 Gradient descent ([unit 4](../04-gradient-descent/#walk-downhill)) then steps the other way.
 Writing out the softmax inside the log splits the loss into two terms:
 
@@ -238,11 +220,10 @@ $$
 
 Entry $i$, $\partial L / \partial z_i$, is $p_i - 1$ for the correct token and $p_i$ for every other one.
 It's the same "predicted minus actual" that log loss gives for the sigmoid in [unit 5](../05-classification/#training-with-gradient-descent), one entry per token.
-For the example that's $(-0.40,\ 0.22,\ 0.13,\ 0.03,\ 0.01)$.
+In the example the gradient is $(-0.40,\ 0.22,\ 0.13,\ 0.03,\ 0.01)$.
 
 A gradient step with learning rate $\eta$ subtracts $\eta$ times the gradient from the logits.
-The correct token's logit goes up by $\eta\,(1 - p_c)$.
-Every other logit goes down by $\eta$ times its own probability.
+The correct token's logit goes up by $\eta\,(1 - p_c)$, and every other logit goes down by $\eta$ times its own probability.
 So the wrong token that grabbed the most probability gets pushed down the hardest, and a token the model already ignores barely moves.
 
 <figure class="widget demo" id="demo-gradient"></figure>
@@ -252,25 +233,22 @@ The gradient is zero only at $p = y$, which softmax can approach but never reach
 
 The −log also keeps the gradient large when the model is wrong, for the same reason squared error stalls in [unit 5](../05-classification/#log-loss).
 The pull on the correct logit is $1 - p_c$, which approaches 1 when the model is badly wrong.
-Suppose the loss were $1 - p_c$ instead.
-Then the pull would be $p_c(1 - p_c)$, which shrinks toward zero exactly when $p_c$ is tiny.
+If the loss were $1 - p_c$ instead, the pull would be $p_c(1 - p_c)$, which shrinks toward zero exactly when $p_c$ is tiny.
 The model would learn slowest from its worst mistakes.
 
-In a real model the logits aren't free parameters.
-They come from the parameters $\theta$ through $z = W_U h$.
+In a real model the logits aren't free parameters but come from the parameters $\theta$ through $z = W_U h$.
 Backpropagation ([unit 8](../08-neural-networks/#backpropagation)) starts from $p - y$ and carries it back through every weight.
 The Step button in the widget above skips that and moves the logits directly, which is enough to see which way they want to go.
 
 ::: eli5
-Each training step raises the score of the token that really came next and lowers all the others.
+Each training step raises the score of the token that came next and lowers all the others.
 A wrong token that got lots of probability is pushed down hardest, and one the model already ignored barely moves.
 The worse the model's guess was, the harder the right token gets pulled up.
 :::
 
 ## Every position is a training example
 
-Training text gives you a prediction at every position, and the labels are free.
-The target at each position is just the next token of the text.
+Training text gives you a prediction at every position, and the labels are free, since the target at each position is the next token of the text.
 
 <figure>
 <pre>position   1     2     3     4     5
@@ -282,8 +260,7 @@ loss       <span class="orange">3.91</span>  <span class="orange">1.20</span>  <
 <figcaption>Position t sees the input tokens 1 to t and is graded on token t + 1. The probabilities are made up; the losses are −log of them.</figcaption>
 </figure>
 
-A sequence of tokens $x_1, \dots, x_n$ gives $n - 1$ predictions.
-The training loss is the average of their $-\log p$:
+A sequence of tokens $x_1, \dots, x_n$ gives $n - 1$ predictions, and the training loss is the average of their $-\log p$:
 
 $$
 L = -\frac{1}{n-1} \sum_{t=1}^{n-1} \log p_\theta(x_{t+1} \mid x_1, \dots, x_t)
@@ -296,25 +273,20 @@ The bar reads "given", as in [conditional probability](../03-probability/#condit
 The sum is the log-probability of the text from [unit 3](../03-probability/#why-models-work-in-log-probabilities), leaving out the first token, so $L$ is minus that log-probability divided by $n - 1$.
 :::
 
-The figure's text, "the cat sat on the mat", is six tokens.
-So it gives five predictions, and $L = (3.91 + 1.20 + 0.80 + 0.16 + 0.51)/5 = 1.32$.
+The figure's text, "the cat sat on the mat", is six tokens, so it gives five predictions and $L = (3.91 + 1.20 + 0.80 + 0.16 + 0.51)/5 = 1.32$.
 
-All $n - 1$ predictions come out of one forward pass.
-The model computes a vector $h$ at every position at once.
+All $n - 1$ predictions come out of one forward pass, since the model computes a vector $h$ at every position at once.
 Each position is only allowed to look at tokens up to its own (unit 12 shows how attention enforces that).
 So a single training sequence of 1,024 tokens, GPT-2's context length, gives 1,023 graded predictions for the price of one pass.
 
 You'll often see the loss reported as *perplexity*, which is $e^{L}$: $e$ raised to the average loss.
-For the figure, $e^{1.3176} \approx 3.73$.
-On average the model was as unsure as if it were choosing evenly between 3.73 tokens.
+For the figure, $e^{1.3176} \approx 3.73$, so on average the model was as unsure as if it were choosing evenly between 3.73 tokens.
 
-A model whose logits are all equal gives every token probability $1/V$.
-Its loss is $\log V$ and its perplexity is $V$.
-For GPT-2's vocabulary that's $\log 50257 = 10.82$.
-A freshly initialized model starts roughly there, since its logits begin close to zero.
+A model whose logits are all equal gives every token probability $1/V$, so its loss is $\log V$ and its perplexity is $V$.
+For GPT-2's vocabulary that's $\log 50257 = 10.82$, and a freshly initialized model starts roughly there, since its logits begin close to zero.
 
 ::: eli5
-Every spot in a piece of text is its own practice question, and the answer is simply the next token.
+Every spot in a piece of text is its own practice question, and the answer is the next token.
 The answers come free with the text, and one pass through the model checks all of them at once.
 :::
 
@@ -384,15 +356,14 @@ Each step raises mat and lowers the others, floor most of all, and the loss fall
 
 ::: real-world
 - **Chatbots and autocomplete.** A chat model writes its reply one token at a time. Each token comes from the probabilities in this unit, and then the model runs again with that token added to the text.
-- **Training logs.** The "loss" printed while a language model trains is this average cross-entropy. Papers often report the same number as perplexity.
+- **Training logs.** The "loss" printed while a language model trains is this average cross-entropy, and papers often report the same number as perplexity.
 - **Spotting odd text.** Some defenses score an incoming prompt's perplexity under a language model. Machine-generated attack strings often look like gibberish, so they score far higher than normal prose.
 :::
 
 ## Recap
 
-A language model ends with one score per token, called a logit.
-Softmax turns the logits into probabilities that add up to 1.
-The loss is the negative log of the probability the model gave the token that really came next, so a confident mistake costs a lot.
+A language model ends with one score per token, called a logit, and softmax turns the logits into probabilities that add up to 1.
+The loss is the negative log of the probability the model gave the token that came next, so a confident mistake costs a lot.
 The gradient of that loss with respect to the logits is p minus y, and every training step starts from it.
 One pass over a text grades a prediction at every position.
 

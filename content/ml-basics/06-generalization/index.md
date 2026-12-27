@@ -79,10 +79,8 @@ The fixes here (held-out data, weight decay, early stopping) show up in every mo
 
 ## Fitting ten noisy points
 
-I'll start with a small problem where I know the right answer.
-The hidden rule is $y = \sin(\pi x)$ for $x$ between −1 and 1, a curve with one dip and one hump.
-Every measurement comes with *noise*, a small random error.
-So what I actually observe is
+I'll start with a small problem where I know the right answer: the hidden rule is $y = \sin(\pi x)$ for $x$ between −1 and 1, a curve with one dip and one hump.
+Every measurement comes with *noise*, a small random error, so what I observe is
 
 $$
 y = \sin(\pi x) + \varepsilon
@@ -94,8 +92,7 @@ where $\varepsilon$ is fresh random noise for each point, with standard deviatio
 $\varepsilon$ (epsilon) is drawn from a normal distribution with mean 0 and standard deviation 0.25 ([unit 3](../03-probability/#random-variables-and-distributions)).
 :::
 
-So a typical point sits about 0.25 above or below the curve.
-Nothing about $x$ tells you which way.
+So a typical point sits about 0.25 above or below the curve, and nothing about $x$ tells you which way.
 
 I take ten training points at evenly spaced $x$ and fit a *polynomial* of degree $k$ to them:
 
@@ -108,10 +105,8 @@ $\hat y$ is the prediction at $x$, and $w_0, \dots, w_k$ are the $k + 1$ weights
 Degree 0 is a flat line at height $w_0$, degree 1 is unit 4's straight line, and each extra degree adds one more power of $x$ with its own weight.
 :::
 
-A higher degree lets the curve bend more times.
-The prediction is still a weighted sum, with the powers $1, x, \dots, x^k$ playing the role of inputs.
-So the best weights come from the same mean squared error as in [unit 4](../04-gradient-descent/#a-loss-is-one-number-for-how-wrong).
-For a model this small, NumPy can solve for them directly instead of walking downhill.
+A higher degree lets the curve bend more times, but the prediction is still a weighted sum, with the powers $1, x, \dots, x^k$ playing the role of inputs.
+So the best weights come from the same mean squared error as in [unit 4](../04-gradient-descent/#a-loss-is-one-number-for-how-wrong), and for a model this small NumPy can solve for them directly instead of walking downhill.
 
 The *training loss* is that mean squared error on the ten training points.
 It drops as the degree goes up: 0.6244 at degree 0, 0.0979 at degree 3, and 0.0000 at degree 9.
@@ -130,21 +125,17 @@ There's a floor under the validation loss.
 Even the true curve misses each point by that point's noise $\varepsilon$.
 The average of $\varepsilon^2$ is the noise's variance, $0.25^2 = 0.0625$ ([unit 3](../03-probability/#expectation-spread-and-sampling)).
 So 0.0625 is about the best any model can expect, and degree 3's 0.0699 is close to it.
-A training loss far below 0.0625 means the fit is following the noise in those ten particular points.
-The next ten points will have different noise.
+A training loss far below 0.0625 means the fit is following the noise in those ten particular points, and the next ten points will have different noise.
 
-Degrees 0 to 2 *underfit*.
-They can't bend enough to follow a dip and a hump, so both losses stay high (degree 1 scores 0.4364 on training and 0.1946 on validation).
+Degrees 0 to 2 *underfit*: they can't bend enough to follow a dip and a hump, so both losses stay high (degree 1 scores 0.4364 on training and 0.1946 on validation).
 Degree 3 is the first that can turn twice.
 
 Past degree 4 the fit *overfits*: training loss keeps falling while validation loss climbs.
 Validation loss goes from 0.0986 at degree 5 to 0.2061 at degree 8 and 1.4732 at degree 9.
-The degree-9 curve swings far above and below the data between training points.
-Its largest weight is 270.4, with big positive and negative terms cancelling each other to land on every point.
+The degree-9 curve swings far above and below the data between training points, and its largest weight is 270.4, with big positive and negative terms cancelling each other to land on every point.
 
 The range of functions a model can represent is its *capacity*.
-A degree-$k$ polynomial can do anything a lower degree can (set the extra weights to 0).
-So adding degrees can only lower the training loss.
+A degree-$k$ polynomial can do anything a lower degree can (set the extra weights to 0), so adding degrees can only lower the training loss.
 On new data, extra capacity helps until the model can fit the noise, and then it hurts.
 
 Now try every degree yourself.
@@ -153,11 +144,9 @@ Now try every degree yourself.
 <figcaption>The chart on the right plots both losses for every degree, on a log scale. The green ring marks the lowest validation loss, and the line marked noise is the noise level, 0.0625. Drag the degree first, then at degree 9 turn up the penalty λ or add 30 training points.</figcaption>
 </figure>
 
-Counting weights works as a measure of capacity for polynomials.
-It's a poor guide for large neural networks.
+Counting weights works as a measure of capacity for polynomials, but it's a poor guide for large neural networks.
 [Zhang et al. (2016)](https://arxiv.org/abs/1611.03530) showed that standard image-classification networks can fit their training images even when every label is replaced by a random one.
-So they have room to memorize anything.
-The same networks still generalize well when the labels are real.
+So they have room to memorize anything, and yet the same networks still generalize well when the labels are real.
 What a big network ends up learning depends on the data and on how it's trained, as well as on its size.
 In practice you measure generalization on held-out data instead of predicting it from the parameter count.
 
@@ -179,27 +168,21 @@ The test set exists because choosing on the validation set makes the validation 
 With ten degrees to choose from, the winner is partly the one whose errors happened to suit those 20 particular points.
 The test set played no part in any choice, so its score doesn't have that bias.
 
-In the worked example below, validation picks degree 3 and its test loss is 0.0490.
-That's lower than its validation loss of 0.0699, the opposite direction from the bias I just described.
+In the worked example below, validation picks degree 3, and its test loss of 0.0490 is lower than its validation loss of 0.0699, the opposite direction from the bias I just described.
 A score from 20 points is noisy either way (unit 7 measures how noisy).
 
-Once you change the model because of its test score, the test set has become another validation set.
-An unbiased number then needs fresh data.
+Once you change the model because of its test score, the test set has become another validation set, and an unbiased number then needs fresh data.
 
-When data is scarce, *cross-validation* stretches it.
-Split the training data into five parts.
-Train five times, holding out a different part each time, and average the five validation losses.
+When data is scarce, *cross-validation* stretches it: split the training data into five parts, train five times while holding out a different part each time, and average the five validation losses.
 
 ::: eli5
 Fit the weights on the training set, and use the validation set to make choices like the degree.
-Those choices end up suiting the validation points a little too well.
-So the test set is kept apart for one honest final score.
+Those choices end up suiting the validation points a little too well, so the test set is kept apart for one honest final score.
 :::
 
 ## Weight decay, early stopping and more data
 
-Picking a lower degree is one fix for overfitting.
-Three others keep the big model and stop it from fitting the noise.
+Picking a lower degree is one fix for overfitting, and three others keep the big model while stopping it from fitting the noise.
 
 ### An L2 penalty on the weights
 
@@ -213,13 +196,12 @@ $$
 The first term is the training MSE over the $N$ training points, as before.
 The second adds up the squared weights and multiplies by $\lambda/2$.
 $\lambda$ (lambda) is a different number from the curvature that [unit 4](../04-gradient-descent/#the-learning-rate) also called $\lambda$.
-The sum starts at $j = 1$ and leaves out $w_0$, because shifting the whole curve up or down doesn't make it wiggle.
+The sum starts at $j = 1$ and leaves out $w_0$, because shifting the curve up or down doesn't make it wiggle.
 The $\frac{1}{2}$ is there so the gradient comes out without a stray 2.
 :::
 
 The penalty strength $\lambda$ is a number you choose, 0 or more.
-At 0 the penalty is off.
-The larger it is, the more a big weight costs compared with a missed point.
+At 0 the penalty is off, and the larger it is, the more a big weight costs compared with a missed point.
 
 The fit now has to balance two things: weights big enough to follow the data, small enough to keep the penalty low.
 At degree 9, $\lambda = 0.0001$ already cuts the validation loss from 1.4732 to 0.1325, and the largest weight from 270.4 to 5.0.
@@ -241,18 +223,14 @@ By the [power rule](../02-gradients/#the-rules-you-need), each penalty term $\fr
 $\nabla L_{\text{data}}$ is the gradient of the loss without the penalty, and $\eta$ is the learning rate.
 :::
 
-The right-hand side says what a step does.
-First multiply every parameter by $1 - \eta\lambda$, a number just under 1.
-Then take the usual gradient step.
-With $\eta = 0.1$ and $\lambda = 0.001$ the factor is $0.9999$.
-A weight the data stops pushing on shrinks toward zero a little every step, which is why this is called *weight decay*.
+The right-hand side says what a step does: first multiply every parameter by $1 - \eta\lambda$, a number just under 1, then take the usual gradient step.
+With $\eta = 0.1$ and $\lambda = 0.001$ the factor is $0.9999$, so a weight the data stops pushing on shrinks toward zero a little every step, which is why this is called *weight decay*.
 Unit 9 covers AdamW, which applies the decay separately from the optimizer's own step.
 
 ### Stopping early
 
 The second fix is *early stopping*.
-Train the degree-9 polynomial with gradient descent instead of solving for it.
-Start from all weights at zero with $\eta = 0.3$, and record both losses as it goes.
+Train the degree-9 polynomial with gradient descent instead of solving for it, starting from all weights at zero with $\eta = 0.3$, and record both losses as it goes.
 
 <figure class="widget demo" id="demo-stop"></figure>
 
@@ -265,8 +243,7 @@ The widget below lets you stop the same training at any step.
 Validation loss bottoms out at 0.0679 at step 305.
 By step 1,000 it's back up to 0.1020, while training loss has kept falling, from 0.0836 at step 305 to 0.0373.
 After a million steps training loss is 0.0114 and validation loss is 0.1542.
-Early stopping means keeping the weights from the step with the lowest validation loss.
-In practice you can also stop once validation loss hasn't improved for a while.
+Early stopping means keeping the weights from the step with the lowest validation loss, and in practice you can also stop once validation loss hasn't improved for a while.
 
 Unit 4's [steep and flat directions](../04-gradient-descent/#the-learning-rate) explain why this works.
 Here the curvature of the loss ranges from 3.12 in its steepest direction to 0.00000014 in its flattest.
@@ -278,8 +255,7 @@ Stopping early leaves the weights along those directions close to their starting
 
 The third fix is more data.
 With 40 training points (the original ten plus 30 more from the same rule), degree 9 with no penalty scores 0.0432 on training and 0.0574 on validation.
-Ten weights can't pass through 40 points, so the fit follows the trend the points share.
-The noise pushes different points in different directions, so it mostly cancels out.
+Ten weights can't pass through 40 points, so the fit follows the trend the points share, and the noise mostly cancels out because it pushes different points in different directions.
 
 ::: eli5
 You don't have to shrink a big model to stop it overfitting.
@@ -289,13 +265,13 @@ Each one forces the fit to follow the shared trend instead of each point's noise
 
 ## Leakage and contamination
 
-Everything above assumes the validation and test points really are unseen.
+Everything above assumes the model never saw the validation and test points.
 *Leakage* is when information from them reaches training anyway.
 It makes held-out scores look better than the model is, like a practice exam that reuses homework questions.
 It's rarely deliberate:
 
 - The same example, or a near copy, lands on both sides of the split. This is common in data scraped from the web.
-- Inputs are normalized with a mean and standard deviation computed over the whole dataset before splitting, so the training inputs carry a little information about the held-out points.
+- Inputs are normalized with a mean and standard deviation computed over all the data before splitting, so the training inputs carry a little information about the held-out points.
 - Data with a time order is split at random, so the model trains on examples from after the ones it's tested on.
 
 Language models have a large-scale version of this, called *benchmark contamination*.
@@ -304,11 +280,9 @@ Language models are pretrained on huge crawls of the public web, and benchmark q
 If those pages end up in the training data, a high score can mean the model has seen the answers.
 
 [Zhang et al. (2024)](https://arxiv.org/abs/2405.00332) wrote a fresh set of grade-school math problems matched in style and difficulty to GSM8k, a widely used benchmark.
-They found accuracy drops of up to 8% on the new set for some model families.
-Many models, especially the strongest ones, showed little sign of it.
+They found accuracy drops of up to 8% on the new set for some model families, but many models, especially the strongest ones, showed little sign of it.
 
-Benchmark authors try to make filtering possible.
-BIG-bench puts a fixed canary string in every task file, so that people building training sets can find and drop documents that contain it.
+Benchmark authors try to make filtering possible: BIG-bench puts a fixed canary string in every task file so that people building training sets can find and drop documents that contain it.
 
 From the security side this is a familiar problem.
 A test only measures something while the answers stay secret, and a public benchmark's answers are on the internet from the day it's released.
@@ -382,8 +356,7 @@ degree 9, lam 1       train 0.4667  val 0.2629  largest |w| 0.3
 degree 9, 40 points  train 0.0432  val 0.0574
 ```
 
-The training column only ever goes down.
-The validation column bottoms out at degree 3 and blows up at degree 9.
+The training column only ever goes down, while the validation column bottoms out at degree 3 and blows up at degree 9.
 
 The extra rows `R` are the penalty written as least squares.
 Each one asks a single weight $w_j$ to be 0, and its squared miss, $\frac{\lambda N}{2} w_j^2$, gets added to the summed squared error.
