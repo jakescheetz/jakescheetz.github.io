@@ -1,4 +1,4 @@
-// The three animations in "I trained a tiny AI to see how the big ones are made". They replay outputs recorded
+// The three animations in "Cooking LLMs at home". They replay outputs recorded
 // from the real runs (demo-guess.json, demo-train.json, demo-chunks.json, written by
 // research/tiny-lm-at-home/code/post/export_demos.py); no model runs in the page.
 //

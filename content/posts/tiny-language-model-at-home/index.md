@@ -1,6 +1,6 @@
 ---
-title: "I trained a tiny AI to see how the big ones are made"
-subtitle: "A language model built from scratch at home, and the levers that decide how it turns out"
+title: "Cooking LLMs at home"
+subtitle: "I trained a tiny language model from scratch to see how the big ones are made, and which levers decide how it turns out"
 date: 2026-12-26
 bibliography: references.bib
 citations: numbered         # small [1] superscripts; see filters/cite-links.lua
