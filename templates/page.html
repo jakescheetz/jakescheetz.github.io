@@ -17,6 +17,8 @@ $endif$
   <link rel="icon" href="$root$assets/favicon-32.png" sizes="32x32" />
   <link rel="icon" href="$root$assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="$root$assets/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" href="$root$feed.xml"
+    title="$site-title$" />
   <link rel="stylesheet" href="$root$assets/reset.css" />
   <link rel="stylesheet" href="$root$assets/index.css" />
   <link rel="stylesheet" href="$root$assets/site.css" />
@@ -51,6 +53,12 @@ $if(post)$
     <th class="width-min">Reading</th>
     <td>$reading-time$</td>
   </tr>
+$if(post-tags)$
+  <tr>
+    <th class="width-min">Tags</th>
+    <td class="width-auto post-tags" colspan="3">$post-tags$</td>
+  </tr>
+$endif$
 $elseif(unit)$
   <tr>
     <td colspan="2" rowspan="2" class="width-auto">
@@ -130,7 +138,7 @@ $table-of-contents$
 $endif$
 $body$
 $if(home)$
-<h2 id="posts">Posts</h2>
+<h2 id="posts" class="with-feed">Posts <a class="feed-link" href="$root$feed.xml">RSS</a></h2>
 $post-index$
 $if(learn-summary)$
 $learn-summary$

@@ -1,6 +1,7 @@
 ---
 title: Derivatives and gradients
 subtitle: How much the output moves when you nudge an input, and which way is uphill.
+tags: ["calculus"]
 unit: 2
 section: Math
 minutes: 50

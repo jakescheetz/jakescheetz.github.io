@@ -1,6 +1,7 @@
 ---
 title: Reward models and RLHF
 subtitle: How people's picks between two answers become a reward a policy can train against.
+tags: ["preferences"]
 unit: 16
 section: Alignment
 minutes: 60

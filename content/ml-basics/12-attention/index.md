@@ -1,6 +1,7 @@
 ---
 title: Attention
 subtitle: How each token pulls in information from the tokens before it.
+tags: ["queries and keys"]
 unit: 12
 section: Language models
 minutes: 75

@@ -1,6 +1,7 @@
 ---
 title: Sampling
 subtitle: How a list of next-token probabilities becomes text, and the settings that decide which text.
+tags: ["temperature"]
 unit: 14
 section: Language models
 minutes: 45

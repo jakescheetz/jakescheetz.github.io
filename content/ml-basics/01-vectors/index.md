@@ -1,6 +1,7 @@
 ---
 title: Vectors and dot products
 subtitle: Lists of numbers, and the one operation that compares them.
+tags: ["linear algebra", "similarity"]
 unit: 1
 section: Math
 minutes: 45

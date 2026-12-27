@@ -1,6 +1,7 @@
 ---
 title: Neural networks and backpropagation
 subtitle: Weighted sums with a bend between them, and the chain rule run backward to train them.
+tags: ["backprop", "chain rule"]
 unit: 8
 section: Deep learning
 minutes: 75

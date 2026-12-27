@@ -1,6 +1,7 @@
 ---
 title: The transformer block
 subtitle: Attention and a small network, added onto every token's vector, stacked many times.
+tags: ["residual stream"]
 unit: 13
 section: Language models
 minutes: 70

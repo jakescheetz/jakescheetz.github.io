@@ -1,6 +1,7 @@
 ---
 title: "I tried to catch an AI cheating at Pokémon"
 subtitle: "Six weeks of watching an AI play Pokémon Red"
+tags: ["reward hacking", "RL", "experiment"]
 date: 2026-12-18
 bibliography: references.bib
 ---

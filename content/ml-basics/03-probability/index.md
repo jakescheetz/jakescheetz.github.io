@@ -1,6 +1,7 @@
 ---
 title: Probability basics
 subtitle: Distributions, averages, conditional probability, and why models work in logs.
+tags: ["distributions", "log-probs"]
 unit: 3
 section: Math
 minutes: 55

@@ -1,6 +1,7 @@
 ---
 title: "Reward hacking from the ground up"
 subtitle: Why optimizing a learned reward goes wrong, starting from the basics
+tags: ["reward hacking", "RLHF", "explainer"]
 date: 2026-10-30
 toc: true
 bibliography: references.bib

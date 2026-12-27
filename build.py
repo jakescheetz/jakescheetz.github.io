@@ -6,10 +6,12 @@
   ./build.py new "Post title" scaffold content/posts/<slug>/index.md as a draft
 
 `build` and `serve` take --out DIR to write somewhere other than _site/.
+Both also write the RSS feed, feed.xml, from the published posts only.
 Only the Python standard library and pandoc are required.
 """
 import argparse
 import datetime
+import email.utils
 import functools
 import html
 import http.server
@@ -21,19 +23,22 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.parse
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 POSTS = CONTENT / "posts"
 LEARN = CONTENT / "ml-basics"
 QUIZ_KINDS = ("term", "apply")
-SECTION_COLORS = ("blue", "green", "cyan", "purple", "orange")
+SECTION_COLORS = ("blue", "green", "cyan", "purple", "orange")  # also the post tag colors
 ASSETS = ROOT / "assets"
 TEMPLATES = ROOT / "templates"
 FILTERS = ROOT / "filters"
 SITE_META = ROOT / "site.yaml"
 OUT = ROOT / "_site"
+FEED = "feed.xml"
 
 WORDS_PER_MINUTE = 230
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -139,6 +144,69 @@ def load_page(src):
     return page
 
 
+def load_config():
+    """site.yaml as plain values: feed settings and the post tag colors."""
+    meta = json.loads(pandoc(["/dev/null", "--from=markdown", f"--metadata-file={SITE_META}",
+                              f"--template={TEMPLATES / 'meta.json'}"], ROOT, SITE_META.name))
+    label = SITE_META.name
+    url = plain_text(meta.get("site-url") or "").rstrip("/")
+    if not re.match(r"^https?://[^/\s]+", url):
+        raise BuildError(f"{label}: `site-url` must be the live site's address, e.g. https://example.com")
+    colors = meta.get("tag-colors") or {}
+    if not isinstance(colors, dict):
+        raise BuildError(f"{label}: `tag-colors` must map each topic tag to a color")
+    tags = {}
+    for tag, color in colors.items():
+        if plain_text(str(color)) not in SECTION_COLORS:
+            raise BuildError(f"{label}: tag {tag!r} needs a color from {', '.join(SECTION_COLORS)}, got {color!r}")
+        tags[plain_text(tag)] = plain_text(color)
+    neutral = meta.get("tag-neutral") or []
+    if not isinstance(neutral, list):
+        raise BuildError(f"{label}: `tag-neutral` must be a list of post-type tags")
+    for tag in neutral:
+        tags.setdefault(plain_text(tag), None)
+    return {
+        "title": plain_text(meta.get("site-title") or ""),
+        "lang": plain_text(meta.get("lang") or "en"),
+        "url": url,
+        "description": plain_text(meta.get("feed-description") or ""),
+        "tags": tags,
+    }
+
+
+def page_tags(page):
+    """The page's `tags` as plain strings; fails on anything but a list of text."""
+    tags = page.meta.get("tags")
+    if tags is None:
+        return []
+    if not isinstance(tags, list) or not all(isinstance(t, str) and plain_text(t) for t in tags):
+        raise BuildError(f"{page.rel}: `tags` must be a list of text, e.g. tags: [\"evals\", \"explainer\"]")
+    return [plain_text(t) for t in tags]
+
+
+def check_post_tags(posts, config):
+    for post in posts:
+        unknown = [t for t in page_tags(post) if t not in config["tags"]]
+        if unknown:
+            raise BuildError(
+                f"{post.rel}: unknown tag(s) {', '.join(map(repr, unknown))}; add each to {SITE_META.name} under "
+                f"`tag-colors` (topic, with a color) or `tag-neutral` (post type), or use an existing tag: "
+                f"{', '.join(sorted(config['tags'], key=str.lower))}"
+            )
+
+
+def tag_list(tags, color_of):
+    """Tags as one line of pills; color_of(tag) is an accent color name, or None for muted ink."""
+    if not tags:
+        return ""
+    pills = " ".join(f'<span class="tag tag-{color_of(t) or "neutral"}">{html.escape(t)}</span>' for t in tags)
+    return f'<span class="tags">{pills}</span>'
+
+
+def post_tag_list(post, config):
+    return tag_list(page_tags(post), config["tags"].get)
+
+
 def reading_time(src):
     body = FRONT_MATTER_RE.sub("", src.read_text(encoding="utf-8"), count=1)
     minutes = max(1, round(len(body.split()) / WORDS_PER_MINUTE))
@@ -154,7 +222,7 @@ def plain_text(rendered):
     return html.unescape(re.sub(r"<[^>]+>", "", rendered)).strip()
 
 
-def post_index(posts):
+def post_index(posts, config):
     if not posts:
         return "<p>Nothing published yet.</p>"
     rows = []
@@ -165,6 +233,8 @@ def post_index(posts):
             link += ' <span class="muted">[draft]</span>'
         subtitle = post.meta.get("subtitle")
         summary = f'<br /><span class="muted">{subtitle}</span>' if subtitle else ""
+        tags = post_tag_list(post, config)
+        summary += f"<br />{tags}" if tags else ""
         rows.append(
             f'<tr><td class="width-min"><time datetime="{date}">{date}</time></td>'
             f'<td class="width-auto">{link}{summary}</td></tr>'
@@ -176,7 +246,7 @@ def post_index(posts):
     )
 
 
-def unit_rows(units):
+def unit_rows(units, color):
     rows = []
     for unit in units:
         link = f'<a href="{html.escape(unit.slug)}/">{unit.meta["title"]}</a>'
@@ -184,10 +254,11 @@ def unit_rows(units):
             link += ' <span class="muted">[draft]</span>'
         subtitle = unit.meta.get("subtitle")
         summary = f'<br /><span class="muted">{subtitle}</span>' if subtitle else ""
+        tags = tag_list(page_tags(unit), lambda tag: color)
+        summary += f"<br />{tags}" if tags else ""
         rows.append(
             f'<tr><td class="width-min">{unit.unit_number:02d}</td>'
-            f'<td class="width-auto">{link}{summary}</td>'
-            f'<td class="width-min">{unit.minutes} min</td></tr>'
+            f'<td class="width-auto">{link}{summary}</td></tr>'
         )
     return "\n".join(rows)
 
@@ -202,7 +273,7 @@ def unit_index(sections):
         parts.append(
             f'<h3 class="unit-section"><span class="{section["color"]}">■</span> {section["name"]}'
             f' <span class="muted">· {span}</span></h3>\n'
-            f'<table class="unit-index">\n<tbody>\n{unit_rows(units)}\n</tbody>\n</table>'
+            f'<table class="unit-index">\n<tbody>\n{unit_rows(units, section["color"])}\n</tbody>\n</table>'
         )
     return "\n".join(parts)
 
@@ -240,21 +311,15 @@ def quiz_bank(units):
     return f'<div class="quiz-bank" hidden="">{"".join(items)}</div>' if items else ""
 
 
-def render(page, out, site, today, dev):
-    # Template variables go through a defaults file, not -V arguments: the quiz
-    # banks are hundreds of KB of HTML, and Linux caps one argument at 128 KB.
-    variables = {"root": page.root, "year": str(today.year)}
+def body_args(page):
+    """Pandoc arguments shared by the page and its RSS copy: Markdown in, HTML body out."""
     args = [
         page.src.name,
         "--from=markdown",
         "--to=html5",
-        "--standalone",
         "--math-method=mathml",
         f"--lua-filter={FILTERS / 'math.lua'}",
         f"--lua-filter={FILTERS / 'lazy-svg.lua'}",
-        f"--template={TEMPLATES / 'page.html'}",
-        f"--metadata-file={SITE_META}",
-        f"--output={out / page.rel_out}",
     ]
     if page.meta.get("bibliography") or page.meta.get("references"):
         args += [
@@ -262,17 +327,31 @@ def render(page, out, site, today, dev):
             "--metadata=link-citations:true",
             f"--lua-filter={FILTERS / 'cite-links.lua'}",
         ]
+    return args
+
+
+def render(page, out, site, today, dev):
+    # Template variables go through a defaults file, not -V arguments: the quiz
+    # banks are hundreds of KB of HTML, and Linux caps one argument at 128 KB.
+    variables = {"root": page.root, "year": str(today.year)}
+    args = body_args(page) + [
+        "--standalone",
+        f"--template={TEMPLATES / 'page.html'}",
+        f"--metadata-file={SITE_META}",
+        f"--output={out / page.rel_out}",
+    ]
     if page.meta.get("toc") is True:
         args.append("--toc")
     if not page.meta.get("description") and page.meta.get("subtitle"):
         args.append(f"--metadata=description:{plain_text(page.meta['subtitle'])}")
     if page.is_post:
-        variables.update({"post": "true", "reading-time": reading_time(page.src)})
+        variables.update({"post": "true", "reading-time": reading_time(page.src),
+                          "post-tags": post_tag_list(page, site["config"])})
     if page.is_home:
         variables.update({
             "home": "true",
             "build-date": today.isoformat(),
-            "post-index": post_index(site["posts"]),
+            "post-index": post_index(site["posts"], site["config"]),
             "learn-summary": learn_summary(site["route"], site["sections"], site["units"]),
         })
     units = site["units"]
@@ -327,6 +406,92 @@ def render(page, out, site, today, dev):
         pandoc([*args, f"--defaults={defaults.name}"], page.src.parent, page.rel)
 
 
+SCRIPT_RE = re.compile(r"<script\b.*?</script\s*>", re.DOTALL | re.IGNORECASE)
+WIDGET_RE = re.compile(r'<figure\b[^>]*\bclass="[^"]*\bwidget\b[^"]*"[^>]*>.*?</figure>', re.DOTALL)
+REFS_FOLD_RE = re.compile(r'<details class="refs-more">\s*<summary>.*?</summary>\s*', re.DOTALL)
+URL_ATTR_RE = re.compile(r"""\b(src|href|poster)=(["'])(.*?)\2""", re.DOTALL)
+ABSOLUTE_URL_RE = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|#)", re.IGNORECASE)
+
+
+def feed_body(post, url):
+    """The post body as HTML a feed reader can show on its own: no scripts, absolute links,
+    interactive figures swapped for a link to the post, and the reference list unfolded."""
+    body = pandoc(body_args(post), post.src.parent, f"{post.rel} (feed)")
+    body = SCRIPT_RE.sub("", body)
+
+    def widget(match):
+        figure = match.group(0)
+        anchor = re.search(r'\bid="([^"]+)"', figure.split(">", 1)[0])
+        caption = re.search(r"<figcaption\b[^>]*>(.*?)</figcaption>", figure, re.DOTALL)
+        href = url + (f"#{anchor.group(1)}" if anchor else "")
+        line = f'<p><em>Interactive demo: <a href="{html.escape(href)}">view it on the site</a>.</em>'
+        return line + (f" {caption.group(1).strip()}</p>" if caption else "</p>")
+
+    body = WIDGET_RE.sub(widget, body)
+    fold = REFS_FOLD_RE.search(body)
+    if fold:
+        end = body.index("</details>", fold.end())
+        body = body[:fold.start()] + body[fold.end():end] + body[end + len("</details>"):]
+
+    def absolute(match):
+        name, quote, value = match.groups()
+        target = html.unescape(value)
+        if not ABSOLUTE_URL_RE.match(target):
+            value = html.escape(urllib.parse.urljoin(url, target))
+        return f"{name}={quote}{value}{quote}"
+
+    body = URL_ATTR_RE.sub(absolute, body)
+    # Nothing in the body may close the CDATA section early.
+    return body.replace("]]>", "]]]]><![CDATA[>")
+
+
+def rfc822(day):
+    """A YYYY-MM-DD date at noon UTC, so no reader's time zone moves it to another day."""
+    moment = datetime.datetime.strptime(day, "%Y-%m-%d").replace(hour=12, tzinfo=datetime.timezone.utc)
+    return email.utils.format_datetime(moment, usegmt=True)
+
+
+def write_feed(out, posts, config):
+    """RSS 2.0 at /feed.xml: every published post, newest first, full text included.
+    Drafts never go in, even when the build includes them."""
+    base = config["url"] + "/"
+    published = [p for p in posts if not p.draft]
+    items = []
+    for post in published:
+        url = base + post.url
+        title = plain_text(post.meta["title"])
+        summary = plain_text(post.meta.get("subtitle") or "") or title
+        categories = "".join(f"\n      <category>{xml_escape(t)}</category>" for t in page_tags(post))
+        items.append(
+            "    <item>\n"
+            f"      <title>{xml_escape(title)}</title>\n"
+            f"      <link>{xml_escape(url)}</link>\n"
+            f'      <guid isPermaLink="true">{xml_escape(url)}</guid>\n'
+            f"      <pubDate>{rfc822(post.meta['date'])}</pubDate>\n"
+            f"      <description>{xml_escape(summary)}</description>{categories}\n"
+            f"      <content:encoded><![CDATA[{feed_body(post, url)}]]></content:encoded>\n"
+            "    </item>"
+        )
+    # The newest date or `updated` among the posts, so an unchanged site rebuilds to the same file.
+    days = [str(p.meta.get(f)) for p in published for f in ("date", "updated") if p.meta.get(f)]
+    last = f"\n    <lastBuildDate>{rfc822(max(days))}</lastBuildDate>" if days else ""
+    feed = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" '
+        'xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
+        "  <channel>\n"
+        f"    <title>{xml_escape(config['title'])}</title>\n"
+        f"    <link>{xml_escape(base)}</link>\n"
+        f"    <description>{xml_escape(config['description'])}</description>\n"
+        f"    <language>{xml_escape(config['lang'])}</language>{last}\n"
+        f'    <atom:link href="{xml_escape(base + FEED)}" rel="self" type="application/rss+xml" />\n'
+        "    <generator>build.py and pandoc</generator>\n"
+        + "".join(item + "\n" for item in items)
+        + "  </channel>\n</rss>\n"
+    )
+    (out / FEED).write_text(feed, encoding="utf-8")
+
+
 def is_hidden(path, base):
     return any(part.startswith(".") for part in path.relative_to(base).parts)
 
@@ -360,7 +525,9 @@ def build(out=OUT, drafts=False, dev=False):
     if shutil.which("pandoc") is None:
         raise BuildError("pandoc not found on PATH (macOS: brew install pandoc)")
     today = datetime.date.today()
+    config = load_config()
     pages = [load_page(src) for src in sorted(CONTENT.rglob("*.md")) if not is_hidden(src, CONTENT)]
+    check_post_tags([p for p in pages if p.is_post], config)
 
     # A draft post's or unit's directory (images, scripts, bibliography, ...) stays private too.
     excluded_dirs = []
@@ -374,7 +541,8 @@ def build(out=OUT, drafts=False, dev=False):
         dupes = sorted({n for n in numbers if numbers.count(n) > 1})
         raise BuildError(f"duplicate unit numbers in {LEARN.relative_to(ROOT)}: {dupes}")
     route = next((p for p in pages if p.is_learn_index), None)
-    site = {"posts": posts, "units": units, "route": route, "sections": group_sections(route, units)}
+    site = {"posts": posts, "units": units, "route": route, "sections": group_sections(route, units),
+            "config": config}
 
     # Build into a staging directory and swap it in at the end, so a dev server never serves a
     # half-written page while a rebuild is running.
@@ -392,6 +560,7 @@ def build(out=OUT, drafts=False, dev=False):
         shutil.copy2(src, dest)
     for page in pages:
         render(page, staging, site, today, dev)
+    write_feed(staging, posts, config)
     previous = out.with_name(out.name + ".old")
     if previous.exists():
         shutil.rmtree(previous)
@@ -458,6 +627,7 @@ def new_post(title):
         "---\n"
         f"title: {json.dumps(title)}\n"
         'subtitle: ""                # one line; shown under the title and in the post index\n'
+        "tags: []                    # topic tags from `tag-colors` in site.yaml, then one post type\n"
         f"date: {datetime.date.today().isoformat()}\n"
         "draft: true                 # delete this line to publish\n"
         "# updated: YYYY-MM-DD\n"

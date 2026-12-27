@@ -1,6 +1,7 @@
 ---
 title: Optimizers in practice
 subtitle: Momentum, Adam, weight decay and learning-rate schedules, each a small change to the gradient descent step.
+tags: ["Adam", "schedules"]
 unit: 9
 section: Deep learning
 minutes: 50

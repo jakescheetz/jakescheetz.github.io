@@ -1,6 +1,7 @@
 ---
 title: "Cooking LLMs at home"
-subtitle: "I trained a tiny language model from scratch to see how the big ones are made, and which levers decide how it turns out"
+subtitle: "I trained a tiny language model from scratch to demonstrate how the big ones operate on a more manageable scale"
+tags: ["language models", "training", "evals", "experiment"]
 date: 2026-12-26
 bibliography: references.bib
 citations: numbered         # small [1] superscripts; see filters/cite-links.lua

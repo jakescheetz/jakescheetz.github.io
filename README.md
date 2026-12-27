@@ -16,6 +16,10 @@ Markdown is rendered by [pandoc](https://pandoc.org/) through `build.py` (Python
 ```
 
 Put figures and a `references.bib` next to the post's `index.md` and reference them relatively.
+Give each post `tags: [...]`: one or more topic tags, then one post type.
+Topic tags and their accent colors are the `tag-colors` map in `site.yaml`, and post types (experiment, build log, explainer, guide) are the `tag-neutral` list, shown in muted ink.
+The build fails on a tag that is in neither, so add a new one to `site.yaml` first.
+Tags show under the subtitle on the home page and in the post's header.
 An SVG figure can carry its own dark palette (a `prefers-color-scheme` media query inside the file); `filters/lazy-svg.lua` gives every Markdown image ending in `.svg` `loading="lazy"`, on every page, because Safari draws an SVG that loads before the stylesheets in its light palette even on a dark page.
 An image that sets `loading` itself keeps it, and images written as raw HTML are not touched.
 Citations (`@key`, `[@key, sec. 2]`) link straight to the paper's `url` (or `doi`) from the `.bib` entry.
@@ -26,12 +30,14 @@ Display equations wider than a phone (about 300px) scroll sideways, so split lon
 
 To publish: delete the `draft: true` line, commit, push to `main`.
 Drafts, including the files in their directories, are left out of production builds.
+Every build also writes an RSS 2.0 feed to `/feed.xml` with the full text of each published post (never drafts, even under `serve`), using `site-url` from `site.yaml` for absolute links.
+In the feed copy, scripts are dropped, relative links point at the live site, the reference list is shown whole, and each interactive figure becomes a line linking to it on the site.
 
 ## ML basics
 
 `content/ml-basics/` is the "ML basics" course at `/ml-basics/`.
 `content/ml-basics/index.md` is its intro page and declares the `sections` (name and color); the build appends the grouped unit list and a review quiz.
-Each unit is `content/ml-basics/NN-slug/index.md` with `unit: N` (order, unique), `section:` (one of the declared names; a section's units must be consecutive), `minutes: M`, optionally `scripts: [widgets.js]` for its interactive figures, and a `quiz:` bank.
+Each unit is `content/ml-basics/NN-slug/index.md` with `unit: N` (order, unique), `section:` (one of the declared names; a section's units must be consecutive), `minutes: M` (shown on the unit's page), `tags: [...]` (one or two concepts, shown in the course list in the section's color), optionally `scripts: [widgets.js]` for its interactive figures, and a `quiz:` bank.
 Units get previous/next links.
 
 A quiz bank is a list of questions, each with `kind` (`term` or `apply`), `q`, `answer`, a list of `wrong` options and a `why`; use single-quoted YAML strings and `$…$` for math.
@@ -75,7 +81,7 @@ What the figures have in common:
 | `content/index.md`    | Home page: bio and header facts; post index and course summary are appended |
 | `content/posts/*/`    | One directory per post                                         |
 | `content/ml-basics/`  | ML basics course: intro page plus one directory per unit       |
-| `site.yaml`           | Site-wide metadata (author, site title, language)              |
+| `site.yaml`           | Site-wide metadata (author, site title, language), site URL and feed description, post tag colors |
 | `templates/page.html` | Pandoc HTML template for every page; holds the pixel-cloud avatar |
 | `filters/`            | `cite-links.lua` points citations at the paper; `math.lua` keeps punctuation with inline math and lets wide equations scroll; `lazy-svg.lua` lazy-loads SVG images |
 | `assets/`             | Upstream theme (`reset.css`, `index.css`, `index.js`), `site.*` and `learn.*` additions, favicons |

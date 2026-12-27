@@ -1,6 +1,7 @@
 ---
 title: Evaluating models
 subtitle: Count what the model gets right and wrong, then decide which mistakes matter and how far to trust the count.
+tags: ["evals", "metrics"]
 unit: 7
 section: Classical ML
 minutes: 55

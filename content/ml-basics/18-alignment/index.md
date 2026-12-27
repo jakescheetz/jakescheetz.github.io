@@ -1,6 +1,7 @@
 ---
 title: The alignment problem
 subtitle: Getting a model to pursue what people meant, and how people check whether it does.
+tags: ["oversight"]
 unit: 18
 section: Alignment
 minutes: 65

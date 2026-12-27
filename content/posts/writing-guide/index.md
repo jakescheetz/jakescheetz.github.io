@@ -1,6 +1,7 @@
 ---
 title: Writing guide
 subtitle: Everything a post can use, rendered on the grid
+tags: ["guide"]
 date: 2026-10-30
 draft: true
 toc: true
@@ -20,11 +21,16 @@ Anything else in that directory (figures, a `.bib` file) is published next to it
 | `title`        | Required. Header and post index.                    |
 | `date`         | Required, `YYYY-MM-DD`. Sorts the index.            |
 | `subtitle`     | One line under the title and in the index.          |
+| `tags`         | Topic tags, then one post type. See below.          |
 | `updated`      | Shown as Updated; defaults to `date`.               |
 | `draft`        | `true` hides the post from production builds.       |
 | `toc`          | `true` adds a table of contents.                    |
 | `abstract`     | Boxed summary above the body, like this one.        |
 | `bibliography` | A `.bib` file next to the post; enables citations.  |
+
+Tags show under the subtitle in the index and in the post's header.
+A topic tag takes its color from `tag-colors` in `site.yaml` (language models, training, evals, reward hacking, RL, RLHF, agents), and a post type from `tag-neutral` (experiment, build log, explainer, guide) is shown in muted ink.
+A tag listed in neither stops the build, so add new ones to `site.yaml` first.
 
 ## Math
 

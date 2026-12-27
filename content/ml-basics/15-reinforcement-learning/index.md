@@ -1,6 +1,7 @@
 ---
 title: Policies and reinforcement learning
 subtitle: Learning from a score when nobody can write down the right answer.
+tags: ["rewards", "policies"]
 unit: 15
 section: Alignment
 minutes: 70

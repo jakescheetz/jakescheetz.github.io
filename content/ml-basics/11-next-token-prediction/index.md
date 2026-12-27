@@ -1,6 +1,7 @@
 ---
 title: Predicting the next token
 subtitle: How a model turns scores into probabilities, and how training grades them.
+tags: ["softmax", "cross-entropy"]
 unit: 11
 section: Language models
 minutes: 50

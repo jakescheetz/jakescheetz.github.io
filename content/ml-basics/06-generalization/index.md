@@ -1,6 +1,7 @@
 ---
 title: Overfitting and generalization
 subtitle: Why a low training loss can mislead you, and how held-out data catches it.
+tags: ["held-out data"]
 unit: 6
 section: Classical ML
 minutes: 55

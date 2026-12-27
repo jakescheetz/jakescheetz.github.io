@@ -1,6 +1,7 @@
 ---
 title: Tokens and embeddings
 subtitle: How text turns into integers, and each integer into a vector.
+tags: ["tokenization"]
 unit: 10
 section: Language models
 minutes: 60

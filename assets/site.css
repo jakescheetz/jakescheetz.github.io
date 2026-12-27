@@ -236,6 +236,52 @@ sup.cite-num a:hover {
   display: inline;
 }
 
+/* Tags (build.py tag_list): a line of pills under a post's or unit's subtitle and in a
+   post's header. A pill is one grid line tall with 1ch of padding, so it never moves the
+   text grid; its outline is drawn by ::before, inset from the line's top and bottom so
+   wrapped rows don't touch. Accent tags use their color; post types use muted ink. */
+.tag {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 0 1ch;
+  line-height: var(--line-height);
+  white-space: nowrap;
+}
+.tag::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0 1px;
+  z-index: -1;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.tag-blue { color: var(--accent-blue); }
+.tag-green { color: var(--accent-green); }
+.tag-cyan { color: var(--accent-cyan); }
+.tag-purple { color: var(--accent-purple); }
+.tag-orange { color: var(--accent-orange); }
+.tag-neutral { color: var(--text-color-alt); }
+.header tr td.post-tags {
+  text-align: left;
+}
+
+/* "Posts" heading on the home page, with the RSS feed link at the right. */
+h2.with-feed {
+  display: flex;
+  justify-content: space-between;
+  gap: 2ch;
+}
+h2.with-feed .feed-link {
+  margin: 0;
+  font-weight: normal;
+}
+.feed-link:link, .feed-link:visited {
+  color: var(--text-color-alt);
+}
+
 /* The ↩︎ glyph comes from a fallback font whose metrics would grow the line. */
 .footnote-back {
   line-height: 0;

@@ -2,3 +2,17 @@
 site-title: Jake Scheetz
 author: Jake Scheetz
 lang: en
+# Absolute address of the live site, for the RSS feed (/feed.xml); no trailing slash.
+site-url: https://jakescheetz.github.io
+feed-description: "Longer notes on fundamental AI research: how models learn, how we measure them, and where they break."
+# Post `tags`: each topic tag takes an accent color (blue, green, cyan, purple, orange);
+# post-type tags are shown in muted ink. A post tag listed in neither fails the build.
+tag-colors:
+  language models: purple
+  training: cyan
+  evals: green
+  reward hacking: orange
+  RL: orange
+  RLHF: orange
+  agents: blue
+tag-neutral: [experiment, build log, explainer, guide]
