@@ -3,7 +3,7 @@ title: Jake Scheetz
 subtitle: AI research · Security
 org: "[NetSPI](https://www.netspi.com/)"
 location: Chicago, IL
-links: "[GitHub](https://github.com/jakescheetz) · [LinkedIn](https://www.linkedin.com/in/jacobscheetz/) · [Fyt for iOS](https://apps.apple.com/us/app/fyt-all-in-one-training/id6789987104)"
+links: "[GitHub](https://github.com/jakescheetz) · [LinkedIn](https://www.linkedin.com/in/jacobscheetz/) · [Fyt for iOS](https://apps.apple.com/us/app/fyt-all-in-one-training/id6789987104) · [RSS](feed.xml)"
 ---
 
 ## About
