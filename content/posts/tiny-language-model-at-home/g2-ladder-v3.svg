@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" width="560" height="430" role="img" aria-labelledby="t d"><title id="t">Seeing further back</title><desc id="d">The running example: “Once upon a time, there was a little brown dog named Spot. He loved to play with his ball in the park. One sunny day, ___”. The right next word is Spot, which appeared once, 17 words earlier. Six guessers, each shown with how much of the sentence it can see, and how sure it is that the next word is Spot: random guess sees nothing: 0.024%; word counts sees nothing: 0.033%; 1 word back sees 1 word: 0.19%; 2 words back sees 2 words: 0.49%; 4 words back sees 4 words: 3.4%; my model sees everything: 63%. Only my model can see back to the name, and only it is fairly sure. Its number is the average of 10 training runs.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .ink { fill: #111111; } .kink { stroke: #111111; } .grey { fill: #5c5c5c; } .kgrey { stroke: #5c5c5c; } .rule { fill: #9a9a9a; } .krule { stroke: #9a9a9a; } .faint { fill: #e9e9e9; } .kfaint { stroke: #e9e9e9; } .model { fill: #2a78d6; } .kmodel { stroke: #2a78d6; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .page { fill: #ffffff; } .kpage { stroke: #ffffff; } @media (prefers-color-scheme: dark) { .ink { fill: #f2f2f2; } .kink { stroke: #f2f2f2; } .grey { fill: #a8a8a8; } .kgrey { stroke: #a8a8a8; } .rule { fill: #5e5e5e; } .krule { stroke: #5e5e5e; } .faint { fill: #262626; } .kfaint { stroke: #262626; } .model { fill: #4a9df8; } .kmodel { stroke: #4a9df8; } .trouble { fill: #f0525d; } .ktrouble { stroke: #f0525d; } .page { fill: #000000; } .kpage { stroke: #000000; } }</style>
+<text class="ink" x="8" y="24" font-size="18" font-weight="bold">SEEING FURTHER BACK</text>
+<text class="grey" x="8" y="46" font-size="14">how sure each one is that the next word is Spot</text>
+<text class="ink" x="8" y="84" font-size="14">Once</text>
+<text class="ink" x="51.4" y="84" font-size="14">upon</text>
+<text class="ink" x="94.8" y="84" font-size="14">a</text>
+<text class="ink" x="112.16" y="84" font-size="14">time,</text>
+<text class="ink" x="164.24" y="84" font-size="14">there</text>
+<text class="ink" x="216.32" y="84" font-size="14">was</text>
+<text class="ink" x="251.04" y="84" font-size="14">a</text>
+<text class="ink" x="268.4" y="84" font-size="14">little</text>
+<text class="ink" x="329.16" y="84" font-size="14">brown</text>
+<text class="ink" x="381.24" y="84" font-size="14">dog</text>
+<text class="ink" x="415.96" y="84" font-size="14">named</text>
+<text class="ink" x="468.04" y="84" font-size="14" font-weight="bold">Spot.</text>
+<rect class="model" x="468.04" y="89" width="34.72" height="3"></rect>
+<text class="ink" x="8" y="108" font-size="14">He</text>
+<text class="ink" x="34.04" y="108" font-size="14">loved</text>
+<text class="ink" x="86.12" y="108" font-size="14">to</text>
+<text class="ink" x="112.16" y="108" font-size="14">play</text>
+<text class="ink" x="155.56" y="108" font-size="14">with</text>
+<text class="ink" x="198.96" y="108" font-size="14">his</text>
+<text class="ink" x="233.68" y="108" font-size="14">ball</text>
+<text class="ink" x="277.08" y="108" font-size="14">in</text>
+<text class="ink" x="303.12" y="108" font-size="14">the</text>
+<text class="ink" x="337.84" y="108" font-size="14">park.</text>
+<text class="ink" x="389.92" y="108" font-size="14">One</text>
+<text class="ink" x="424.64" y="108" font-size="14">sunny</text>
+<text class="ink" x="476.72" y="108" font-size="14">day,</text>
+<rect class="kink" fill="none" stroke-width="1.667" x="520.953" y="95.533" width="32.333" height="17.233"/>
+<text class="ink" x="537.12" y="108" text-anchor="middle" font-size="14" font-weight="bold">?</text>
+<text class="grey" x="128" y="150" font-size="13">what it can see</text>
+<text class="grey" x="552" y="150" text-anchor="end" font-size="13">sure it&#x27;s Spot</text>
+<text class="ink" x="8" y="181" font-size="14">random guess</text>
+<rect class="faint" x="128" y="168" width="8.812" height="18"><title>Once: not seen</title></rect>
+<rect class="faint" x="139.312" y="168" width="8.812" height="18"><title>upon: not seen</title></rect>
+<rect class="faint" x="150.625" y="168" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="155.328" y="168" width="8.812" height="18"><title>time: not seen</title></rect>
+<rect class="faint" x="166.641" y="168" width="2.203" height="18"><title>,: not seen</title></rect>
+<rect class="faint" x="171.344" y="168" width="11.016" height="18"><title>there: not seen</title></rect>
+<rect class="faint" x="184.859" y="168" width="6.609" height="18"><title>was: not seen</title></rect>
+<rect class="faint" x="193.969" y="168" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="198.672" y="168" width="13.219" height="18"><title>little: not seen</title></rect>
+<rect class="faint" x="214.391" y="168" width="11.016" height="18"><title>brown: not seen</title></rect>
+<rect class="faint" x="227.906" y="168" width="6.609" height="18"><title>dog: not seen</title></rect>
+<rect class="faint" x="237.016" y="168" width="11.016" height="18"><title>named: not seen</title></rect>
+<rect class="faint" x="250.531" y="168" width="8.812" height="18"><title>Spot: not seen</title></rect>
+<rect class="kmodel" fill="none" stroke-width="1.667" x="251.365" y="168.833" width="7.146" height="16.333"/>
+<rect class="faint" x="261.844" y="168" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="266.547" y="168" width="4.406" height="18"><title>He: not seen</title></rect>
+<rect class="faint" x="273.453" y="168" width="11.016" height="18"><title>loved: not seen</title></rect>
+<rect class="faint" x="286.969" y="168" width="4.406" height="18"><title>to: not seen</title></rect>
+<rect class="faint" x="293.875" y="168" width="8.812" height="18"><title>play: not seen</title></rect>
+<rect class="faint" x="305.188" y="168" width="8.812" height="18"><title>with: not seen</title></rect>
+<rect class="faint" x="316.5" y="168" width="6.609" height="18"><title>his: not seen</title></rect>
+<rect class="faint" x="325.609" y="168" width="8.812" height="18"><title>ball: not seen</title></rect>
+<rect class="faint" x="336.922" y="168" width="4.406" height="18"><title>in: not seen</title></rect>
+<rect class="faint" x="343.828" y="168" width="6.609" height="18"><title>the: not seen</title></rect>
+<rect class="faint" x="352.938" y="168" width="8.812" height="18"><title>park: not seen</title></rect>
+<rect class="faint" x="364.25" y="168" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="368.953" y="168" width="6.609" height="18"><title>One: not seen</title></rect>
+<rect class="faint" x="378.062" y="168" width="11.016" height="18"><title>sunny: not seen</title></rect>
+<rect class="faint" x="391.578" y="168" width="6.609" height="18"><title>day: not seen</title></rect>
+<rect class="faint" x="400.688" y="168" width="2.203" height="18"><title>,: not seen</title></rect>
+<rect class="kink" fill="none" stroke-width="1.667" x="406.224" y="168.833" width="4.943" height="16.333"/>
+<rect class="faint" x="424" y="172" width="64" height="10"></rect>
+<text class="ink" x="552" y="182" text-anchor="end" font-size="15" font-weight="bold">0.024%</text>
+<text class="ink" x="8" y="217" font-size="14">word counts</text>
+<rect class="faint" x="128" y="204" width="8.812" height="18"><title>Once: not seen</title></rect>
+<rect class="faint" x="139.312" y="204" width="8.812" height="18"><title>upon: not seen</title></rect>
+<rect class="faint" x="150.625" y="204" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="155.328" y="204" width="8.812" height="18"><title>time: not seen</title></rect>
+<rect class="faint" x="166.641" y="204" width="2.203" height="18"><title>,: not seen</title></rect>
+<rect class="faint" x="171.344" y="204" width="11.016" height="18"><title>there: not seen</title></rect>
+<rect class="faint" x="184.859" y="204" width="6.609" height="18"><title>was: not seen</title></rect>
+<rect class="faint" x="193.969" y="204" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="198.672" y="204" width="13.219" height="18"><title>little: not seen</title></rect>
+<rect class="faint" x="214.391" y="204" width="11.016" height="18"><title>brown: not seen</title></rect>
+<rect class="faint" x="227.906" y="204" width="6.609" height="18"><title>dog: not seen</title></rect>
+<rect class="faint" x="237.016" y="204" width="11.016" height="18"><title>named: not seen</title></rect>
+<rect class="faint" x="250.531" y="204" width="8.812" height="18"><title>Spot: not seen</title></rect>
+<rect class="kmodel" fill="none" stroke-width="1.667" x="251.365" y="204.833" width="7.146" height="16.333"/>
+<rect class="faint" x="261.844" y="204" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="266.547" y="204" width="4.406" height="18"><title>He: not seen</title></rect>
+<rect class="faint" x="273.453" y="204" width="11.016" height="18"><title>loved: not seen</title></rect>
+<rect class="faint" x="286.969" y="204" width="4.406" height="18"><title>to: not seen</title></rect>
+<rect class="faint" x="293.875" y="204" width="8.812" height="18"><title>play: not seen</title></rect>
+<rect class="faint" x="305.188" y="204" width="8.812" height="18"><title>with: not seen</title></rect>
+<rect class="faint" x="316.5" y="204" width="6.609" height="18"><title>his: not seen</title></rect>
+<rect class="faint" x="325.609" y="204" width="8.812" height="18"><title>ball: not seen</title></rect>
+<rect class="faint" x="336.922" y="204" width="4.406" height="18"><title>in: not seen</title></rect>
+<rect class="faint" x="343.828" y="204" width="6.609" height="18"><title>the: not seen</title></rect>
+<rect class="faint" x="352.938" y="204" width="8.812" height="18"><title>park: not seen</title></rect>
+<rect class="faint" x="364.25" y="204" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="368.953" y="204" width="6.609" height="18"><title>One: not seen</title></rect>
+<rect class="faint" x="378.062" y="204" width="11.016" height="18"><title>sunny: not seen</title></rect>
+<rect class="faint" x="391.578" y="204" width="6.609" height="18"><title>day: not seen</title></rect>
+<rect class="faint" x="400.688" y="204" width="2.203" height="18"><title>,: not seen</title></rect>
+<rect class="kink" fill="none" stroke-width="1.667" x="406.224" y="204.833" width="4.943" height="16.333"/>
+<rect class="faint" x="424" y="208" width="64" height="10"></rect>
+<text class="ink" x="552" y="218" text-anchor="end" font-size="15" font-weight="bold">0.033%</text>
+<text class="ink" x="8" y="253" font-size="14">1 word back</text>
+<rect class="faint" x="128" y="240" width="8.812" height="18"><title>Once: not seen</title></rect>
+<rect class="faint" x="139.312" y="240" width="8.812" height="18"><title>upon: not seen</title></rect>
+<rect class="faint" x="150.625" y="240" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="155.328" y="240" width="8.812" height="18"><title>time: not seen</title></rect>
+<rect class="faint" x="166.641" y="240" width="2.203" height="18"><title>,: not seen</title></rect>
+<rect class="faint" x="171.344" y="240" width="11.016" height="18"><title>there: not seen</title></rect>
+<rect class="faint" x="184.859" y="240" width="6.609" height="18"><title>was: not seen</title></rect>
+<rect class="faint" x="193.969" y="240" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="198.672" y="240" width="13.219" height="18"><title>little: not seen</title></rect>
+<rect class="faint" x="214.391" y="240" width="11.016" height="18"><title>brown: not seen</title></rect>
+<rect class="faint" x="227.906" y="240" width="6.609" height="18"><title>dog: not seen</title></rect>
+<rect class="faint" x="237.016" y="240" width="11.016" height="18"><title>named: not seen</title></rect>
+<rect class="faint" x="250.531" y="240" width="8.812" height="18"><title>Spot: not seen</title></rect>
+<rect class="kmodel" fill="none" stroke-width="1.667" x="251.365" y="240.833" width="7.146" height="16.333"/>
+<rect class="faint" x="261.844" y="240" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="266.547" y="240" width="4.406" height="18"><title>He: not seen</title></rect>
+<rect class="faint" x="273.453" y="240" width="11.016" height="18"><title>loved: not seen</title></rect>
+<rect class="faint" x="286.969" y="240" width="4.406" height="18"><title>to: not seen</title></rect>
+<rect class="faint" x="293.875" y="240" width="8.812" height="18"><title>play: not seen</title></rect>
+<rect class="faint" x="305.188" y="240" width="8.812" height="18"><title>with: not seen</title></rect>
+<rect class="faint" x="316.5" y="240" width="6.609" height="18"><title>his: not seen</title></rect>
+<rect class="faint" x="325.609" y="240" width="8.812" height="18"><title>ball: not seen</title></rect>
+<rect class="faint" x="336.922" y="240" width="4.406" height="18"><title>in: not seen</title></rect>
+<rect class="faint" x="343.828" y="240" width="6.609" height="18"><title>the: not seen</title></rect>
+<rect class="faint" x="352.938" y="240" width="8.812" height="18"><title>park: not seen</title></rect>
+<rect class="faint" x="364.25" y="240" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="368.953" y="240" width="6.609" height="18"><title>One: not seen</title></rect>
+<rect class="faint" x="378.062" y="240" width="11.016" height="18"><title>sunny: not seen</title></rect>
+<rect class="faint" x="391.578" y="240" width="6.609" height="18"><title>day: not seen</title></rect>
+<rect class="ink" x="400.688" y="240" width="2.203" height="18"><title>,: seen</title></rect>
+<rect class="kink" fill="none" stroke-width="1.667" x="406.224" y="240.833" width="4.943" height="16.333"/>
+<rect class="faint" x="424" y="244" width="64" height="10"></rect>
+<text class="ink" x="552" y="254" text-anchor="end" font-size="15" font-weight="bold">0.19%</text>
+<text class="ink" x="8" y="289" font-size="14">2 words back</text>
+<rect class="faint" x="128" y="276" width="8.812" height="18"><title>Once: not seen</title></rect>
+<rect class="faint" x="139.312" y="276" width="8.812" height="18"><title>upon: not seen</title></rect>
+<rect class="faint" x="150.625" y="276" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="155.328" y="276" width="8.812" height="18"><title>time: not seen</title></rect>
+<rect class="faint" x="166.641" y="276" width="2.203" height="18"><title>,: not seen</title></rect>
+<rect class="faint" x="171.344" y="276" width="11.016" height="18"><title>there: not seen</title></rect>
+<rect class="faint" x="184.859" y="276" width="6.609" height="18"><title>was: not seen</title></rect>
+<rect class="faint" x="193.969" y="276" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="198.672" y="276" width="13.219" height="18"><title>little: not seen</title></rect>
+<rect class="faint" x="214.391" y="276" width="11.016" height="18"><title>brown: not seen</title></rect>
+<rect class="faint" x="227.906" y="276" width="6.609" height="18"><title>dog: not seen</title></rect>
+<rect class="faint" x="237.016" y="276" width="11.016" height="18"><title>named: not seen</title></rect>
+<rect class="faint" x="250.531" y="276" width="8.812" height="18"><title>Spot: not seen</title></rect>
+<rect class="kmodel" fill="none" stroke-width="1.667" x="251.365" y="276.833" width="7.146" height="16.333"/>
+<rect class="faint" x="261.844" y="276" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="266.547" y="276" width="4.406" height="18"><title>He: not seen</title></rect>
+<rect class="faint" x="273.453" y="276" width="11.016" height="18"><title>loved: not seen</title></rect>
+<rect class="faint" x="286.969" y="276" width="4.406" height="18"><title>to: not seen</title></rect>
+<rect class="faint" x="293.875" y="276" width="8.812" height="18"><title>play: not seen</title></rect>
+<rect class="faint" x="305.188" y="276" width="8.812" height="18"><title>with: not seen</title></rect>
+<rect class="faint" x="316.5" y="276" width="6.609" height="18"><title>his: not seen</title></rect>
+<rect class="faint" x="325.609" y="276" width="8.812" height="18"><title>ball: not seen</title></rect>
+<rect class="faint" x="336.922" y="276" width="4.406" height="18"><title>in: not seen</title></rect>
+<rect class="faint" x="343.828" y="276" width="6.609" height="18"><title>the: not seen</title></rect>
+<rect class="faint" x="352.938" y="276" width="8.812" height="18"><title>park: not seen</title></rect>
+<rect class="faint" x="364.25" y="276" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="368.953" y="276" width="6.609" height="18"><title>One: not seen</title></rect>
+<rect class="faint" x="378.062" y="276" width="11.016" height="18"><title>sunny: not seen</title></rect>
+<rect class="ink" x="391.578" y="276" width="6.609" height="18"><title>day: seen</title></rect>
+<rect class="ink" x="400.688" y="276" width="2.203" height="18"><title>,: seen</title></rect>
+<rect class="kink" fill="none" stroke-width="1.667" x="406.224" y="276.833" width="4.943" height="16.333"/>
+<rect class="faint" x="424" y="280" width="64" height="10"></rect>
+<text class="ink" x="552" y="290" text-anchor="end" font-size="15" font-weight="bold">0.49%</text>
+<text class="ink" x="8" y="325" font-size="14">4 words back</text>
+<rect class="faint" x="128" y="312" width="8.812" height="18"><title>Once: not seen</title></rect>
+<rect class="faint" x="139.312" y="312" width="8.812" height="18"><title>upon: not seen</title></rect>
+<rect class="faint" x="150.625" y="312" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="155.328" y="312" width="8.812" height="18"><title>time: not seen</title></rect>
+<rect class="faint" x="166.641" y="312" width="2.203" height="18"><title>,: not seen</title></rect>
+<rect class="faint" x="171.344" y="312" width="11.016" height="18"><title>there: not seen</title></rect>
+<rect class="faint" x="184.859" y="312" width="6.609" height="18"><title>was: not seen</title></rect>
+<rect class="faint" x="193.969" y="312" width="2.203" height="18"><title>a: not seen</title></rect>
+<rect class="faint" x="198.672" y="312" width="13.219" height="18"><title>little: not seen</title></rect>
+<rect class="faint" x="214.391" y="312" width="11.016" height="18"><title>brown: not seen</title></rect>
+<rect class="faint" x="227.906" y="312" width="6.609" height="18"><title>dog: not seen</title></rect>
+<rect class="faint" x="237.016" y="312" width="11.016" height="18"><title>named: not seen</title></rect>
+<rect class="faint" x="250.531" y="312" width="8.812" height="18"><title>Spot: not seen</title></rect>
+<rect class="kmodel" fill="none" stroke-width="1.667" x="251.365" y="312.833" width="7.146" height="16.333"/>
+<rect class="faint" x="261.844" y="312" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="faint" x="266.547" y="312" width="4.406" height="18"><title>He: not seen</title></rect>
+<rect class="faint" x="273.453" y="312" width="11.016" height="18"><title>loved: not seen</title></rect>
+<rect class="faint" x="286.969" y="312" width="4.406" height="18"><title>to: not seen</title></rect>
+<rect class="faint" x="293.875" y="312" width="8.812" height="18"><title>play: not seen</title></rect>
+<rect class="faint" x="305.188" y="312" width="8.812" height="18"><title>with: not seen</title></rect>
+<rect class="faint" x="316.5" y="312" width="6.609" height="18"><title>his: not seen</title></rect>
+<rect class="faint" x="325.609" y="312" width="8.812" height="18"><title>ball: not seen</title></rect>
+<rect class="faint" x="336.922" y="312" width="4.406" height="18"><title>in: not seen</title></rect>
+<rect class="faint" x="343.828" y="312" width="6.609" height="18"><title>the: not seen</title></rect>
+<rect class="faint" x="352.938" y="312" width="8.812" height="18"><title>park: not seen</title></rect>
+<rect class="faint" x="364.25" y="312" width="2.203" height="18"><title>.: not seen</title></rect>
+<rect class="ink" x="368.953" y="312" width="6.609" height="18"><title>One: seen</title></rect>
+<rect class="ink" x="378.062" y="312" width="11.016" height="18"><title>sunny: seen</title></rect>
+<rect class="ink" x="391.578" y="312" width="6.609" height="18"><title>day: seen</title></rect>
+<rect class="ink" x="400.688" y="312" width="2.203" height="18"><title>,: seen</title></rect>
+<rect class="kink" fill="none" stroke-width="1.667" x="406.224" y="312.833" width="4.943" height="16.333"/>
+<rect class="faint" x="424" y="316" width="64" height="10"></rect>
+<rect class="ink" x="424" y="316" width="2.158" height="10"></rect>
+<text class="ink" x="552" y="326" text-anchor="end" font-size="15" font-weight="bold">3.4%</text>
+<text class="ink" x="8" y="361" font-size="14" font-weight="bold">my model</text>
+<rect class="ink" x="128" y="348" width="8.812" height="18"><title>Once: seen</title></rect>
+<rect class="ink" x="139.312" y="348" width="8.812" height="18"><title>upon: seen</title></rect>
+<rect class="ink" x="150.625" y="348" width="2.203" height="18"><title>a: seen</title></rect>
+<rect class="ink" x="155.328" y="348" width="8.812" height="18"><title>time: seen</title></rect>
+<rect class="ink" x="166.641" y="348" width="2.203" height="18"><title>,: seen</title></rect>
+<rect class="ink" x="171.344" y="348" width="11.016" height="18"><title>there: seen</title></rect>
+<rect class="ink" x="184.859" y="348" width="6.609" height="18"><title>was: seen</title></rect>
+<rect class="ink" x="193.969" y="348" width="2.203" height="18"><title>a: seen</title></rect>
+<rect class="ink" x="198.672" y="348" width="13.219" height="18"><title>little: seen</title></rect>
+<rect class="ink" x="214.391" y="348" width="11.016" height="18"><title>brown: seen</title></rect>
+<rect class="ink" x="227.906" y="348" width="6.609" height="18"><title>dog: seen</title></rect>
+<rect class="ink" x="237.016" y="348" width="11.016" height="18"><title>named: seen</title></rect>
+<rect class="model" x="250.531" y="348" width="8.812" height="18"><title>Spot: seen</title></rect>
+<rect class="ink" x="261.844" y="348" width="2.203" height="18"><title>.: seen</title></rect>
+<rect class="ink" x="266.547" y="348" width="4.406" height="18"><title>He: seen</title></rect>
+<rect class="ink" x="273.453" y="348" width="11.016" height="18"><title>loved: seen</title></rect>
+<rect class="ink" x="286.969" y="348" width="4.406" height="18"><title>to: seen</title></rect>
+<rect class="ink" x="293.875" y="348" width="8.812" height="18"><title>play: seen</title></rect>
+<rect class="ink" x="305.188" y="348" width="8.812" height="18"><title>with: seen</title></rect>
+<rect class="ink" x="316.5" y="348" width="6.609" height="18"><title>his: seen</title></rect>
+<rect class="ink" x="325.609" y="348" width="8.812" height="18"><title>ball: seen</title></rect>
+<rect class="ink" x="336.922" y="348" width="4.406" height="18"><title>in: seen</title></rect>
+<rect class="ink" x="343.828" y="348" width="6.609" height="18"><title>the: seen</title></rect>
+<rect class="ink" x="352.938" y="348" width="8.812" height="18"><title>park: seen</title></rect>
+<rect class="ink" x="364.25" y="348" width="2.203" height="18"><title>.: seen</title></rect>
+<rect class="ink" x="368.953" y="348" width="6.609" height="18"><title>One: seen</title></rect>
+<rect class="ink" x="378.062" y="348" width="11.016" height="18"><title>sunny: seen</title></rect>
+<rect class="ink" x="391.578" y="348" width="6.609" height="18"><title>day: seen</title></rect>
+<rect class="ink" x="400.688" y="348" width="2.203" height="18"><title>,: seen</title></rect>
+<rect class="kink" fill="none" stroke-width="1.667" x="406.224" y="348.833" width="4.943" height="16.333"/>
+<rect class="faint" x="424" y="352" width="64" height="10"></rect>
+<rect class="model" x="424" y="352" width="40.579" height="10"></rect>
+<text class="ink" x="552" y="362" text-anchor="end" font-size="15" font-weight="bold">63%</text>
+<text class="grey" x="254.938" y="390" text-anchor="middle" font-size="13">Spot</text>
+<line class="krule" stroke-width="1.5" x1="254.938" y1="370" x2="254.938" y2="376"/>
+<text class="ink" x="8" y="418" font-size="14" font-weight="bold">only my model can see back to Spot</text>
+</svg>

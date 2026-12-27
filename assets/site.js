@@ -31,6 +31,35 @@ function fitDiagrams() {
   }
 }
 
+// A long reference list folds most entries into a <details> (filters/cite-links.lua).
+// When a link points at an element inside a closed fold, open it first. On click this runs
+// before the browser scrolls, so the jump lands on the now-visible entry; on load and on
+// back/forward (hashchange) the fold is opened and the entry scrolled to here.
+function openFoldsAround(hash) {
+  if (!hash || hash.length < 2) return null;
+  let target;
+  try {
+    target = document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+  let opened = false;
+  for (let fold = target?.closest("details:not([open])"); fold; fold = fold.parentElement?.closest("details:not([open])")) {
+    fold.open = true;
+    opened = true;
+  }
+  return opened ? target : null;
+}
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (link) openFoldsAround(link.getAttribute("href"));
+});
+function revealHashTarget() {
+  openFoldsAround(location.hash)?.scrollIntoView();
+}
+window.addEventListener("hashchange", revealHashTarget);
+revealHashTarget();
+
 function layout() {
   fitDiagrams();
   adjustMathPadding();

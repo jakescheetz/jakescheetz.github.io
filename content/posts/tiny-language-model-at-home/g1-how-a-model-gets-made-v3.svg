@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" role="img" aria-labelledby="t d"><title id="t">How a model gets made</title><desc id="d">Three stages drawn left to right. 1, pretraining: a pile of stories feeds a model that learns by guessing the next word, for example &#x27;One sunny day,&#x27; then &#x27;Spot&#x27;. I did this. 2, post-training: a person reads two answers and picks the better one, and the model is pushed toward answers people pick (RLHF). I did not do this. 3, evals: a test sheet with right and wrong marks. I did this. The pictures are illustrations.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .ink { fill: #111111; } .kink { stroke: #111111; } .grey { fill: #5c5c5c; } .kgrey { stroke: #5c5c5c; } .rule { fill: #9a9a9a; } .krule { stroke: #9a9a9a; } .faint { fill: #e9e9e9; } .kfaint { stroke: #e9e9e9; } .model { fill: #2a78d6; } .kmodel { stroke: #2a78d6; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .page { fill: #ffffff; } .kpage { stroke: #ffffff; } @media (prefers-color-scheme: dark) { .ink { fill: #f2f2f2; } .kink { stroke: #f2f2f2; } .grey { fill: #a8a8a8; } .kgrey { stroke: #a8a8a8; } .rule { fill: #5e5e5e; } .krule { stroke: #5e5e5e; } .faint { fill: #262626; } .kfaint { stroke: #262626; } .model { fill: #4a9df8; } .kmodel { stroke: #4a9df8; } .trouble { fill: #f0525d; } .ktrouble { stroke: #f0525d; } .page { fill: #000000; } .kpage { stroke: #000000; } }</style>
+<text class="ink" x="8" y="24" font-size="18" font-weight="bold">HOW A MODEL GETS MADE</text>
+<text class="grey" x="8" y="46" font-size="14">three stages; my runs did the first and the last</text>
+<rect class="ink" x="8" y="78" width="22" height="22"></rect>
+<text class="page" x="19" y="94" text-anchor="middle" font-size="15" font-weight="bold">1</text>
+<text class="ink" x="38" y="94" font-size="15" font-weight="bold">PRETRAINING</text>
+<rect class="model" x="175" y="156" width="12" height="4"></rect>
+<polygon class="model" points="185,150 195,158 185,166"/>
+<rect class="grey" x="198" y="78" width="22" height="22"></rect>
+<text class="page" x="209" y="94" text-anchor="middle" font-size="15" font-weight="bold">2</text>
+<text class="ink" x="228" y="94" font-size="15" font-weight="bold">POST-TRAINING</text>
+<rect class="model" x="365" y="156" width="12" height="4"></rect>
+<polygon class="model" points="375,150 385,158 375,166"/>
+<rect class="ink" x="388" y="78" width="22" height="22"></rect>
+<text class="page" x="399" y="94" text-anchor="middle" font-size="15" font-weight="bold">3</text>
+<text class="ink" x="418" y="94" font-size="15" font-weight="bold">EVALS</text>
+<rect class="ink" x="8" y="114" width="50" height="62"></rect>
+<rect class="page" x="9.667" y="115.667" width="46.667" height="58.667"></rect>
+<rect class="rule" x="14" y="121" width="38" height="2.5"></rect>
+<rect class="rule" x="14" y="127" width="38" height="2.5"></rect>
+<rect class="rule" x="14" y="133" width="38" height="2.5"></rect>
+<rect class="rule" x="14" y="139" width="38" height="2.5"></rect>
+<rect class="rule" x="14" y="145" width="38" height="2.5"></rect>
+<rect class="rule" x="14" y="151" width="22.8" height="2.5"></rect>
+<rect class="ink" x="12" y="118" width="50" height="62"></rect>
+<rect class="page" x="13.667" y="119.667" width="46.667" height="58.667"></rect>
+<rect class="rule" x="18" y="125" width="38" height="2.5"></rect>
+<rect class="rule" x="18" y="131" width="38" height="2.5"></rect>
+<rect class="rule" x="18" y="137" width="38" height="2.5"></rect>
+<rect class="rule" x="18" y="143" width="38" height="2.5"></rect>
+<rect class="rule" x="18" y="149" width="38" height="2.5"></rect>
+<rect class="rule" x="18" y="155" width="22.8" height="2.5"></rect>
+<rect class="ink" x="16" y="122" width="50" height="62"></rect>
+<rect class="page" x="17.667" y="123.667" width="46.667" height="58.667"></rect>
+<rect class="rule" x="22" y="129" width="38" height="2.5"></rect>
+<rect class="rule" x="22" y="135" width="38" height="2.5"></rect>
+<rect class="rule" x="22" y="141" width="38" height="2.5"></rect>
+<rect class="rule" x="22" y="147" width="38" height="2.5"></rect>
+<rect class="rule" x="22" y="153" width="38" height="2.5"></rect>
+<rect class="rule" x="22" y="159" width="22.8" height="2.5"></rect>
+<rect class="ink" x="20" y="126" width="50" height="62"></rect>
+<rect class="page" x="21.667" y="127.667" width="46.667" height="58.667"></rect>
+<rect class="rule" x="26" y="133" width="38" height="2.5"></rect>
+<rect class="rule" x="26" y="139" width="38" height="2.5"></rect>
+<rect class="rule" x="26" y="145" width="38" height="2.5"></rect>
+<rect class="rule" x="26" y="151" width="38" height="2.5"></rect>
+<rect class="rule" x="26" y="157" width="38" height="2.5"></rect>
+<rect class="rule" x="26" y="163" width="22.8" height="2.5"></rect>
+<rect class="model" x="76" y="150" width="14" height="4"></rect>
+<polygon class="model" points="88,144 98,152 88,160"/>
+<rect class="model" x="104" y="126" width="62" height="54"><title>the model</title></rect>
+<rect class="page" x="112" y="134" width="8" height="8"></rect>
+<rect class="page" x="125" y="134" width="8" height="8"></rect>
+<rect class="page" x="138" y="134" width="8" height="8"></rect>
+<rect class="page" x="151" y="134" width="8" height="8"></rect>
+<rect class="page" x="112" y="147" width="8" height="8"></rect>
+<rect class="page" x="125" y="147" width="8" height="8"></rect>
+<rect class="page" x="138" y="147" width="8" height="8"></rect>
+<rect class="page" x="151" y="147" width="8" height="8"></rect>
+<rect class="page" x="112" y="160" width="8" height="8"></rect>
+<rect class="page" x="125" y="160" width="8" height="8"></rect>
+<rect class="page" x="138" y="160" width="8" height="8"></rect>
+<rect class="page" x="151" y="160" width="8" height="8"></rect>
+<text class="grey" x="8" y="218" font-size="13">sunny day, ▸</text>
+<text class="ink" x="116.78" y="218" font-size="14" font-weight="bold">Spot</text>
+<rect class="ink" x="204" y="114" width="64" height="44"></rect>
+<rect class="page" x="205.667" y="115.667" width="60.667" height="40.667"></rect>
+<rect class="rule" x="210" y="121" width="52" height="2.5"></rect>
+<rect class="rule" x="210" y="127" width="52" height="2.5"></rect>
+<rect class="rule" x="210" y="133" width="31.2" height="2.5"></rect>
+<text class="ink" x="236" y="178" text-anchor="middle" font-size="15" font-weight="bold">A</text>
+<rect class="ink" x="288" y="114" width="64" height="44"></rect>
+<rect class="page" x="289.667" y="115.667" width="60.667" height="40.667"></rect>
+<rect class="rule" x="294" y="121" width="52" height="2.5"></rect>
+<rect class="rule" x="294" y="127" width="52" height="2.5"></rect>
+<rect class="rule" x="294" y="133" width="31.2" height="2.5"></rect>
+<text class="ink" x="320" y="178" text-anchor="middle" font-size="15" font-weight="bold">B</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3" stroke-linecap="square" points="334,173.9 340.84,182 352,164"/>
+<rect class="ink" x="269" y="170" width="10" height="10"></rect>
+<rect class="ink" x="264" y="183" width="20" height="14"></rect>
+<rect class="ink" x="267" y="197" width="5" height="7"></rect>
+<rect class="ink" x="276" y="197" width="5" height="7"></rect>
+<rect class="ink" x="432" y="110" width="76" height="96"></rect>
+<rect class="page" x="433.667" y="111.667" width="72.667" height="92.667"></rect>
+<rect class="rule" x="442" y="127" width="30" height="2.5"></rect>
+<polyline fill="none" class="kmodel smooth" stroke-width="3" stroke-linecap="square" points="482,129.15 486.94,135 495,122"/>
+<rect class="rule" x="442" y="147" width="30" height="2.5"></rect>
+<polyline fill="none" class="kmodel smooth" stroke-width="3" stroke-linecap="square" points="482,149.15 486.94,155 495,142"/>
+<rect class="rule" x="442" y="167" width="30" height="2.5"></rect>
+<path fill="none" class="ktrouble smooth" stroke-width="3" stroke-linecap="square" d="M482,162 L493,173 M493,162 L482,173"/>
+<rect class="rule" x="442" y="187" width="30" height="2.5"></rect>
+<polyline fill="none" class="kmodel smooth" stroke-width="3" stroke-linecap="square" points="482,189.15 486.94,195 495,182"/>
+<text class="ink" x="8" y="246" font-size="14">read stories,</text>
+<text class="ink" x="8" y="264" font-size="14">guess the next word</text>
+<rect class="model" x="8" y="278" width="96.6" height="22"></rect>
+<text class="page" x="16" y="293.5" font-size="13" font-weight="bold">I did this</text>
+<text class="ink" x="198" y="246" font-size="14">people pick</text>
+<text class="ink" x="198" y="264" font-size="14">the better answer</text>
+<rect class="kink" fill="none" stroke-width="1.667" x="198.833" y="278.833" width="143.293" height="20.333"/>
+<text class="ink" x="206" y="293.5" font-size="13">I didn&#x27;t do this</text>
+<text class="ink" x="388" y="246" font-size="14">test what</text>
+<text class="ink" x="388" y="264" font-size="14">it learned</text>
+<rect class="model" x="388" y="278" width="96.6" height="22"></rect>
+<text class="page" x="396" y="293.5" font-size="13" font-weight="bold">I did this</text>
+</svg>

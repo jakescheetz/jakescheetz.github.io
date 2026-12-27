@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" width="560" height="430" role="img" aria-labelledby="t d"><title id="t">Bugs I planted, and what noticed them</title><desc id="d">Six bugs I put in my own code on purpose, one per row, and whether each of three checks noticed it: the loss, my tests, and reading what the model wrote. peeked at the next word: the loss yes (too good), my tests yes (chance), reading it yes (empty). aimed one word too far: the loss yes (worse), my tests yes (lower), reading it yes (garbled). no end-of-story marker: the loss yes (barely), my tests no (fine), reading it yes (no end). learning rate died: the loss yes (stuck), my tests yes (lower), reading it no (fine). same seed every repeat: the loss no (fine), my tests no (fine), reading it no (fine). scorer read a word late: the loss yes (garbage), my tests yes (lower), reading it no (fine). Caught: the loss 5 of 6, my tests 4 of 6, reading 3 of 6. One bug, the same seed every repeat, got past all three. My reading was not blind.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .ink { fill: #111111; } .kink { stroke: #111111; } .grey { fill: #5c5c5c; } .kgrey { stroke: #5c5c5c; } .rule { fill: #9a9a9a; } .krule { stroke: #9a9a9a; } .faint { fill: #e9e9e9; } .kfaint { stroke: #e9e9e9; } .model { fill: #2a78d6; } .kmodel { stroke: #2a78d6; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .page { fill: #ffffff; } .kpage { stroke: #ffffff; } @media (prefers-color-scheme: dark) { .ink { fill: #f2f2f2; } .kink { stroke: #f2f2f2; } .grey { fill: #a8a8a8; } .kgrey { stroke: #a8a8a8; } .rule { fill: #5e5e5e; } .krule { stroke: #5e5e5e; } .faint { fill: #262626; } .kfaint { stroke: #262626; } .model { fill: #4a9df8; } .kmodel { stroke: #4a9df8; } .trouble { fill: #f0525d; } .ktrouble { stroke: #f0525d; } .page { fill: #000000; } .kpage { stroke: #000000; } }</style>
+<text class="ink" x="8" y="24" font-size="18" font-weight="bold">BUGS I PLANTED, AND WHAT NOTICED THEM</text>
+<polyline fill="none" class="kink smooth" stroke-width="2.5" points="216,50 224,59 231,62 240,66"/>
+<rect class="ink" x="216" y="69" width="26" height="2"></rect>
+<text class="ink" x="216" y="92" font-size="14" font-weight="bold">the loss</text>
+<rect class="kink" fill="none" stroke-width="2" x="327" y="49" width="16" height="20"/>
+<rect class="ink" x="330" y="53" width="10" height="2"></rect>
+<rect class="ink" x="330" y="58" width="10" height="2"></rect>
+<rect class="ink" x="330" y="63" width="10" height="2"></rect>
+<text class="ink" x="322" y="92" font-size="14" font-weight="bold">my tests</text>
+<rect class="ink" x="428" y="50" width="26" height="2.5"></rect>
+<rect class="ink" x="428" y="55" width="26" height="2.5"></rect>
+<rect class="ink" x="428" y="60" width="26" height="2.5"></rect>
+<rect class="ink" x="428" y="65" width="16" height="2.5"></rect>
+<text class="ink" x="428" y="92" font-size="14" font-weight="bold">reading it</text>
+<text class="ink" x="8" y="124" font-size="14">peeked at the next word</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="216,120.25 221.7,127 231,112"/>
+<text class="ink" x="240" y="124" font-size="13">too good</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="322,120.25 327.7,127 337,112"/>
+<text class="ink" x="346" y="124" font-size="13">chance</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="428,120.25 433.7,127 443,112"/>
+<text class="ink" x="452" y="124" font-size="13">empty</text>
+<rect class="rule" x="8" y="135" width="544" height="1"></rect>
+<text class="ink" x="8" y="158" font-size="14">aimed one word too far</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="216,154.25 221.7,161 231,146"/>
+<text class="ink" x="240" y="158" font-size="13">worse</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="322,154.25 327.7,161 337,146"/>
+<text class="ink" x="346" y="158" font-size="13">lower</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="428,154.25 433.7,161 443,146"/>
+<text class="ink" x="452" y="158" font-size="13">garbled</text>
+<rect class="rule" x="8" y="169" width="544" height="1"></rect>
+<text class="ink" x="8" y="192" font-size="14">no end-of-story marker</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="216,188.25 221.7,195 231,180"/>
+<text class="ink" x="240" y="192" font-size="13">barely</text>
+<path fill="none" class="ktrouble smooth" stroke-width="3.5" stroke-linecap="square" d="M322,180 L335,193 M335,180 L322,193"/>
+<text class="grey" x="346" y="192" font-size="13">fine</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="428,188.25 433.7,195 443,180"/>
+<text class="ink" x="452" y="192" font-size="13">no end</text>
+<rect class="rule" x="8" y="203" width="544" height="1"></rect>
+<text class="ink" x="8" y="226" font-size="14">learning rate died</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="216,222.25 221.7,229 231,214"/>
+<text class="ink" x="240" y="226" font-size="13">stuck</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="322,222.25 327.7,229 337,214"/>
+<text class="ink" x="346" y="226" font-size="13">lower</text>
+<path fill="none" class="ktrouble smooth" stroke-width="3.5" stroke-linecap="square" d="M428,214 L441,227 M441,214 L428,227"/>
+<text class="grey" x="452" y="226" font-size="13">fine</text>
+<rect class="rule" x="8" y="237" width="544" height="1"></rect>
+<text class="ink" x="8" y="260" font-size="14" font-weight="bold">same seed every repeat</text>
+<path fill="none" class="ktrouble smooth" stroke-width="3.5" stroke-linecap="square" d="M216,248 L229,261 M229,248 L216,261"/>
+<text class="grey" x="240" y="260" font-size="13">fine</text>
+<path fill="none" class="ktrouble smooth" stroke-width="3.5" stroke-linecap="square" d="M322,248 L335,261 M335,248 L322,261"/>
+<text class="grey" x="346" y="260" font-size="13">fine</text>
+<path fill="none" class="ktrouble smooth" stroke-width="3.5" stroke-linecap="square" d="M428,248 L441,261 M441,248 L428,261"/>
+<text class="grey" x="452" y="260" font-size="13">fine</text>
+<rect class="rule" x="8" y="271" width="544" height="1"></rect>
+<text class="ink" x="8" y="294" font-size="14">scorer read a word late</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="216,290.25 221.7,297 231,282"/>
+<text class="ink" x="240" y="294" font-size="13">garbage</text>
+<polyline fill="none" class="kmodel smooth" stroke-width="3.5" stroke-linecap="square" points="322,290.25 327.7,297 337,282"/>
+<text class="ink" x="346" y="294" font-size="13">lower</text>
+<path fill="none" class="ktrouble smooth" stroke-width="3.5" stroke-linecap="square" d="M428,282 L441,295 M441,282 L428,295"/>
+<text class="grey" x="452" y="294" font-size="13">fine</text>
+<rect class="ink" x="8" y="314" width="544" height="2"></rect>
+<text class="ink" x="8" y="338" font-size="14" font-weight="bold">caught</text>
+<text class="ink" x="216" y="339" font-size="16" font-weight="bold">5 of 6</text>
+<text class="ink" x="322" y="339" font-size="16" font-weight="bold">4 of 6</text>
+<text class="ink" x="428" y="339" font-size="16" font-weight="bold">3 of 6</text>
+<text class="grey" x="8" y="372" font-size="13">Reading wasn&#x27;t blind: I knew which run was which.</text>
+<text class="grey" x="8" y="390" font-size="13">A seventh bug is left out; its test wasn&#x27;t fair.</text>
+</svg>

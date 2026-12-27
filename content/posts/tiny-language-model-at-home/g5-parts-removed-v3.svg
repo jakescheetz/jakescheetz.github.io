@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" width="560" height="470" role="img" aria-labelledby="t d"><title id="t">What each part does</title><desc id="d">A picture of three parts of the model on the running example sentence. Attention: an arrow from the blank back to Spot, the name it needs. Position info: a tick under each word, so it knows the word order. Layers: four rounds of this looking. Below, how sure the model is of the right name when one part is taken out, averaged over 604 sentences where a name comes back: the whole model 41%; no position info 43%; 2 layers, not 4 36%; 1 layer, not 4 33%; no attention 1%. Without attention it can&#x27;t find the name.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .ink { fill: #111111; } .kink { stroke: #111111; } .grey { fill: #5c5c5c; } .kgrey { stroke: #5c5c5c; } .rule { fill: #9a9a9a; } .krule { stroke: #9a9a9a; } .faint { fill: #e9e9e9; } .kfaint { stroke: #e9e9e9; } .model { fill: #2a78d6; } .kmodel { stroke: #2a78d6; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .page { fill: #ffffff; } .kpage { stroke: #ffffff; } @media (prefers-color-scheme: dark) { .ink { fill: #f2f2f2; } .kink { stroke: #f2f2f2; } .grey { fill: #a8a8a8; } .kgrey { stroke: #a8a8a8; } .rule { fill: #5e5e5e; } .krule { stroke: #5e5e5e; } .faint { fill: #262626; } .kfaint { stroke: #262626; } .model { fill: #4a9df8; } .kmodel { stroke: #4a9df8; } .trouble { fill: #f0525d; } .ktrouble { stroke: #f0525d; } .page { fill: #000000; } .kpage { stroke: #000000; } }</style>
+<text class="ink" x="8" y="24" font-size="18" font-weight="bold">WHAT EACH PART DOES</text>
+<text class="grey" x="8" y="46" font-size="14">three parts of the model, on the same sentence</text>
+<text class="ink" x="8" y="128" font-size="14">dog</text>
+<text class="ink" x="42.72" y="128" font-size="14">named</text>
+<text class="ink" x="94.8" y="128" font-size="14" font-weight="bold">Spot.</text>
+<text class="ink" x="146.88" y="128" font-size="14">He</text>
+<text class="ink" x="172.92" y="128" font-size="14">loved</text>
+<text class="ink" x="225" y="128" font-size="14">to</text>
+<text class="ink" x="251.04" y="128" font-size="14">play</text>
+<text class="ink" x="294.44" y="128" font-size="14">…</text>
+<text class="ink" x="311.8" y="128" font-size="14">One</text>
+<text class="ink" x="346.52" y="128" font-size="14">sunny</text>
+<text class="ink" x="398.6" y="128" font-size="14">day,</text>
+<rect class="model" x="94.8" y="133" width="34.72" height="3"></rect>
+<rect class="kink" fill="none" stroke-width="1.667" x="442.833" y="115.533" width="32.333" height="17.233"/>
+<text class="ink" x="459" y="128" text-anchor="middle" font-size="14" font-weight="bold">?</text>
+<path fill="none" class="kmodel smooth" stroke-width="3" d="M459,110 C459,76 112.16,76 112.16,106"/>
+<polygon class="model smooth" points="106.16,98 118.16,98 112.16,109"/>
+<text class="ink" x="285.58" y="72" text-anchor="middle" font-size="14">attention looks back for the name</text>
+<rect class="grey" x="20.02" y="140" width="2" height="8"></rect>
+<rect class="grey" x="63.42" y="140" width="2" height="8"></rect>
+<rect class="grey" x="111.16" y="140" width="2" height="8"></rect>
+<rect class="grey" x="132.86" y="140" width="2" height="8"></rect>
+<rect class="grey" x="154.56" y="140" width="2" height="8"></rect>
+<rect class="grey" x="193.62" y="140" width="2" height="8"></rect>
+<rect class="grey" x="232.68" y="140" width="2" height="8"></rect>
+<rect class="grey" x="267.4" y="140" width="2" height="8"></rect>
+<rect class="grey" x="297.78" y="140" width="2" height="8"></rect>
+<rect class="grey" x="323.82" y="140" width="2" height="8"></rect>
+<rect class="grey" x="367.22" y="140" width="2" height="8"></rect>
+<rect class="grey" x="410.62" y="140" width="2" height="8"></rect>
+<rect class="grey" x="427.98" y="140" width="2" height="8"></rect>
+<rect class="grey" x="8" y="148" width="468" height="1.5"></rect>
+<text class="ink" x="8" y="170" font-size="14">position info: where each word sits</text>
+<rect class="ink" x="8" y="190" width="18" height="14"></rect>
+<rect class="ink" x="30" y="190" width="18" height="14"></rect>
+<rect class="ink" x="52" y="190" width="18" height="14"></rect>
+<rect class="ink" x="74" y="190" width="18" height="14"></rect>
+<text class="ink" x="104" y="202" font-size="14">layers: 4 rounds of looking</text>
+<text class="ink" x="8" y="252" font-size="15" font-weight="bold">TAKE ONE PART OUT</text>
+<text class="grey" x="8" y="272" font-size="13">how sure it is of the right name (average of 604 sentences)</text>
+<text class="ink" x="8" y="317" font-size="14" font-weight="bold">the whole model</text>
+<rect class="faint" x="176" y="306" width="280" height="14"></rect>
+<rect class="model" x="176" y="306" width="115.03" height="14"><title>the whole model: 41.1%</title></rect>
+<text class="ink" x="552" y="318" text-anchor="end" font-size="15" font-weight="bold">41%</text>
+<text class="ink" x="8" y="349" font-size="14">no position info</text>
+<rect class="faint" x="176" y="338" width="280" height="14"></rect>
+<rect class="model" x="176" y="338" width="119.024" height="14"><title>no position info: 42.5%</title></rect>
+<text class="ink" x="552" y="350" text-anchor="end" font-size="15" font-weight="bold">43%</text>
+<text class="ink" x="8" y="381" font-size="14">2 layers, not 4</text>
+<rect class="faint" x="176" y="370" width="280" height="14"></rect>
+<rect class="model" x="176" y="370" width="99.74" height="14"><title>2 layers, not 4: 35.6%</title></rect>
+<text class="ink" x="552" y="382" text-anchor="end" font-size="15" font-weight="bold">36%</text>
+<text class="ink" x="8" y="413" font-size="14">1 layer, not 4</text>
+<rect class="faint" x="176" y="402" width="280" height="14"></rect>
+<rect class="model" x="176" y="402" width="91.943" height="14"><title>1 layer, not 4: 32.8%</title></rect>
+<text class="ink" x="552" y="414" text-anchor="end" font-size="15" font-weight="bold">33%</text>
+<text class="ink" x="8" y="445" font-size="14">no attention</text>
+<rect class="faint" x="176" y="434" width="280" height="14"></rect>
+<rect class="trouble" x="176" y="434" width="2.926" height="14"><title>no attention: 1.0%</title></rect>
+<text class="ink" x="552" y="446" text-anchor="end" font-size="15" font-weight="bold">1%</text>
+</svg>

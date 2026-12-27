@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 570" width="560" height="570" role="img" aria-labelledby="t d"><title id="t">What one training step reads</title><desc id="d">An illustration of one training step (a batch) under three orders of the same stories; card height is story length. Shuffled: a mix from all over the pile; normal, surprise on new stories 1.72 (10 runs). In file order: about 75 stories that sit side by side in the file; worse in all 3 runs, 1.78. Sorted short to long: early steps read only short stories and late steps only long ones; much worse in all 3 runs, 2.07. Lower is better.</desc><style>svg { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; } * { shape-rendering: crispEdges; } .smooth { shape-rendering: geometricPrecision; } .ink { fill: #111111; } .kink { stroke: #111111; } .grey { fill: #5c5c5c; } .kgrey { stroke: #5c5c5c; } .rule { fill: #9a9a9a; } .krule { stroke: #9a9a9a; } .faint { fill: #e9e9e9; } .kfaint { stroke: #e9e9e9; } .model { fill: #2a78d6; } .kmodel { stroke: #2a78d6; } .trouble { fill: #de3a46; } .ktrouble { stroke: #de3a46; } .page { fill: #ffffff; } .kpage { stroke: #ffffff; } @media (prefers-color-scheme: dark) { .ink { fill: #f2f2f2; } .kink { stroke: #f2f2f2; } .grey { fill: #a8a8a8; } .kgrey { stroke: #a8a8a8; } .rule { fill: #5e5e5e; } .krule { stroke: #5e5e5e; } .faint { fill: #262626; } .kfaint { stroke: #262626; } .model { fill: #4a9df8; } .kmodel { stroke: #4a9df8; } .trouble { fill: #f0525d; } .ktrouble { stroke: #f0525d; } .page { fill: #000000; } .kpage { stroke: #000000; } }</style>
+<text class="ink" x="8" y="24" font-size="18" font-weight="bold">WHAT ONE TRAINING STEP READS</text>
+<text class="grey" x="8" y="46" font-size="14">same stories, three orders; card height = length</text>
+<text class="grey" x="552" y="84" text-anchor="end" font-size="13">surprise on new stories</text>
+<text class="grey" x="552" y="100" text-anchor="end" font-size="13">lower is better</text>
+<text class="ink" x="8" y="140" font-size="15" font-weight="bold">shuffled</text>
+<rect class="model" x="438.44" y="124" width="64.36" height="22"></rect>
+<text class="page" x="446.44" y="139.5" font-size="13" font-weight="bold">normal</text>
+<text class="ink" x="552" y="140" text-anchor="end" font-size="15" font-weight="bold">1.72</text>
+<rect class="kink" fill="none" stroke-width="1.5" x="8.75" y="156.75" width="342.5" height="8.5"/>
+<text class="grey" x="360" y="166" font-size="13">the pile</text>
+<rect class="ink" x="23.52" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="47.18" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="74.22" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="97.88" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="121.54" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="148.58" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="168.86" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="195.9" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="219.56" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="243.22" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="270.26" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="293.92" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="314.2" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="334.48" y="152" width="2.5" height="18"></rect>
+<rect class="ink" x="8" y="206" width="16" height="30"></rect>
+<rect class="page" x="9.667" y="207.667" width="12.667" height="26.667"></rect>
+<rect class="ink" x="30" y="184" width="16" height="52"></rect>
+<rect class="page" x="31.667" y="185.667" width="12.667" height="48.667"></rect>
+<rect class="ink" x="52" y="214" width="16" height="22"></rect>
+<rect class="page" x="53.667" y="215.667" width="12.667" height="18.667"></rect>
+<rect class="ink" x="74" y="192" width="16" height="44"></rect>
+<rect class="page" x="75.667" y="193.667" width="12.667" height="40.667"></rect>
+<rect class="ink" x="96" y="200" width="16" height="36"></rect>
+<rect class="page" x="97.667" y="201.667" width="12.667" height="32.667"></rect>
+<rect class="ink" x="118" y="178" width="16" height="58"></rect>
+<rect class="page" x="119.667" y="179.667" width="12.667" height="54.667"></rect>
+<rect class="ink" x="140" y="210" width="16" height="26"></rect>
+<rect class="page" x="141.667" y="211.667" width="12.667" height="22.667"></rect>
+<rect class="ink" x="162" y="188" width="16" height="48"></rect>
+<rect class="page" x="163.667" y="189.667" width="12.667" height="44.667"></rect>
+<rect class="ink" x="184" y="196" width="16" height="40"></rect>
+<rect class="page" x="185.667" y="197.667" width="12.667" height="36.667"></rect>
+<rect class="ink" x="206" y="216" width="16" height="20"></rect>
+<rect class="page" x="207.667" y="217.667" width="12.667" height="16.667"></rect>
+<rect class="ink" x="228" y="182" width="16" height="54"></rect>
+<rect class="page" x="229.667" y="183.667" width="12.667" height="50.667"></rect>
+<rect class="ink" x="250" y="204" width="16" height="32"></rect>
+<rect class="page" x="251.667" y="205.667" width="12.667" height="28.667"></rect>
+<rect class="ink" x="272" y="190" width="16" height="46"></rect>
+<rect class="page" x="273.667" y="191.667" width="12.667" height="42.667"></rect>
+<rect class="ink" x="294" y="208" width="16" height="28"></rect>
+<rect class="page" x="295.667" y="209.667" width="12.667" height="24.667"></rect>
+<text class="grey" x="8" y="256" font-size="13">a mix from all over the pile</text>
+<text class="ink" x="8" y="286" font-size="15" font-weight="bold">in file order</text>
+<rect class="trouble" x="357.84" y="270" width="144.96" height="22"></rect>
+<text class="page" x="365.84" y="285.5" font-size="13" font-weight="bold">worse every time</text>
+<text class="ink" x="552" y="286" text-anchor="end" font-size="15" font-weight="bold">1.78</text>
+<rect class="kink" fill="none" stroke-width="1.5" x="8.75" y="302.75" width="342.5" height="8.5"/>
+<rect class="ink" x="145.2" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="146.552" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="147.904" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="149.256" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="150.608" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="151.96" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="153.312" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="154.664" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="156.016" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="157.368" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="158.72" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="160.072" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="161.424" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="162.776" y="298" width="2.5" height="18"></rect>
+<rect class="ink" x="8" y="344" width="16" height="38"></rect>
+<rect class="page" x="9.667" y="345.667" width="12.667" height="34.667"></rect>
+<rect class="ink" x="30" y="338" width="16" height="44"></rect>
+<rect class="page" x="31.667" y="339.667" width="12.667" height="40.667"></rect>
+<rect class="ink" x="52" y="356" width="16" height="26"></rect>
+<rect class="page" x="53.667" y="357.667" width="12.667" height="22.667"></rect>
+<rect class="ink" x="74" y="332" width="16" height="50"></rect>
+<rect class="page" x="75.667" y="333.667" width="12.667" height="46.667"></rect>
+<rect class="ink" x="96" y="348" width="16" height="34"></rect>
+<rect class="page" x="97.667" y="349.667" width="12.667" height="30.667"></rect>
+<rect class="ink" x="118" y="340" width="16" height="42"></rect>
+<rect class="page" x="119.667" y="341.667" width="12.667" height="38.667"></rect>
+<rect class="ink" x="140" y="352" width="16" height="30"></rect>
+<rect class="page" x="141.667" y="353.667" width="12.667" height="26.667"></rect>
+<rect class="ink" x="162" y="336" width="16" height="46"></rect>
+<rect class="page" x="163.667" y="337.667" width="12.667" height="42.667"></rect>
+<rect class="ink" x="184" y="346" width="16" height="36"></rect>
+<rect class="page" x="185.667" y="347.667" width="12.667" height="32.667"></rect>
+<rect class="ink" x="206" y="342" width="16" height="40"></rect>
+<rect class="page" x="207.667" y="343.667" width="12.667" height="36.667"></rect>
+<rect class="ink" x="228" y="354" width="16" height="28"></rect>
+<rect class="page" x="229.667" y="355.667" width="12.667" height="24.667"></rect>
+<rect class="ink" x="250" y="334" width="16" height="48"></rect>
+<rect class="page" x="251.667" y="335.667" width="12.667" height="44.667"></rect>
+<rect class="ink" x="272" y="350" width="16" height="32"></rect>
+<rect class="page" x="273.667" y="351.667" width="12.667" height="28.667"></rect>
+<rect class="ink" x="294" y="338" width="16" height="44"></rect>
+<rect class="page" x="295.667" y="339.667" width="12.667" height="40.667"></rect>
+<text class="grey" x="8" y="402" font-size="13">75 stories side by side in the file</text>
+<text class="ink" x="8" y="432" font-size="15" font-weight="bold">sorted short to long</text>
+<rect class="trouble" x="406.2" y="416" width="96.6" height="22"></rect>
+<text class="page" x="414.2" y="431.5" font-size="13" font-weight="bold">much worse</text>
+<text class="ink" x="552" y="432" text-anchor="end" font-size="15" font-weight="bold">2.07</text>
+<rect class="kink" fill="none" stroke-width="1.5" x="8.75" y="448.75" width="342.5" height="8.5"/>
+<rect class="ink" x="13.38" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="14.732" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="16.084" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="17.436" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="18.788" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="20.14" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="21.492" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="331.1" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="332.452" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="333.804" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="335.156" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="336.508" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="337.86" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="339.212" y="444" width="2.5" height="18"></rect>
+<rect class="ink" x="8" y="512" width="16" height="16"></rect>
+<rect class="page" x="9.667" y="513.667" width="12.667" height="12.667"></rect>
+<rect class="ink" x="30" y="510" width="16" height="18"></rect>
+<rect class="page" x="31.667" y="511.667" width="12.667" height="14.667"></rect>
+<rect class="ink" x="52" y="513" width="16" height="15"></rect>
+<rect class="page" x="53.667" y="514.667" width="12.667" height="11.667"></rect>
+<rect class="ink" x="74" y="511" width="16" height="17"></rect>
+<rect class="page" x="75.667" y="512.667" width="12.667" height="13.667"></rect>
+<rect class="ink" x="96" y="512" width="16" height="16"></rect>
+<rect class="page" x="97.667" y="513.667" width="12.667" height="12.667"></rect>
+<rect class="ink" x="118" y="510" width="16" height="18"></rect>
+<rect class="page" x="119.667" y="511.667" width="12.667" height="14.667"></rect>
+<rect class="ink" x="140" y="513" width="16" height="15"></rect>
+<rect class="page" x="141.667" y="514.667" width="12.667" height="11.667"></rect>
+<text class="grey" x="8" y="548" font-size="13">early: all short</text>
+<rect class="ink" x="178" y="470" width="16" height="58"></rect>
+<rect class="page" x="179.667" y="471.667" width="12.667" height="54.667"></rect>
+<rect class="ink" x="200" y="472" width="16" height="56"></rect>
+<rect class="page" x="201.667" y="473.667" width="12.667" height="52.667"></rect>
+<rect class="ink" x="222" y="468" width="16" height="60"></rect>
+<rect class="page" x="223.667" y="469.667" width="12.667" height="56.667"></rect>
+<rect class="ink" x="244" y="471" width="16" height="57"></rect>
+<rect class="page" x="245.667" y="472.667" width="12.667" height="53.667"></rect>
+<rect class="ink" x="266" y="469" width="16" height="59"></rect>
+<rect class="page" x="267.667" y="470.667" width="12.667" height="55.667"></rect>
+<rect class="ink" x="288" y="470" width="16" height="58"></rect>
+<rect class="page" x="289.667" y="471.667" width="12.667" height="54.667"></rect>
+<rect class="ink" x="310" y="472" width="16" height="56"></rect>
+<rect class="page" x="311.667" y="473.667" width="12.667" height="52.667"></rect>
+<text class="grey" x="178" y="548" font-size="13">late: all long</text>
+</svg>
